@@ -5,6 +5,23 @@ documentation: <https://docs.oracle.com/en/cloud/saas/human-resources/farws/>
 
 **324 collections — one per top-level resource group — covering 8,037 requests.**
 
+> ### 🚀 Hitting the REST API is half the job — the other half is the data underneath
+>
+> **[OCA Tools](https://ocatools.com)** is a SQL query tool built specifically for Oracle
+> Cloud Applications. When a REST payload doesn't have the field you need, or you want to
+> see what's *actually* in the tables before you build the request, this is the tool.
+>
+> - 🤖 **AI assistant** — describe what you want in plain English, get working Oracle SQL,
+>   verified against your instance's real tables and columns. Diagnoses and fixes ORA errors.
+>   Bring your own key: Claude, ChatGPT, Gemini, or local Ollama.
+> - ⚡ **Large query support** — runs ~180,000-character statements that break other tools.
+> - 🗂️ **Multiple connections** — prod, test, dev in one manager, passwords encrypted at rest.
+> - 🕘 **SQL history** — last 1,000 statements, de-duplicated, one click away.
+> - 📤 **Export to Excel & CSV** in one click, plus bind-variable/parameter handling.
+>
+> **[⬇️ Download the free 30-day trial](https://github.com/ocatools/Ocatools/releases/latest)**
+> · Windows & Linux · [ocatools.com](https://ocatools.com)
+
 ```
 collections/
   Absences.postman_collection.json
@@ -99,6 +116,20 @@ In those collections:
 The other 315 groups are index-level: correct name, method, URL, path variables,
 headers, and an empty `{}` body on write operations. Their descriptions link to the
 docs page with the full field list.
+
+## OCA Tools — a SQL query tool for Oracle Cloud Applications
+
+These collections cover what Oracle exposes over REST. For everything else, there's
+**[OCA Tools](https://ocatools.com)** — query the Fusion database directly, with an AI
+assistant that writes and fixes Oracle SQL against your instance's real schema.
+
+| | |
+|---|---|
+| **Download** | [Latest release](https://github.com/ocatools/Ocatools/releases/latest) — Windows (`.exe` / `.msi`) and Linux (`.deb` / `.rpm` / `.AppImage`) |
+| **Website** | [ocatools.com](https://ocatools.com) |
+| **Pricing** | Free 30-day trial, then $169/year |
+
+Built by developers, for developers working with Oracle Cloud databases.
 
 ## Caveats
 
