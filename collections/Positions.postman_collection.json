@@ -1,0 +1,429 @@
+{
+  "info": {
+    "name": "Oracle HCM — Positions",
+    "description": "The positions resource retrieves the details of all the positions as on a specified date.\n\nOracle Fusion Cloud HCM REST API — Positions (10 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "PositionCustomerFlexUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "extraInformationUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "legislativeExtraInformationUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "positionsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "validGradesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a position",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "positions",
+            "{{positionsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all positions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "positions"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/positions`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Positions Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Get a descriptive flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/PositionCustomerFlex/{{PositionCustomerFlexUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "PositionCustomerFlex",
+                "{{PositionCustomerFlexUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/PositionCustomerFlex/{PositionCustomerFlexUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-positioncustomerflex-positioncustomerflexuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/PositionCustomerFlex",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "PositionCustomerFlex"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/PositionCustomerFlex`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-positioncustomerflex-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Positions/Positions Descriptive Flexfields category."
+    },
+    {
+      "name": "Positions Extensible Flexfields",
+      "item": [
+        {
+          "name": "Get all extensible flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/extraInformation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "extraInformation"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/extraInformation`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-extrainformation-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an extensible flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/extraInformation/{{extraInformationUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "extraInformation",
+                "{{extraInformationUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/extraInformation/{extraInformationUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-extrainformation-extrainformationuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Positions/Positions Extensible Flexfields category."
+    },
+    {
+      "name": "Positions Legislative Extensible Flexfields",
+      "item": [
+        {
+          "name": "Get a legislative extensible flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/legislativeExtraInformation/{{legislativeExtraInformationUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "legislativeExtraInformation",
+                "{{legislativeExtraInformationUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/legislativeExtraInformation/{legislativeExtraInformationUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-legislativeextrainformation-legislativeextrainformationuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all legislative extensible flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/legislativeExtraInformation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "legislativeExtraInformation"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/legislativeExtraInformation`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-legislativeextrainformation-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Positions/Positions Legislative Extensible Flexfields category."
+    },
+    {
+      "name": "Positions Valid Grade",
+      "item": [
+        {
+          "name": "Get a position valid grade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/validGrades/{{validGradesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "validGrades",
+                "{{validGradesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/validGrades/{validGradesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-validgrades-validgradesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all position valid grades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/positions/{{positionsUniqID}}/child/validGrades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "positions",
+                "{{positionsUniqID}}",
+                "child",
+                "validGrades"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/positions/{positionsUniqID}/child/validGrades`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-positions-positionsuniqid-child-validgrades-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The validGrades resource is a child of the positions resource. It includes all valid grades for the position, as of the specified date."
+    }
+  ]
+}

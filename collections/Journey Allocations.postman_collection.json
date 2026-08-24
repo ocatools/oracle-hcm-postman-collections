@@ -1,0 +1,682 @@
+{
+  "info": {
+    "name": "Oracle HCM — Journey Allocations",
+    "description": "The journeyAllocations resource includes all the attributes required for journey allocation.\n\nOracle Fusion Cloud HCM REST API — Journey Allocations (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "JourneyAllocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "JourneyAllocationWorkerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "criteriaUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "journeyAllocationsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a journey assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/journeyAllocations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a journey assignment",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations",
+            "{{journeyAllocationsUniqID}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Find an assigned journey",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/action/findByAdvancedSearchQuery",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations",
+            "action",
+            "findByAdvancedSearchQuery"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/journeyAllocations/action/findByAdvancedSearchQuery`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-action-findbyadvancedsearchquery-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a journey assignment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations",
+            "{{journeyAllocationsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all journey assignments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a journey assignment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyAllocations",
+            "{{journeyAllocationsUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criteria",
+      "item": [
+        {
+          "name": "Create a journey assignment based on criteria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/criteria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "criteria"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/criteria`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-criteria-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a journey assignment based on criteria",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/criteria/{{criteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "criteria",
+                "{{criteriaUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/criteria/{criteriaUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-criteria-criteriauniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all assigned journeys based on criteria",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/criteria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "criteria"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/criteria`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-criteria-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an assigned journey based on criteria",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/criteria/{{criteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "criteria",
+                "{{criteriaUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/criteria/{criteriaUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-criteria-criteriauniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a journey assignment based on criteria",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/criteria/{{criteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "criteria",
+                "{{criteriaUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/criteria/{criteriaUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-criteria-criteriauniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The criteria resource is the child of the journeyAllocations resource. It includes all the various allocation criteria for a journey."
+    },
+    {
+      "name": "Worker Counts",
+      "item": [
+        {
+          "name": "Get a count of workers in a journey allocation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/workerCounts/{{JourneyAllocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "workerCounts",
+                "{{JourneyAllocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/workerCounts/{JourneyAllocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-workercounts-journeyallocationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all counts of workers in a journey allocation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/workerCounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "workerCounts"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/workerCounts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-workercounts-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The count resource is the child of the journeyAllocations resource. It includes a summary of the count of workers in the journey allocation."
+    },
+    {
+      "name": "Workers",
+      "item": [
+        {
+          "name": "Get a worker with assigned journey",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/workers/{{JourneyAllocationWorkerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "workers",
+                "{{JourneyAllocationWorkerId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/workers/{JourneyAllocationWorkerId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-workers-journeyallocationworkerid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all workers with assigned journeys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/workers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyAllocations",
+                "{{journeyAllocationsUniqID}}",
+                "child",
+                "workers"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/workers`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-workers-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - ErrorDetails",
+          "item": [
+            {
+              "name": "Get an ErrorDetails",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyAllocations/{{journeyAllocationsUniqID}}/child/workers/{{JourneyAllocationWorkerId}}/enclosure/ErrorDetails",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "journeyAllocations",
+                    "{{journeyAllocationsUniqID}}",
+                    "child",
+                    "workers",
+                    "{{JourneyAllocationWorkerId}}",
+                    "enclosure",
+                    "ErrorDetails"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyAllocations/{journeyAllocationsUniqID}/child/workers/{JourneyAllocationWorkerId}/enclosure/ErrorDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeyallocations-journeyallocationsuniqid-child-workers-journeyallocationworkerid-enclosure-errordetails-get.html)"
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The workers resource is the child of the journeyAllocations resource. It includes all the workers matching the allocation criteria."
+    }
+  ]
+}

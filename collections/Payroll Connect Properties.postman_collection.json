@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "Oracle HCM — Payroll Connect Properties",
+    "description": "The payrollConnectProperties resource retrieves all payroll connect property override by PropertyOverrideId. You can create, read, update, and delete property overrides.\n\nOracle Fusion Cloud HCM REST API — Payroll Connect Properties (5 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "PropertyOverrideId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a new payroll connect property override",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payrollConnectProperties",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payrollConnectProperties"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/payrollConnectProperties`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payrollconnectproperties-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a payroll connect property override",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{{PropertyOverrideId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payrollConnectProperties",
+            "{{PropertyOverrideId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{PropertyOverrideId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payrollconnectproperties-propertyoverrideid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a specific payroll connect property override",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{{PropertyOverrideId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payrollConnectProperties",
+            "{{PropertyOverrideId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{PropertyOverrideId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payrollconnectproperties-propertyoverrideid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all payroll connect property overrides",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payrollConnectProperties",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payrollConnectProperties"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/payrollConnectProperties`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payrollconnectproperties-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a payroll connect property override",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{{PropertyOverrideId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payrollConnectProperties",
+            "{{PropertyOverrideId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/payrollConnectProperties/{PropertyOverrideId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payrollconnectproperties-propertyoverrideid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}

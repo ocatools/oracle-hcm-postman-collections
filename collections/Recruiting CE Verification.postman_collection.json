@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting CE Verification",
+    "description": "The recruitingCEVerificationTokens resource includes the details of verification tokens. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting CE Verification (3 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "TokenId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get details of a verification token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens/{{TokenId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEVerificationTokens",
+            "{{TokenId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens/{TokenId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceverificationtokens-tokenid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get details of all verification token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEVerificationTokens"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceverificationtokens-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit all details of verification token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEVerificationTokens"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCEVerificationTokens`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceverificationtokens-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}

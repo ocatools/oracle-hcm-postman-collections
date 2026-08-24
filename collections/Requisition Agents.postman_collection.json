@@ -1,0 +1,391 @@
+{
+  "info": {
+    "name": "Oracle HCM — Requisition Agents",
+    "description": "The recruitingUIRequisitionAgents resource provides details about the recruiting agents in the job requisition. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Requisition Agents (9 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "agentJobFamiliesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "agentLocationsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a recruiting agent in the job requisition",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIRequisitionAgents"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a recruiting agent in the job requisition",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIRequisitionAgents",
+            "{{RequisitionId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a recruiting agent in the job requisition",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIRequisitionAgents",
+            "{{RequisitionId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all recruiting agents in the job requisition",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIRequisitionAgents"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a recruiting agent in the job requisition",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIRequisitionAgents",
+            "{{RequisitionId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Agent Job Families",
+      "item": [
+        {
+          "name": "Get all job families of the agent in the job requisition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}/child/agentJobFamilies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIRequisitionAgents",
+                "{{RequisitionId}}",
+                "child",
+                "agentJobFamilies"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}/child/agentJobFamilies`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-child-agentjobfamilies-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the job family of the agent in the job requisition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}/child/agentJobFamilies/{{agentJobFamiliesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIRequisitionAgents",
+                "{{RequisitionId}}",
+                "child",
+                "agentJobFamilies",
+                "{{agentJobFamiliesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}/child/agentJobFamilies/{agentJobFamiliesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-child-agentjobfamilies-agentjobfamiliesuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The agentJobFamilies resource provides the job families of the agent in the recruiting agency."
+    },
+    {
+      "name": "Agent Locations",
+      "item": [
+        {
+          "name": "Get all locations of the agent in the job requisition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}/child/agentLocations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIRequisitionAgents",
+                "{{RequisitionId}}",
+                "child",
+                "agentLocations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}/child/agentLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-child-agentlocations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the location of the agent in the job requisition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{{RequisitionId}}/child/agentLocations/{{agentLocationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIRequisitionAgents",
+                "{{RequisitionId}}",
+                "child",
+                "agentLocations",
+                "{{agentLocationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIRequisitionAgents/{RequisitionId}/child/agentLocations/{agentLocationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguirequisitionagents-requisitionid-child-agentlocations-agentlocationsuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The agentLocations resource provides the location of the agent in the recruiting agency."
+    }
+  ]
+}

@@ -1,0 +1,1774 @@
+{
+  "info": {
+    "name": "Oracle HCM — Time Record Groups",
+    "description": "The timeRecordGroups resource is a unique identifier for the time record group sent using the time records REST API. A time record group can contain one or more time records.\n\nOracle Fusion Cloud HCM REST API — Time Record Groups (42 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "attributeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageId3",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageId4",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageTokenId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "statusId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroupId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroups_attributeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroups_messageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroups_messageTokenId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroups_timeRecordGroupId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordGroups_timeRecordGroups_timeRecordGroupId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordId2",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a time record group",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeRecordGroups",
+            "{{timeRecordGroupId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all time record groups",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeRecordGroups"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Time Attributes",
+      "item": [
+        {
+          "name": "Get a time record group attribute",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeAttributes/{{attributeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeAttributes",
+                "{{attributeId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeAttributes/{attributeId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timeattributes-attributeid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time record group attributes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeAttributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeAttributes"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timeattributes-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The timeAttributes resource is a child of the timeRecordGroups resource. It's a qualifier associated with the time record group that reflects how time is recorded as an information entry. For example, a comment can be attached to the time record group."
+    },
+    {
+      "name": "Time Messages",
+      "item": [
+        {
+          "name": "Get a time record group message",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeMessages/{{messageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeMessages",
+                "{{messageId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeMessages/{messageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timemessages-messageid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time record group messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeMessages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeMessages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeMessages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timemessages-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Time Message Tokens",
+          "item": [
+            {
+              "name": "Get a time record group message token",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeMessages/{{messageId}}/child/timeMessageTokens/{{messageTokenId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeMessages",
+                    "{{messageId}}",
+                    "child",
+                    "timeMessageTokens",
+                    "{{messageTokenId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeMessages/{messageId}/child/timeMessageTokens/{messageTokenId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timemessages-messageid-child-timemessagetokens-messagetokenid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group message tokens",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeMessages/{{messageId}}/child/timeMessageTokens",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeMessages",
+                    "{{messageId}}",
+                    "child",
+                    "timeMessageTokens"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeMessages/{messageId}/child/timeMessageTokens`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timemessages-messageid-child-timemessagetokens-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeMessageTokens resource is a child of the timeMessages resource and a great-grandchild of the timeRecordGroups resource. It's a unique identifier for the token of the message associated with the time record group."
+        }
+      ],
+      "description": "The timeMessages resource is a child of the timeRecordGroups resource. It's a unique identifier for the message associated with the time record group. A message gives some information on the time record group resulting from rules or validations."
+    },
+    {
+      "name": "Time Record Groups",
+      "item": [
+        {
+          "name": "Get a time record group",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeRecordGroups",
+                "{{timeRecordGroups_timeRecordGroupId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time record groups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeRecordGroups"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Time Attributes",
+          "item": [
+            {
+              "name": "Get a time record group attribute",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeAttributes/{{timeRecordGroups_attributeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeAttributes",
+                    "{{timeRecordGroups_attributeId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeAttributes/{timeRecordGroups_attributeId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timeattributes-timerecordgroups_attributeid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group attributes",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeAttributes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeAttributes"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timeattributes-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeAttributes resource is a child of the timeRecordGroups resource. It's a qualifier associated with the time record group that reflects how time is recorded as an information entry. For example, a comment can be attached to the time record group."
+        },
+        {
+          "name": "Time Messages",
+          "item": [
+            {
+              "name": "Get a time record group message",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeMessages/{{timeRecordGroups_messageId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeMessages",
+                    "{{timeRecordGroups_messageId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeMessages/{timeRecordGroups_messageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timemessages-timerecordgroups_messageid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group messages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeMessages",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeMessages"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeMessages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timemessages-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Time Message Tokens",
+              "item": [
+                {
+                  "name": "Get a time record group message token",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeMessages/{{timeRecordGroups_messageId}}/child/timeMessageTokens/{{timeRecordGroups_messageTokenId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeMessages",
+                        "{{timeRecordGroups_messageId}}",
+                        "child",
+                        "timeMessageTokens",
+                        "{{timeRecordGroups_messageTokenId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeMessages/{timeRecordGroups_messageId}/child/timeMessageTokens/{timeRecordGroups_messageTokenId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups_timerecordgroupid-child-timemessages-timerecordgroups_messageid-child-timemessagetokens-timerecordgroups_messagetokenid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all time record group message tokens",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeMessages/{{timeRecordGroups_messageId}}/child/timeMessageTokens",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeMessages",
+                        "{{timeRecordGroups_messageId}}",
+                        "child",
+                        "timeMessageTokens"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeMessages/{timeRecordGroups_messageId}/child/timeMessageTokens`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timemessages-timerecordgroups_messageid-child-timemessagetokens-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "The timeMessageTokens resource is a child of the timeMessages resource and a great-grandchild of the timeRecordGroups resource. It's a unique identifier for the token of the message associated with the time record group."
+            }
+          ],
+          "description": "The timeMessages resource is a child of the timeRecordGroups resource. It's a unique identifier for the message associated with the time record group. A message gives some information on the time record group resulting from rules or validations."
+        },
+        {
+          "name": "Time Record Groups",
+          "item": [
+            {
+              "name": "Get a time record group",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroups_timeRecordGroupId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroups_timeRecordGroupId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroups_timeRecordGroupId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroups_timerecordgroupid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record groups",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecordGroups",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecordGroups`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecordgroups-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeRecordGroups resource is a unique identifier for the time record group sent using the time records REST API. A time record group can contain one or more time records."
+        },
+        {
+          "name": "Time Records",
+          "item": [
+            {
+              "name": "Get a time record",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time records",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeRecords"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Time Attributes",
+              "item": [
+                {
+                  "name": "Get a time record group attribute",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeAttributes/{{attributeId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeAttributes",
+                        "{{attributeId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeAttributes/{attributeId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timeattributes-attributeid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all time record group attributes",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeAttributes",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeAttributes"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timeattributes-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "The timeAttributes resource is a child of the timeRecordGroups resource. It's a qualifier associated with the time record group that reflects how time is recorded as an information entry. For example, a comment can be attached to the time record group."
+            },
+            {
+              "name": "Time Messages",
+              "item": [
+                {
+                  "name": "Get a time record group message",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeMessages/{{messageId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeMessages",
+                        "{{messageId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeMessages/{messageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timemessages-messageid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all time record group messages",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeMessages",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeMessages"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeMessages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timemessages-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Time Message Tokens",
+                  "item": [
+                    {
+                      "name": "Get a time record group message token",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeMessages/{{messageId3}}/child/timeMessageTokens/{{messageTokenId}}",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "timeRecordGroups",
+                            "{{timeRecordGroupId}}",
+                            "child",
+                            "timeRecordGroups",
+                            "{{timeRecordGroups_timeRecordGroupId}}",
+                            "child",
+                            "timeRecords",
+                            "{{timeRecordId}}",
+                            "child",
+                            "timeMessages",
+                            "{{messageId3}}",
+                            "child",
+                            "timeMessageTokens",
+                            "{{messageTokenId}}"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeMessages/{messageId3}/child/timeMessageTokens/{messageTokenId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timemessages-messageid3-child-timemessagetokens-messagetokenid-get.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Get all time record group message tokens",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeMessages/{{messageId}}/child/timeMessageTokens",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "timeRecordGroups",
+                            "{{timeRecordGroupId}}",
+                            "child",
+                            "timeRecordGroups",
+                            "{{timeRecordGroups_timeRecordGroupId}}",
+                            "child",
+                            "timeRecords",
+                            "{{timeRecordId}}",
+                            "child",
+                            "timeMessages",
+                            "{{messageId}}",
+                            "child",
+                            "timeMessageTokens"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeMessages/{messageId}/child/timeMessageTokens`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timemessages-messageid-child-timemessagetokens-get.html)"
+                      },
+                      "response": []
+                    }
+                  ],
+                  "description": "The timeMessageTokens resource is a child of the timeMessages resource and a great-grandchild of the timeRecordGroups resource. It's a unique identifier for the token of the message associated with the time record group."
+                }
+              ],
+              "description": "The timeMessages resource is a child of the timeRecordGroups resource. It's a unique identifier for the message associated with the time record group. A message gives some information on the time record group resulting from rules or validations."
+            },
+            {
+              "name": "Time Statuses",
+              "item": [
+                {
+                  "name": "Get a time record group status",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeStatuses/{{statusId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeStatuses",
+                        "{{statusId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeStatuses/{statusId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timestatuses-statusid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all time record group statuses",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeStatuses",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecordGroups",
+                        "{{timeRecordGroups_timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId}}",
+                        "child",
+                        "timeStatuses"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeStatuses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timerecords-timerecordid-child-timestatuses-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "The timeStatuses resource is a child of the timeRecords resource and a grandchild of the timeRecordGroups resource. It's a unique identifier for the status of the time record group sent using the time records REST API."
+            }
+          ],
+          "description": "The timeRecords resource is a child of the timeRecordGroups resource. It's a unique identifier for the time record sent using the time records REST API. It corresponds to either a range expressed as start and stop times or a quantity in hours or units, along with any associated attribution that details the kind of work completed."
+        },
+        {
+          "name": "Time Statuses",
+          "item": [
+            {
+              "name": "Get a time record group status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeStatuses/{{statusId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeStatuses",
+                    "{{statusId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeStatuses/{statusId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timestatuses-statusid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group statuses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecordGroups/{{timeRecordGroups_timeRecordGroupId}}/child/timeStatuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecordGroups",
+                    "{{timeRecordGroups_timeRecordGroupId}}",
+                    "child",
+                    "timeStatuses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecordGroups/{timeRecordGroups_timeRecordGroupId}/child/timeStatuses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecordgroups-timerecordgroups_timerecordgroupid-child-timestatuses-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeStatuses resource is a child of the timeRecords resource and a grandchild of the timeRecordGroups resource. It's a unique identifier for the status of the time record group sent using the time records REST API."
+        }
+      ],
+      "description": "The timeRecordGroups resource is a unique identifier for the time record group sent using the time records REST API. A time record group can contain one or more time records."
+    },
+    {
+      "name": "Time Records",
+      "item": [
+        {
+          "name": "Get a time record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeRecords",
+                "{{timeRecordId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeRecords"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Time Attributes",
+          "item": [
+            {
+              "name": "Get a time record group attribute",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId2}}/child/timeAttributes/{{attributeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId2}}",
+                    "child",
+                    "timeAttributes",
+                    "{{attributeId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId2}/child/timeAttributes/{attributeId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid2-child-timeattributes-attributeid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group attributes",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeAttributes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId}}",
+                    "child",
+                    "timeAttributes"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid-child-timeattributes-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeAttributes resource is a child of the timeRecordGroups resource. It's a qualifier associated with the time record group that reflects how time is recorded as an information entry. For example, a comment can be attached to the time record group."
+        },
+        {
+          "name": "Time Messages",
+          "item": [
+            {
+              "name": "Get a time record group message",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId2}}/child/timeMessages/{{messageId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId2}}",
+                    "child",
+                    "timeMessages",
+                    "{{messageId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId2}/child/timeMessages/{messageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid2-child-timemessages-messageid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group messages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeMessages",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId}}",
+                    "child",
+                    "timeMessages"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeMessages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid-child-timemessages-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Time Message Tokens",
+              "item": [
+                {
+                  "name": "Get a time record group message token",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId2}}/child/timeMessages/{{messageId4}}/child/timeMessageTokens/{{messageTokenId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId2}}",
+                        "child",
+                        "timeMessages",
+                        "{{messageId4}}",
+                        "child",
+                        "timeMessageTokens",
+                        "{{messageTokenId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId2}/child/timeMessages/{messageId4}/child/timeMessageTokens/{messageTokenId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid2-child-timemessages-messageid4-child-timemessagetokens-messagetokenid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all time record group message tokens",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId2}}/child/timeMessages/{{messageId}}/child/timeMessageTokens",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "timeRecordGroups",
+                        "{{timeRecordGroupId}}",
+                        "child",
+                        "timeRecords",
+                        "{{timeRecordId2}}",
+                        "child",
+                        "timeMessages",
+                        "{{messageId}}",
+                        "child",
+                        "timeMessageTokens"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId2}/child/timeMessages/{messageId}/child/timeMessageTokens`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid2-child-timemessages-messageid-child-timemessagetokens-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "The timeMessageTokens resource is a child of the timeMessages resource and a great-grandchild of the timeRecordGroups resource. It's a unique identifier for the token of the message associated with the time record group."
+            }
+          ],
+          "description": "The timeMessages resource is a child of the timeRecordGroups resource. It's a unique identifier for the message associated with the time record group. A message gives some information on the time record group resulting from rules or validations."
+        },
+        {
+          "name": "Time Statuses",
+          "item": [
+            {
+              "name": "Get a time record group status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId2}}/child/timeStatuses/{{statusId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId2}}",
+                    "child",
+                    "timeStatuses",
+                    "{{statusId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId2}/child/timeStatuses/{statusId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid2-child-timestatuses-statusid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record group statuses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeRecords/{{timeRecordId}}/child/timeStatuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordGroups",
+                    "{{timeRecordGroupId}}",
+                    "child",
+                    "timeRecords",
+                    "{{timeRecordId}}",
+                    "child",
+                    "timeStatuses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeRecords/{timeRecordId}/child/timeStatuses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timerecords-timerecordid-child-timestatuses-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeStatuses resource is a child of the timeRecords resource and a grandchild of the timeRecordGroups resource. It's a unique identifier for the status of the time record group sent using the time records REST API."
+        }
+      ],
+      "description": "The timeRecords resource is a child of the timeRecordGroups resource. It's a unique identifier for the time record sent using the time records REST API. It corresponds to either a range expressed as start and stop times or a quantity in hours or units, along with any associated attribution that details the kind of work completed."
+    },
+    {
+      "name": "Time Statuses",
+      "item": [
+        {
+          "name": "Get a time record group status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeStatuses/{{statusId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeStatuses",
+                "{{statusId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeStatuses/{statusId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timestatuses-statusid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time record group statuses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordGroups/{{timeRecordGroupId}}/child/timeStatuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordGroups",
+                "{{timeRecordGroupId}}",
+                "child",
+                "timeStatuses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordGroups/{timeRecordGroupId}/child/timeStatuses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordgroups-timerecordgroupid-child-timestatuses-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The timeStatuses resource is a child of the timeRecords resource and a grandchild of the timeRecordGroups resource. It's a unique identifier for the status of the time record group sent using the time records REST API."
+    }
+  ]
+}

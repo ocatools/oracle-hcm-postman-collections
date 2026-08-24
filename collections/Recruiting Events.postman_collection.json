@@ -1,0 +1,492 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Events",
+    "description": "The recruitingCEEvents resource provides details about recruiting events. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting Events (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SearchId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eventListUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a recruiting event",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEEvents",
+            "{{SearchId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all recruiting events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEEvents"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Event Category Facets",
+      "item": [
+        {
+          "name": "Get all event category facets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventCategoriesFacet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventCategoriesFacet"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventCategoriesFacet`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventcategoriesfacet-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an event category facet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventCategoriesFacet/{{Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventCategoriesFacet",
+                "{{Id}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventCategoriesFacet/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventcategoriesfacet-id-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The eventCategoriesFacet resource is a child of recruitingCEEvents. It includes the details of the event categories facets. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Event Format Facets",
+      "item": [
+        {
+          "name": "Get all event format facets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventFormatsFacet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventFormatsFacet"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventFormatsFacet`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventformatsfacet-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an event format facet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventFormatsFacet/{{Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventFormatsFacet",
+                "{{Id}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventFormatsFacet/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventformatsfacet-id-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The eventFormatsFacet resource is a child of recruitingCEEvents. It includes the details of the event formats facets. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Location Facets",
+      "item": [
+        {
+          "name": "Get all event location facets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/locationsFacet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "locationsFacet"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/locationsFacet`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-locationsfacet-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an event location facet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/locationsFacet/{{Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "locationsFacet",
+                "{{Id}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/locationsFacet/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-locationsfacet-id-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The locationsFacet resource is a child of recruitingCEEvents. It includes the details of the event location facets. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Recruiting Events List of Values",
+      "item": [
+        {
+          "name": "Get a recruiting event list of values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventList/{{eventListUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventList",
+                "{{eventListUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventList/{eventListUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventlist-eventlistuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all recruiting event lists of values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/eventList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "eventList"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/eventList`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-eventlist-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The eventList is the child of the recruitingCEEvents resource and provides the list of values for recruiting events. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Start Date Range Facets",
+      "item": [
+        {
+          "name": "Get a start date facet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/startDatesFacet/{{Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "startDatesFacet",
+                "{{Id}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/startDatesFacet/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-startdatesfacet-id-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all start date facets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{{SearchId}}/child/startDatesFacet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEEvents",
+                "{{SearchId}}",
+                "child",
+                "startDatesFacet"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEEvents/{SearchId}/child/startDatesFacet`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceevents-searchid-child-startdatesfacet-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The startDatesFacet resource is a child of recruitingCEEvents. It includes the details of the event start date facets. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

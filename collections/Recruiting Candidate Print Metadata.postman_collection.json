@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Candidate Print Metadata",
+    "description": "The recruitingUICandidatePrintMetadata resource provides details about the candidate that can be included in a PDF. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting Candidate Print Metadata (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "SectionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SectionItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "recruitingUICandidatePrintMetadataUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all the metadata of a candidate for the Save as PDF action",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUICandidatePrintMetadata"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadata-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get metadata of a candidate for the Save as PDF action",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{{recruitingUICandidatePrintMetadataUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUICandidatePrintMetadata",
+            "{{recruitingUICandidatePrintMetadataUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{recruitingUICandidatePrintMetadataUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadata-recruitinguicandidateprintmetadatauniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Recruiting Candidate Print Sections",
+      "item": [
+        {
+          "name": "Get a candidate section name for the Save as PDF action",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{{recruitingUICandidatePrintMetadataUniqID}}/child/CandidatePrintSectionsUI/{{SectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidatePrintMetadata",
+                "{{recruitingUICandidatePrintMetadataUniqID}}",
+                "child",
+                "CandidatePrintSectionsUI",
+                "{{SectionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{recruitingUICandidatePrintMetadataUniqID}/child/CandidatePrintSectionsUI/{SectionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadata-recruitinguicandidateprintmetadatauniqid-child-candidateprintsectionsui-sectionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all candidate section names for the Save as PDF action",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{{recruitingUICandidatePrintMetadataUniqID}}/child/CandidatePrintSectionsUI",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidatePrintMetadata",
+                "{{recruitingUICandidatePrintMetadataUniqID}}",
+                "child",
+                "CandidatePrintSectionsUI"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{recruitingUICandidatePrintMetadataUniqID}/child/CandidatePrintSectionsUI`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadata-recruitinguicandidateprintmetadatauniqid-child-candidateprintsectionsui-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Recruiting Candidate Print Section Items",
+          "item": [
+            {
+              "name": "Get a candidate section item name for the Save as PDF action",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{{recruitingUICandidatePrintMetadataUniqID}}/child/CandidatePrintSectionsUI/{{SectionId}}/child/CandidatePrintSectionItemsUI/{{SectionItemId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUICandidatePrintMetadata",
+                    "{{recruitingUICandidatePrintMetadataUniqID}}",
+                    "child",
+                    "CandidatePrintSectionsUI",
+                    "{{SectionId}}",
+                    "child",
+                    "CandidatePrintSectionItemsUI",
+                    "{{SectionItemId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{recruitingUICandidatePrintMetadataUniqID}/child/CandidatePrintSectionsUI/{SectionId}/child/CandidatePrintSectionItemsUI/{SectionItemId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadatauniqid-child-candidateprintsectionsui-sectionid-child-candidateprintsectionitemsui-sectionitemid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all candidate section item names for the Save as PDF action",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{{recruitingUICandidatePrintMetadataUniqID}}/child/CandidatePrintSectionsUI/{{SectionId}}/child/CandidatePrintSectionItemsUI",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUICandidatePrintMetadata",
+                    "{{recruitingUICandidatePrintMetadataUniqID}}",
+                    "child",
+                    "CandidatePrintSectionsUI",
+                    "{{SectionId}}",
+                    "child",
+                    "CandidatePrintSectionItemsUI"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidatePrintMetadata/{recruitingUICandidatePrintMetadataUniqID}/child/CandidatePrintSectionsUI/{SectionId}/child/CandidatePrintSectionItemsUI`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprintmetadatauniqid-child-candidateprintsectionsui-sectionid-child-candidateprintsectionitemsui-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The CandidatePrintSectionItemsUI resource is a child of the recruitingUICandidatePrintMetadata resource. It provides details about the items in the candidate sections that can be included in a PDF."
+        }
+      ],
+      "description": "The CandidatePrintSectionsUI resource is a child of the recruitingUICandidatePrintMetadata resource. It provides details about the candidate section names that can be included in a PDF."
+    }
+  ]
+}

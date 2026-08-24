@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Oracle HCM — Plan Information",
+    "description": "The compensationPlanDetails resource provides the ability to show line managers attributes about a compensation cycle and any other information administrators feel they need to see or read. Attributes include things like the due date, as of what date data was extracted from HR tables, and the plan currency.\n\nOracle Fusion Cloud HCM REST API — Plan Information (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CustomId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PersonEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "compensationManagerSummariesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all active plan properties",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceCompensationColumns",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceCompensationColumns"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceCompensationColumns`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcecompensationcolumns-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all active plan properties",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceCompensationReportees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceCompensationReportees"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceCompensationReportees`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcecompensationreportees-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an active plan property",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceCompensationColumns/{{CustomId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceCompensationColumns",
+            "{{CustomId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceCompensationColumns/{CustomId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcecompensationcolumns-customid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an active plan property",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceCompensationReportees/{{PersonEventId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceCompensationReportees",
+            "{{PersonEventId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceCompensationReportees/{PersonEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcecompensationreportees-personeventid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get plan information for a single plan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/compensationManagerSummaries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "compensationManagerSummaries"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/compensationManagerSummaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-compensationmanagersummaries-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get plan information for a single plan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/compensationManagerSummaries/{{compensationManagerSummariesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "compensationManagerSummaries",
+            "{{compensationManagerSummariesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/compensationManagerSummaries/{compensationManagerSummariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-compensationmanagersummaries-compensationmanagersummariesuniqid-get.html)"
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,924 @@
+{
+  "info": {
+    "name": "Oracle HCM — Event Registrations",
+    "description": "The recruitingICEEventRegistrations resource provides access to event registration details.\n\nOracle Fusion Cloud HCM REST API — Event Registrations (21 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "EventPoolMemberId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "QuestionResponseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "QuestionnaireResponseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attachmentsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a recruiting event registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICEEventRegistrations"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a recruiting event registration",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICEEventRegistrations",
+            "{{EventPoolMemberId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all recruiting event registrations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICEEventRegistrations"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Candidate Attachments",
+      "item": [
+        {
+          "name": "Create an internal attachment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "attachments"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an internal attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all internal attachments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "attachments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an internal attachment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an internal attachment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileContents",
+          "item": [
+            {
+              "name": "Delete a FileContents",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-enclosure-filecontents-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a FileContents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-enclosure-filecontents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a FileContents",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-enclosure-filecontents-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileWebImage",
+          "item": [
+            {
+              "name": "Get a FileWebImage",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileWebImage"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-attachments-attachmentsuniqid-enclosure-filewebimage-get.html)"
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The attachments resource provides information about files attached to the interview."
+    },
+    {
+      "name": "Questionnaire Responses",
+      "item": [
+        {
+          "name": "Create a questionnaire response",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "questionnaireResponses"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-questionnaireresponses-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a questionnaire response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "questionnaireResponses",
+                "{{QuestionnaireResponseId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-questionnaireresponses-questionnaireresponseid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all questionnaire responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEEventRegistrations",
+                "{{EventPoolMemberId}}",
+                "child",
+                "questionnaireResponses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-questionnaireresponses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Question Responses",
+          "item": [
+            {
+              "name": "Create a question response",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a question response",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{QuestionResponseId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eventpoolmemberid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all question responses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICEEventRegistrations",
+                    "{{EventPoolMemberId}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingiceeventregistrations-eventpoolmemberid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - AnswerLargeObject",
+              "item": [
+                {
+                  "name": "Delete an AnswerLargeObject",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingICEEventRegistrations",
+                        "{{EventPoolMemberId}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get an AnswerLargeObject",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingICEEventRegistrations",
+                        "{{EventPoolMemberId}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace an AnswerLargeObject",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{{EventPoolMemberId}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingICEEventRegistrations",
+                        "{{EventPoolMemberId}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingICEEventRegistrations/{EventPoolMemberId}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The questionResponses resource is a child of the questionnaireResponses resource. It includes responses to specific questions within a questionnaire."
+        }
+      ],
+      "description": "The questionnaireResponses resource includes the details of the attempts made by a participant when responding to a questionnaire."
+    }
+  ]
+}

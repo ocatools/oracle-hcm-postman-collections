@@ -1,0 +1,435 @@
+{
+  "info": {
+    "name": "Oracle HCM — Grade Ladders",
+    "description": "The gradeLadders resource provides the grade ladder details including grade type, status, and progression details.\n\nOracle Fusion Cloud HCM REST API — Grade Ladders (10 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "gradeLadderDFFUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "gradeLaddersUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "gradesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "stepRateValuesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "stepRatesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a grade ladder",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "gradeLadders",
+            "{{gradeLaddersUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all grade ladders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "gradeLadders"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Grade Ladders Grades",
+      "item": [
+        {
+          "name": "Get all grades in a grade ladder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/grades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "grades"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/grades`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-grades-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get grades in a grade ladder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/grades/{{gradesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "grades",
+                "{{gradesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/grades/{gradesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-grades-gradesuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The grades resource is a child of the gradeLadders resource. It identifies the grades in the ladder, along with the sequence of the grades."
+    },
+    {
+      "name": "Grade Ladders Step Rates",
+      "item": [
+        {
+          "name": "Get a step rate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/stepRates/{{stepRatesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "stepRates",
+                "{{stepRatesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/stepRates/{stepRatesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-steprates-stepratesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all step rates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/stepRates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "stepRates"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/stepRates`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-steprates-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Grade Ladders Step Rate Values",
+          "item": [
+            {
+              "name": "Get all step rate values",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/stepRates/{{stepRatesUniqID}}/child/stepRateValues",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "gradeLadders",
+                    "{{gradeLaddersUniqID}}",
+                    "child",
+                    "stepRates",
+                    "{{stepRatesUniqID}}",
+                    "child",
+                    "stepRateValues"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/stepRates/{stepRatesUniqID}/child/stepRateValues`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-steprates-stepratesuniqid-child-stepratevalues-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get step rate values",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/stepRates/{{stepRatesUniqID}}/child/stepRateValues/{{stepRateValuesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "gradeLadders",
+                    "{{gradeLaddersUniqID}}",
+                    "child",
+                    "stepRates",
+                    "{{stepRatesUniqID}}",
+                    "child",
+                    "stepRateValues",
+                    "{{stepRateValuesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/stepRates/{stepRatesUniqID}/child/stepRateValues/{stepRateValuesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-steprates-stepratesuniqid-child-stepratevalues-stepratevaluesuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The stepRateValues resource is a child of the gradeLadders resource and provides the value amounts for the steps in the step rate."
+        }
+      ],
+      "description": "The stepRates resource is a child of the gradeLadders resource and provides the step rate details including currency, frequency, and annualization factor."
+    },
+    {
+      "name": "Grade Ladders V2 Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Get a descriptive flexfield for a grade ladder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/gradeLadderDFF/{{gradeLadderDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "gradeLadderDFF",
+                "{{gradeLadderDFFUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/gradeLadderDFF/{gradeLadderDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-gradeladderdff-gradeladderdffuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields for a grade ladder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/gradeLadders/{{gradeLaddersUniqID}}/child/gradeLadderDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "gradeLadders",
+                "{{gradeLaddersUniqID}}",
+                "child",
+                "gradeLadderDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/gradeLadders/{gradeLaddersUniqID}/child/gradeLadderDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-gradeladders-gradeladdersuniqid-child-gradeladderdff-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Grade Ladders/Grade Ladders V2 Descriptive Flexfields category."
+    }
+  ]
+}

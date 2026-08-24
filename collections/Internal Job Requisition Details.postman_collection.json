@@ -1,0 +1,507 @@
+{
+  "info": {
+    "name": "Oracle HCM — Internal Job Requisition Details",
+    "description": "The recruitingICEJobRequisitionDetails resource provides details about how the information is shown to internal candidates once the job is published. You need to provide path parameters for these requests. Requests without parameters aren't allowed and will return an error. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Internal Job Requisition Details (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "LocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionLocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionWorkLocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "requisitionFlexFieldsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "skillsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get details for a job requisition",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICEJobRequisitionDetails",
+            "{{Id}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get details for all job requisitions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICEJobRequisitionDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Job Requisition Flexfields",
+      "item": [
+        {
+          "name": "Get a requisition flexfield in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/requisitionFlexFields/{{requisitionFlexFieldsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "requisitionFlexFields",
+                "{{requisitionFlexFieldsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/requisitionFlexFields/{requisitionFlexFieldsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-requisitionflexfields-requisitionflexfieldsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all requisition flexfields in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/requisitionFlexFields",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "requisitionFlexFields"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/requisitionFlexFields`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-requisitionflexfields-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The requisitionFlexFields resource is a child of the recruitingCEJobRequisitionDetails resource and provides details about the requisition flexfields. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Other Work Locations",
+      "item": [
+        {
+          "name": "Get all other work locations in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/otherWorkLocations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "otherWorkLocations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/otherWorkLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-otherworklocations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an other work location in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/otherWorkLocations/{{RequisitionWorkLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "otherWorkLocations",
+                "{{RequisitionWorkLocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/otherWorkLocations/{RequisitionWorkLocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-otherworklocations-requisitionworklocationid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The otherWorkLocations resource is a child of the recruitingCERequisitionTemplateDetailsPreviews resource and provides details about other work locations used in the job requisition. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Secondary Locations",
+      "item": [
+        {
+          "name": "Get a secondary location in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/secondaryLocations/{{RequisitionLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "secondaryLocations",
+                "{{RequisitionLocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/secondaryLocations/{RequisitionLocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-secondarylocations-requisitionlocationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all secondary locations in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/secondaryLocations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "secondaryLocations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/secondaryLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-secondarylocations-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The secondaryLocations resource is a child of the recruitingCERequisitionTemplateDetailsPreviews resource and provides details about the secondary locations used in the job requisition. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Skills",
+      "item": [
+        {
+          "name": "Get the details of a skill",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/skills/{{skillsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "skills",
+                "{{skillsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/skills/{skillsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-skills-skillsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the details of all the skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/skills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "skills"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/skills`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-skills-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The skills resource is a child of recruitingCEJobRequisitionDetails. It includes details of skills mentioned in the requisition."
+    },
+    {
+      "name": "Work Locations",
+      "item": [
+        {
+          "name": "Get a work location in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/workLocation/{{LocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "workLocation",
+                "{{LocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/workLocation/{LocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-worklocation-locationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all work locations in the requisition details preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{{Id}}/child/workLocation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICEJobRequisitionDetails",
+                "{{Id}}",
+                "child",
+                "workLocation"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICEJobRequisitionDetails/{Id}/child/workLocation`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicejobrequisitiondetails-id-child-worklocation-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The workLocation resource is a child of the recruitingCERequisitionTemplateDetailsPreviews resource and provides details about work locations used in the job requisition. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

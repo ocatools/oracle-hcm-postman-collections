@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Oracle HCM — Opportunity Marketplace Opportunities",
+    "description": "The recruitingOppMktOpportunities resource provides opportunities in opportunity marketplace.\n\nOracle Fusion Cloud HCM REST API — Opportunity Marketplace Opportunities (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CategoryCode",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "OpportunityId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SearchId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all opportunities in opportunity marketplace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktOpportunities"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an opportunity in opportunity marketplace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{{SearchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktOpportunities",
+            "{{SearchId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{SearchId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-searchid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Categories Facet in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get a category facet in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{{SearchId}}/child/categoriesFacet/{{CategoryCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktOpportunities",
+                "{{SearchId}}",
+                "child",
+                "categoriesFacet",
+                "{{CategoryCode}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{SearchId}/child/categoriesFacet/{CategoryCode}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-searchid-child-categoriesfacet-categorycode-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all categories facets in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{{SearchId}}/child/categoriesFacet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktOpportunities",
+                "{{SearchId}}",
+                "child",
+                "categoriesFacet"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{SearchId}/child/categoriesFacet`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-searchid-child-categoriesfacet-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The categoriesFacetCategories resource is the child of recruitingOppMktOpportunities resource and provides categories facets in opportunity marketplace."
+    },
+    {
+      "name": "Opportunities List in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get all opportunity lists in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{{SearchId}}/child/opportunityList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktOpportunities",
+                "{{SearchId}}",
+                "child",
+                "opportunityList"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{SearchId}/child/opportunityList`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-searchid-child-opportunitylist-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an opportunity list in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{{SearchId}}/child/opportunityList/{{OpportunityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktOpportunities",
+                "{{SearchId}}",
+                "child",
+                "opportunityList",
+                "{{OpportunityId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktOpportunities/{SearchId}/child/opportunityList/{OpportunityId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktopportunities-searchid-child-opportunitylist-opportunityid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The opportunityList resource is the child of recruitingOppMktOpportunities resource and provides a list of opportunities in opportunity marketplace."
+    }
+  ]
+}

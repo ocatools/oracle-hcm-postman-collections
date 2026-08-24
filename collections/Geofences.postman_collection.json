@@ -1,0 +1,485 @@
+{
+  "info": {
+    "name": "Oracle HCM — Geofences",
+    "description": "The geofences resource lets administrators manage geofences using the CREATE, UPDATE, and DELETE actions.\n\nOracle Fusion Cloud HCM REST API — Geofences (11 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "GeofenceAssignmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeGeofencesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a geofence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/timeGeofences`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a geofence",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences",
+            "{{timeGeofencesUniqID}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a geofence",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences",
+            "{{timeGeofencesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all geofences",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeGeofences`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Return geographic coordinates and formatted postal address for the location",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/action/fetchGeocoordinatesAndFormattedAddresses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences",
+            "action",
+            "fetchGeocoordinatesAndFormattedAddresses"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/timeGeofences/action/fetchGeocoordinatesAndFormattedAddresses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-action-fetchgeocoordinatesandformattedaddresses-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a geofence",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeGeofences",
+            "{{timeGeofencesUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Geofence Assignments",
+      "item": [
+        {
+          "name": "Create a geofence assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}/child/geofenceAssignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeGeofences",
+                "{{timeGeofencesUniqID}}",
+                "child",
+                "geofenceAssignments"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}/child/geofenceAssignments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-child-geofenceassignments-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a geofence assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}/child/geofenceAssignments/{{GeofenceAssignmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeGeofences",
+                "{{timeGeofencesUniqID}}",
+                "child",
+                "geofenceAssignments",
+                "{{GeofenceAssignmentId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}/child/geofenceAssignments/{GeofenceAssignmentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-child-geofenceassignments-geofenceassignmentid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a geofence assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}/child/geofenceAssignments/{{GeofenceAssignmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeGeofences",
+                "{{timeGeofencesUniqID}}",
+                "child",
+                "geofenceAssignments",
+                "{{GeofenceAssignmentId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}/child/geofenceAssignments/{GeofenceAssignmentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-child-geofenceassignments-geofenceassignmentid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all geofence assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}/child/geofenceAssignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeGeofences",
+                "{{timeGeofencesUniqID}}",
+                "child",
+                "geofenceAssignments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}/child/geofenceAssignments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-child-geofenceassignments-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a geofence assignment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeGeofences/{{timeGeofencesUniqID}}/child/geofenceAssignments/{{GeofenceAssignmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeGeofences",
+                "{{timeGeofencesUniqID}}",
+                "child",
+                "geofenceAssignments",
+                "{{GeofenceAssignmentId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/timeGeofences/{timeGeofencesUniqID}/child/geofenceAssignments/{GeofenceAssignmentId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timegeofences-timegeofencesuniqid-child-geofenceassignments-geofenceassignmentid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The geofenceAssignments resource lets administrators add HCM Groups to the geofences during CREATE and UPDATE actions."
+    }
+  ]
+}

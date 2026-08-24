@@ -1,0 +1,550 @@
+{
+  "info": {
+    "name": "Oracle HCM — Time Record Event Requests",
+    "description": "The timeRecordEventRequests resource is a unique identifier for the time record event request sent using the time records REST API. This request can contain one or more time record events.\n\nOracle Fusion Cloud HCM REST API — Time Record Event Requests (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordEventAttributeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordEventMessageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeRecordEventRequestId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a time record event request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeRecordEventRequests"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a time record event request",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeRecordEventRequests",
+            "{{timeRecordEventRequestId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all time record event requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeRecordEventRequests"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Time Record Events",
+      "item": [
+        {
+          "name": "Create a time record event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordEventRequests",
+                "{{timeRecordEventRequestId}}",
+                "child",
+                "timeRecordEvent"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a time record event",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordEventRequests",
+                "{{timeRecordEventRequestId}}",
+                "child",
+                "timeRecordEvent",
+                "{{timeRecordEventId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-timerecordeventid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all time record events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeRecordEventRequests",
+                "{{timeRecordEventRequestId}}",
+                "child",
+                "timeRecordEvent"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Time Record Event Attributes",
+          "item": [
+            {
+              "name": "Create a time record event attribute",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventAttribute",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventAttribute"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventAttribute`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventattribute-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a time record event attribute",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventAttribute/{{timeRecordEventAttributeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventAttribute",
+                    "{{timeRecordEventAttributeId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventAttribute/{timeRecordEventAttributeId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventattribute-timerecordeventattributeid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record event attributes",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventAttribute",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventAttribute"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventAttribute`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventattribute-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeRecordEventAttribute resource is the child of the timeRecordEvents resource and the grandchild of the timeRecordEventRequests resource. It's a qualifier associated with the time record event that reflects how time is paid, costed, billed, or recorded as an information entry. For example, the Payroll Time Type attribute indicates how the payroll consumer processes the associated time.."
+        },
+        {
+          "name": "Time Record Event Messages",
+          "item": [
+            {
+              "name": "Create a time record event message",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventMessage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventMessage"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventMessage`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventmessage-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a time record event message",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventMessage/{{timeRecordEventMessageId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventMessage",
+                    "{{timeRecordEventMessageId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventMessage/{timeRecordEventMessageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventmessage-timerecordeventmessageid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all time record event messages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{{timeRecordEventRequestId}}/child/timeRecordEvent/{{timeRecordEventId}}/child/timeRecordEventMessage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeRecordEventRequests",
+                    "{{timeRecordEventRequestId}}",
+                    "child",
+                    "timeRecordEvent",
+                    "{{timeRecordEventId}}",
+                    "child",
+                    "timeRecordEventMessage"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeRecordEventRequests/{timeRecordEventRequestId}/child/timeRecordEvent/{timeRecordEventId}/child/timeRecordEventMessage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timerecordeventrequests-timerecordeventrequestid-child-timerecordevent-timerecordeventid-child-timerecordeventmessage-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The timeRecordEventMessage resource is a child of the timeRecordEvents attribute and the grandchild of the timeRecordEventRequests resource. It's a unique identifier for the message associated with the time record event. A message gives some information on the time record event resulting from rules or validations."
+        }
+      ],
+      "description": "The timeRecordEvents resource is a child of the timeRecordEventRequests resource. It's a unique identifier for a time record event sent using the time records REST API. It corresponds to a time record to post in the repository. It's a range expressed as start and stop times or a quantity in hours or units, along with the associated attribution that details the kind of work performed."
+    }
+  ]
+}

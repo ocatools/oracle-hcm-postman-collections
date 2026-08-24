@@ -1,0 +1,3368 @@
+{
+  "info": {
+    "name": "Oracle HCM — Talent Ratings",
+    "description": "The talentRatings resource is the top-level resource that provides talent rating data for a person profile.\n\nOracle Fusion Cloud HCM REST API — Talent Ratings (77 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "AdvReadinessId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CareerPotentialId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CareerPotentialId2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ImpactOfLossId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "NBoxAssignmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PerfRatingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PerformanceRatingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProfileSectionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RatingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RiskOfLossId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RiskOfLossId2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "TalentScoreId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "TalentScoreId2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "advancementReadinessUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "talentRatingsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a talent rating",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "talentRatings",
+            "{{talentRatingsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all talent ratings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "talentRatings"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Advancement Readiness",
+      "item": [
+        {
+          "name": "Create an advancement readiness item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "advancementReadiness"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an advancement readiness item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "advancementReadiness",
+                "{{advancementReadinessUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a advancement readiness item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "advancementReadiness",
+                "{{advancementReadinessUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all advancement readiness items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "advancementReadiness"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an advancement readiness item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "advancementReadiness",
+                "{{advancementReadinessUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Advancement Readiness Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create all advancement readiness descriptive flexfields",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/child/advancementReadinessDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "child",
+                    "advancementReadinessDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/child/advancementReadinessDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-child-advancementreadinessdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get all advancement readiness descriptive flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/child/advancementReadinessDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "child",
+                    "advancementReadinessDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/child/advancementReadinessDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-child-advancementreadinessdff-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an advancement readiness descriptive flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/child/advancementReadinessDFF/{{AdvReadinessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "child",
+                    "advancementReadinessDFF",
+                    "{{AdvReadinessId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/child/advancementReadinessDFF/{AdvReadinessId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-child-advancementreadinessdff-advreadinessid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an advancement readiness descriptive flexfield",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/child/advancementReadinessDFF/{{AdvReadinessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "child",
+                    "advancementReadinessDFF",
+                    "{{AdvReadinessId}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/child/advancementReadinessDFF/{AdvReadinessId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-child-advancementreadinessdff-advreadinessid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Talent Ratings/Advancement Readiness/Advancement Readiness Descriptive Flexfields category."
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/advancementReadiness/{{advancementReadinessUniqID}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "advancementReadiness",
+                    "{{advancementReadinessUniqID}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/advancementReadiness/{advancementReadinessUniqID}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-advancementreadiness-advancementreadinessuniqid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The advancementReadiness resource is the child of the talentRatings resource and helps to manage an employees readiness for the next position in their career development."
+    },
+    {
+      "name": "Career Potential",
+      "item": [
+        {
+          "name": "Create a career potential rating item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "careerPotential"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a career potential rating item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "careerPotential",
+                "{{CareerPotentialId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all career potential rating items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "careerPotential"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a career potential rating item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "careerPotential",
+                "{{CareerPotentialId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Career Potential Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create a career potential flexfield",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/child/careerPotentialsDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "child",
+                    "careerPotentialsDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/child/careerPotentialsDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-child-careerpotentialsdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a career potential flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/child/careerPotentialsDFF/{{CareerPotentialId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "child",
+                    "careerPotentialsDFF",
+                    "{{CareerPotentialId2}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/child/careerPotentialsDFF/{CareerPotentialId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-child-careerpotentialsdff-careerpotentialid2-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all career potential flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/child/careerPotentialsDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "child",
+                    "careerPotentialsDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/child/careerPotentialsDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-child-careerpotentialsdff-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a career potential flexfield",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/child/careerPotentialsDFF/{{CareerPotentialId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "child",
+                    "careerPotentialsDFF",
+                    "{{CareerPotentialId2}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/child/careerPotentialsDFF/{CareerPotentialId2}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-child-careerpotentialsdff-careerpotentialid2-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Talent Ratings/Career Potential/Career Potential Descriptive Flexfields category."
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/careerPotential/{{CareerPotentialId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "careerPotential",
+                    "{{CareerPotentialId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/careerPotential/{CareerPotentialId}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-careerpotential-careerpotentialid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The careerPotential resource is the child of the talentRatings resource. It evaluates the career potential of a person."
+    },
+    {
+      "name": "Impact of Losses",
+      "item": [
+        {
+          "name": "Create an impact of loss rating item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "impactOfLosses"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all impact of loss rating items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "impactOfLosses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an impact of loss rating item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses/{{ImpactOfLossId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "impactOfLosses",
+                "{{ImpactOfLossId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses/{ImpactOfLossId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-impactoflossid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an impact of loss rating item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses/{{ImpactOfLossId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "impactOfLosses",
+                "{{ImpactOfLossId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses/{ImpactOfLossId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-impactoflossid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses/{{ImpactOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "impactOfLosses",
+                    "{{ImpactOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses/{ImpactOfLossId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-impactoflossid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses/{{ImpactOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "impactOfLosses",
+                    "{{ImpactOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses/{ImpactOfLossId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-impactoflossid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/impactOfLosses/{{ImpactOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "impactOfLosses",
+                    "{{ImpactOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/impactOfLosses/{ImpactOfLossId}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-impactoflosses-impactoflossid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The impactOfLosses resource is the child of the talentRatings resource. It evaluates the impact of the loss of a person."
+    },
+    {
+      "name": "N Box Cell Assignments",
+      "item": [
+        {
+          "name": "Get all nBox cell assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/nBoxCellAssignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "nBoxCellAssignments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/nBoxCellAssignments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-nboxcellassignments-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an nBox cell assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/nBoxCellAssignments/{{NBoxAssignmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "nBoxCellAssignments",
+                "{{NBoxAssignmentId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/nBoxCellAssignments/{NBoxAssignmentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-nboxcellassignments-nboxassignmentid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The nBoxCellAssignments resource is the child of the talentRatings resource. It evaluates the nBox cell assignment of a person."
+    },
+    {
+      "name": "Performance Ratings",
+      "item": [
+        {
+          "name": "Create a performance rating item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "performanceRatings"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a performance rating item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "performanceRatings",
+                "{{PerformanceRatingId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all performance rating items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "performanceRatings"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a performance rating item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "performanceRatings",
+                "{{PerformanceRatingId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Performance Rating Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create a performance rating flexfield",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/child/performanceRatingsDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "child",
+                    "performanceRatingsDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/child/performanceRatingsDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-child-performanceratingsdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a performance rating flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/child/performanceRatingsDFF/{{PerfRatingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "child",
+                    "performanceRatingsDFF",
+                    "{{PerfRatingId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/child/performanceRatingsDFF/{PerfRatingId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-child-performanceratingsdff-perfratingid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all performance rating flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/child/performanceRatingsDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "child",
+                    "performanceRatingsDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/child/performanceRatingsDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-child-performanceratingsdff-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a performance rating flexfield",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/performanceRatings/{{PerformanceRatingId}}/child/performanceRatingsDFF/{{PerfRatingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "performanceRatings",
+                    "{{PerformanceRatingId}}",
+                    "child",
+                    "performanceRatingsDFF",
+                    "{{PerfRatingId}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/performanceRatings/{PerformanceRatingId}/child/performanceRatingsDFF/{PerfRatingId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-performanceratings-performanceratingid-child-performanceratingsdff-perfratingid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Talent Ratings/Performance Ratings/Performance Rating Descriptive Flexfields category."
+        }
+      ],
+      "description": "The performanceRatings resource is the child of the talentRatings resource. It evaluates the performance of a person."
+    },
+    {
+      "name": "Risk of Losses",
+      "item": [
+        {
+          "name": "Create a risk of loss rating item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "riskOfLosses"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a risk of loss rating item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "riskOfLosses",
+                "{{RiskOfLossId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all risks of loss rating items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "riskOfLosses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a risk of loss rating item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "riskOfLosses",
+                "{{RiskOfLossId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Risk of Losses Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create a risk of loss flexfield",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/child/riskOfLossesDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "child",
+                    "riskOfLossesDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/child/riskOfLossesDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-child-riskoflossesdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a risk of loss flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/child/riskOfLossesDFF/{{RiskOfLossId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "child",
+                    "riskOfLossesDFF",
+                    "{{RiskOfLossId2}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/child/riskOfLossesDFF/{RiskOfLossId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-child-riskoflossesdff-riskoflossid2-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all risk of loss flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/child/riskOfLossesDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "child",
+                    "riskOfLossesDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/child/riskOfLossesDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-child-riskoflossesdff-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a risk of loss flexfield",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/riskOfLosses/{{RiskOfLossId}}/child/riskOfLossesDFF/{{RiskOfLossId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "riskOfLosses",
+                    "{{RiskOfLossId}}",
+                    "child",
+                    "riskOfLossesDFF",
+                    "{{RiskOfLossId2}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/riskOfLosses/{RiskOfLossId}/child/riskOfLossesDFF/{RiskOfLossId2}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-riskoflosses-riskoflossid-child-riskoflossesdff-riskoflossid2-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Talent Ratings/Risk of Losses/Risk of Losses Descriptive Flexfields category."
+        }
+      ],
+      "description": "The riskOfLosses resource is the child of the talentRatings resource. It evaluates the risk of loss of a person."
+    },
+    {
+      "name": "Talent Scores",
+      "item": [
+        {
+          "name": "Create a talent score rating item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "talentScores"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a talent score rating item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "talentScores",
+                "{{TalentScoreId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all talent score rating items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "talentScores"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a talent score rating item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "talentScores",
+                "{{TalentScoreId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Comments",
+          "item": [
+            {
+              "name": "Delete a Comments",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-enclosure-comments-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/enclosure/Comments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-enclosure-comments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Comments",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/enclosure/Comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "enclosure",
+                    "Comments"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/enclosure/Comments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-enclosure-comments-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Talent Score Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create a talent score flexfield",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/child/talentScoresDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "child",
+                    "talentScoresDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/child/talentScoresDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-child-talentscoresdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a talent score flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/child/talentScoresDFF/{{TalentScoreId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "child",
+                    "talentScoresDFF",
+                    "{{TalentScoreId2}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/child/talentScoresDFF/{TalentScoreId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-child-talentscoresdff-talentscoreid2-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all talent score flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/child/talentScoresDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "child",
+                    "talentScoresDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/child/talentScoresDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-child-talentscoresdff-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a talent score flexfield",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/talentScores/{{TalentScoreId}}/child/talentScoresDFF/{{TalentScoreId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "talentScores",
+                    "{{TalentScoreId}}",
+                    "child",
+                    "talentScoresDFF",
+                    "{{TalentScoreId2}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/talentScores/{TalentScoreId}/child/talentScoresDFF/{TalentScoreId2}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-talentscores-talentscoreid-child-talentscoresdff-talentscoreid2-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Talent Ratings/Talent Scores/Talent Score Descriptive Flexfields category."
+        }
+      ],
+      "description": "The talentScores resource is the child of the talentRatings resource. It evaluates the talent score of a person."
+    },
+    {
+      "name": "User Defined Rating Sections",
+      "item": [
+        {
+          "name": "Create a custom talent rating section for a profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "userDefinedRatingSections"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a custom talent rating section for a profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "userDefinedRatingSections",
+                "{{ProfileSectionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all custom talent rating sections for a profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "talentRatings",
+                "{{talentRatingsUniqID}}",
+                "child",
+                "userDefinedRatingSections"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "User Defined Ratings",
+          "item": [
+            {
+              "name": "Create a custom talent rating item",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "userDefinedRatingSections",
+                    "{{ProfileSectionId}}",
+                    "child",
+                    "userDefinedRatings"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a custom talent rating item for a profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings/{{RatingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "userDefinedRatingSections",
+                    "{{ProfileSectionId}}",
+                    "child",
+                    "userDefinedRatings",
+                    "{{RatingId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings/{RatingId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-ratingid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all custom talent rating items",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "userDefinedRatingSections",
+                    "{{ProfileSectionId}}",
+                    "child",
+                    "userDefinedRatings"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a custom talent rating item",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings/{{RatingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "talentRatings",
+                    "{{talentRatingsUniqID}}",
+                    "child",
+                    "userDefinedRatingSections",
+                    "{{ProfileSectionId}}",
+                    "child",
+                    "userDefinedRatings",
+                    "{{RatingId}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings/{RatingId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-ratingid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - Description",
+              "item": [
+                {
+                  "name": "Delete a Description",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings/{{RatingId}}/enclosure/Description",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "talentRatings",
+                        "{{talentRatingsUniqID}}",
+                        "child",
+                        "userDefinedRatingSections",
+                        "{{ProfileSectionId}}",
+                        "child",
+                        "userDefinedRatings",
+                        "{{RatingId}}",
+                        "enclosure",
+                        "Description"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings/{RatingId}/enclosure/Description`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-ratingid-enclosure-description-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a Description",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings/{{RatingId}}/enclosure/Description",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "talentRatings",
+                        "{{talentRatingsUniqID}}",
+                        "child",
+                        "userDefinedRatingSections",
+                        "{{ProfileSectionId}}",
+                        "child",
+                        "userDefinedRatings",
+                        "{{RatingId}}",
+                        "enclosure",
+                        "Description"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings/{RatingId}/enclosure/Description`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-ratingid-enclosure-description-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a Description",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/talentRatings/{{talentRatingsUniqID}}/child/userDefinedRatingSections/{{ProfileSectionId}}/child/userDefinedRatings/{{RatingId}}/enclosure/Description",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "talentRatings",
+                        "{{talentRatingsUniqID}}",
+                        "child",
+                        "userDefinedRatingSections",
+                        "{{ProfileSectionId}}",
+                        "child",
+                        "userDefinedRatings",
+                        "{{RatingId}}",
+                        "enclosure",
+                        "Description"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/talentRatings/{talentRatingsUniqID}/child/userDefinedRatingSections/{ProfileSectionId}/child/userDefinedRatings/{RatingId}/enclosure/Description`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-talentratings-talentratingsuniqid-child-userdefinedratingsections-profilesectionid-child-userdefinedratings-ratingid-enclosure-description-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The userDefinedRatings resource is the child of the talentRatings resource. It provides the list of talent rating items within the user-defined rating sections."
+        }
+      ],
+      "description": "The userDefinedRatingSections resource is the child of the talentRatings resource. It provides the list of user-defined talent rating sections associated with a person profile."
+    }
+  ]
+}

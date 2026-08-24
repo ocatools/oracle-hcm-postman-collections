@@ -1,0 +1,690 @@
+{
+  "info": {
+    "name": "Oracle HCM — Organizational Calendars",
+    "description": "The absenceCalendars resource provides information about organizational calendars and lets administrators view and manage them for a given date range.\n\nOracle Fusion Cloud HCM REST API — Organizational Calendars (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CalendarCalEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CalendarId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CalendarSubscriberId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create an organizational calendar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/absenceCalendars`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an organizational calendar",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars",
+            "{{CalendarId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Find an organizational calendar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/action/findByAdvancedSearch",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars",
+            "action",
+            "findByAdvancedSearch"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/absenceCalendars/action/findByAdvancedSearch`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-action-findbyadvancedsearch-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a single organizational calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars",
+            "{{CalendarId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all the organizational calendars for the specified range",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an organizational calendar",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "absenceCalendars",
+            "{{CalendarId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Organizational Calendar Events",
+      "item": [
+        {
+          "name": "Creates all the organizational calendar's events for the specified range",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarEvent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarEvent"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarEvent`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarevent-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an organizational calendar's event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarEvent/{{CalendarCalEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarEvent",
+                "{{CalendarCalEventId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarEvent/{CalendarCalEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarevent-calendarcaleventid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a single organizational calendar event added to a calendar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarEvent/{{CalendarCalEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarEvent",
+                "{{CalendarCalEventId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarEvent/{CalendarCalEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarevent-calendarcaleventid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all the organizational calendar's events for the specified range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarEvent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarEvent"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarEvent`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarevent-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an organizational calendar event",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarEvent/{{CalendarCalEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarEvent",
+                "{{CalendarCalEventId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarEvent/{CalendarCalEventId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarevent-calendarcaleventid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The AbsenceCalendarEvent resource provides information about organizational calendar events and lets administrators view and manage the events added to a calendar."
+    },
+    {
+      "name": "Organizational Calendar Subscriber",
+      "item": [
+        {
+          "name": "Create all organizational calendar rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarSubscriber",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarSubscriber"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarSubscriber`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarsubscriber-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an organizational calendar rule",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarSubscriber/{{CalendarSubscriberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarSubscriber",
+                "{{CalendarSubscriberId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarSubscriber/{CalendarSubscriberId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarsubscriber-calendarsubscriberid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all the organizational calendar rules for the specified range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarSubscriber",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarSubscriber"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarSubscriber`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarsubscriber-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an organizational calendar rule",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarSubscriber/{{CalendarSubscriberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarSubscriber",
+                "{{CalendarSubscriberId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarSubscriber/{CalendarSubscriberId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarsubscriber-calendarsubscriberid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an organizational calendar rule",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/absenceCalendars/{{CalendarId}}/child/AbsenceCalendarSubscriber/{{CalendarSubscriberId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "absenceCalendars",
+                "{{CalendarId}}",
+                "child",
+                "AbsenceCalendarSubscriber",
+                "{{CalendarSubscriberId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/absenceCalendars/{CalendarId}/child/AbsenceCalendarSubscriber/{CalendarSubscriberId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-absencecalendars-calendarid-child-absencecalendarsubscriber-calendarsubscriberid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The AbsenceCalendarSubscriber resource provides information about the rules added to organizational calendars and lets administrators view and manage the subscribers for a given calendar."
+    }
+  ]
+}

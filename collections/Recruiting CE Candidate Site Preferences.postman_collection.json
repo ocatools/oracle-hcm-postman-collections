@@ -1,0 +1,683 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting CE Candidate Site Preferences",
+    "description": "The recruitingCECandidateSitePreferences resource includes the details of candidate site preferences. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting CE Candidate Site Preferences (15 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CandidateNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "GeographyId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "JobFamilyId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "JobFunctionCode",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SiteNumber",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a candidate site preference",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCECandidateSitePreferences",
+            "{{CandidateNumber}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all candidate site preferences",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCECandidateSitePreferences"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit all candidate site preferences",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCECandidateSitePreferences"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Preferred Site TC in the Site Preferences of the Recruiting Candidate",
+      "item": [
+        {
+          "name": "Get a candidate site TCP preference",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateSitePreferences",
+                "{{CandidateNumber}}",
+                "child",
+                "siteTCPreferences",
+                "{{SiteNumber}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all candidate site TCP preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateSitePreferences",
+                "{{CandidateNumber}}",
+                "child",
+                "siteTCPreferences"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Submit all details of candidate site TCP preferences",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateSitePreferences",
+                "{{CandidateNumber}}",
+                "child",
+                "siteTCPreferences"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Preferred Job Families",
+          "item": [
+            {
+              "name": "Get a preferred job families of candidate site TCP preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFamilies/{{JobFamilyId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFamilies",
+                    "{{JobFamilyId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFamilies/{JobFamilyId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfamilies-jobfamilyid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all preferred job families of candidate site TCP preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFamilies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFamilies"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFamilies`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfamilies-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Submit all preferred job families of candidate site TCP preferences",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFamilies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFamilies"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFamilies`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfamilies-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The preferredJobFamilies resource is a child of siteTCPreferences. It includes the details of preferred job families of candidate site TCP preferences. Note that the service endpoints in this resource category are only for Oracle internal use."
+        },
+        {
+          "name": "Preferred Job Functions",
+          "item": [
+            {
+              "name": "Create all preferred job functions of a candidate from the Talent Community Pool preferences.",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFunctions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFunctions"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFunctions`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfunctions-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a preferred job function of a candidate from the Talent Community Pool preferences.",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFunctions/{{JobFunctionCode}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFunctions",
+                    "{{JobFunctionCode}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFunctions/{JobFunctionCode}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfunctions-jobfunctioncode-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all preferred job functions of a candidate from the Talent Community Pool preferences.",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredJobFunctions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredJobFunctions"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredJobFunctions`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredjobfunctions-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The preferredJobFunctions resource is the child of the siteTCPreferences resource. It provides the details of preferred job functions of a candidate from the Talent Community Pool preferences. Note that the service endpoints in this resource category are only for Oracle internal use."
+        },
+        {
+          "name": "Preferred Locations",
+          "item": [
+            {
+              "name": "Get a preferred locations of candidate site TCP preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredLocations/{{GeographyId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredLocations",
+                    "{{GeographyId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredLocations/{GeographyId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredlocations-geographyid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all preferred locations of candidate site TCP preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredLocations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredLocations"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredlocations-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Submit all preferred locations of candidate site TCP preferences",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{{CandidateNumber}}/child/siteTCPreferences/{{SiteNumber}}/child/preferredLocations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateSitePreferences",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "siteTCPreferences",
+                    "{{SiteNumber}}",
+                    "child",
+                    "preferredLocations"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCECandidateSitePreferences/{CandidateNumber}/child/siteTCPreferences/{SiteNumber}/child/preferredLocations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatesitepreferences-candidatenumber-child-sitetcpreferences-sitenumber-child-preferredlocations-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The preferredLocations resource is a child of preferredjobFamilies. It includes the details of preferred locations families of candidate site TCP preferences. Note that the service endpoints in this resource category are only for Oracle internal use."
+        }
+      ],
+      "description": "The siteTCPreferences resource is a child of recruitingCECandidateSitePreferences. It includes the details of candidate site TCP preferences. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Oracle HCM — Candidate Profile Metadata",
+    "description": "The recruitingUICandidateProfileMetadata resource provides details about candidate profile metadata. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Candidate Profile Metadata (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "ActionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CandidateNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "TabId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all candidates profile metadata",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUICandidateProfileMetadata"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get candidate profile metadata",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{{CandidateNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUICandidateProfileMetadata",
+            "{{CandidateNumber}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{CandidateNumber}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-candidatenumber-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Candidate Actions",
+      "item": [
+        {
+          "name": "Get a candidate action",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{{CandidateNumber}}/child/CandidateActions/{{ActionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidateProfileMetadata",
+                "{{CandidateNumber}}",
+                "child",
+                "CandidateActions",
+                "{{ActionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{CandidateNumber}/child/CandidateActions/{ActionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-candidatenumber-child-candidateactions-actionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all candidates actions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{{CandidateNumber}}/child/CandidateActions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidateProfileMetadata",
+                "{{CandidateNumber}}",
+                "child",
+                "CandidateActions"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{CandidateNumber}/child/CandidateActions`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-candidatenumber-child-candidateactions-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CandidateActions resource is a child of the recruitingUICandidateProfileMetadata resource and provides details about candidate actions. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Candidate Tabs",
+      "item": [
+        {
+          "name": "Get a candidate tab",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{{CandidateNumber}}/child/CandidateTabs/{{TabId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidateProfileMetadata",
+                "{{CandidateNumber}}",
+                "child",
+                "CandidateTabs",
+                "{{TabId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{CandidateNumber}/child/CandidateTabs/{TabId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-candidatenumber-child-candidatetabs-tabid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all candidates tabs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{{CandidateNumber}}/child/CandidateTabs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUICandidateProfileMetadata",
+                "{{CandidateNumber}}",
+                "child",
+                "CandidateTabs"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUICandidateProfileMetadata/{CandidateNumber}/child/CandidateTabs`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguicandidateprofilemetadata-candidatenumber-child-candidatetabs-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CandidateTabs resource is a child of the recruitingUICandidateProfileMetadata resource and provides details about candidate tabs. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

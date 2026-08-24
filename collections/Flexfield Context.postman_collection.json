@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Flexfield Context",
+    "description": "The recruitingCEFlexFields resource includes the list of the available descriptive flexfield contexts. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Flexfield Context (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "recruitingCEFlexFieldsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "segmentsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a descriptive flexfield's context",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{{recruitingCEFlexFieldsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEFlexFields",
+            "{{recruitingCEFlexFieldsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{recruitingCEFlexFieldsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceflexfields-recruitingceflexfieldsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all descriptive flexfield's contexts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEFlexFields"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceflexfields-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Flexfield Segment",
+      "item": [
+        {
+          "name": "Get a descriptive flexfield segment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{{recruitingCEFlexFieldsUniqID}}/child/segments/{{segmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEFlexFields",
+                "{{recruitingCEFlexFieldsUniqID}}",
+                "child",
+                "segments",
+                "{{segmentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{recruitingCEFlexFieldsUniqID}/child/segments/{segmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceflexfields-recruitingceflexfieldsuniqid-child-segments-segmentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfield segments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{{recruitingCEFlexFieldsUniqID}}/child/segments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEFlexFields",
+                "{{recruitingCEFlexFieldsUniqID}}",
+                "child",
+                "segments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEFlexFields/{recruitingCEFlexFieldsUniqID}/child/segments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingceflexfields-recruitingceflexfieldsuniqid-child-segments-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The recruitingCEFlexFields segments resource includes the list of the available descriptive flexfield segments. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

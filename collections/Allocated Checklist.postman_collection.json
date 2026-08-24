@@ -1,0 +1,1493 @@
+{
+  "info": {
+    "name": "Oracle HCM — Allocated Checklist",
+    "description": "The allocated checklists resource includes all the checklists allocated to a person. It's used to view, allocate, and modify checklist details for a person.\n\nOracle Fusion Cloud HCM REST API — Allocated Checklist (34 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "AllocatedTaskId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "AllocatedTaskId2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "allocatedChecklistsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attachmentsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Allocate a checklist",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/action/allocateChecklist",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "action",
+            "allocateChecklist"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/action/allocateChecklist`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-action-allocatechecklist-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Allocate a new task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/action/allocateNewTask",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}",
+            "action",
+            "allocateNewTask"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/action/allocateNewTask`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-action-allocatenewtask-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Allocate a task from the task library",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/action/allocateTaskFromTaskLibrary",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}",
+            "action",
+            "allocateTaskFromTaskLibrary"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/action/allocateTaskFromTaskLibrary`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-action-allocatetaskfromtasklibrary-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an allocated checklist",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Force close an incomplete checklist",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/action/forceCloseChecklist",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}",
+            "action",
+            "forceCloseChecklist"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/action/forceCloseChecklist`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-action-forceclosechecklist-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all allocated checklists",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an allocated checklist",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an allocated checklist",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "allocatedChecklists",
+            "{{allocatedChecklistsUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Allocated Task",
+      "item": [
+        {
+          "name": "Delete an allocated task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks",
+                "{{AllocatedTaskId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all allocated tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an allocated task",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks",
+                "{{AllocatedTaskId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Reopen a task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/action/reopenTask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks",
+                "{{AllocatedTaskId}}",
+                "action",
+                "reopenTask"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/action/reopenTask`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-action-reopentask-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an allocated task",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks",
+                "{{AllocatedTaskId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update the task status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/action/updateTaskStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "allocatedChecklists",
+                "{{allocatedChecklistsUniqID}}",
+                "child",
+                "allocatedTasks",
+                "{{AllocatedTaskId}}",
+                "action",
+                "updateTaskStatus"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/action/updateTaskStatus`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-action-updatetaskstatus-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Allocated Checklist Task Attributes",
+          "item": [
+            {
+              "name": "Get a flexfield",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/allocatedChecklistTaskFlex/{{AllocatedTaskId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "allocatedChecklistTaskFlex",
+                    "{{AllocatedTaskId2}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/allocatedChecklistTaskFlex/{AllocatedTaskId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-allocatedchecklisttaskflex-allocatedtaskid2-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all flexfields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/allocatedChecklistTaskFlex",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "allocatedChecklistTaskFlex"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/allocatedChecklistTaskFlex`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-allocatedchecklisttaskflex-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Allocated Checklist/Allocated Task/Allocated Checklist Task Attributes category."
+        },
+        {
+          "name": "Attachments",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "attachments"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "documents"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "documents",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "attachments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "documents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "documents",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "allocatedChecklists",
+                    "{{allocatedChecklistsUniqID}}",
+                    "child",
+                    "allocatedTasks",
+                    "{{AllocatedTaskId}}",
+                    "child",
+                    "documents",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "documents",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "documents",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "documents",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-attachments-attachmentsuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/allocatedChecklists/{{allocatedChecklistsUniqID}}/child/allocatedTasks/{{AllocatedTaskId}}/child/documents/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "allocatedChecklists",
+                        "{{allocatedChecklistsUniqID}}",
+                        "child",
+                        "allocatedTasks",
+                        "{{AllocatedTaskId}}",
+                        "child",
+                        "documents",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/allocatedChecklists/{allocatedChecklistsUniqID}/child/allocatedTasks/{AllocatedTaskId}/child/documents/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-allocatedchecklists-allocatedchecklistsuniqid-child-allocatedtasks-allocatedtaskid-child-documents-attachmentsuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The attachments resource is used to view, create, and update attachments."
+        }
+      ],
+      "description": "The allocated tasks resource is a child of the allocated Checklists resource. It includes details of all the allocated tasks."
+    }
+  ]
+}

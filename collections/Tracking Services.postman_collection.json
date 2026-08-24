@@ -1,0 +1,590 @@
+{
+  "info": {
+    "name": "Oracle HCM — Tracking Services",
+    "description": "The trackingServices resource includes all external services that provide wellness-related information to the product. You can retrieve existing tracking services or create new services using this resource.\n\nOracle Fusion Cloud HCM REST API — Tracking Services (14 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "DisplayName",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "authArtifactsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a tracking service",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "trackingServices"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/trackingServices`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a tracking service",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "trackingServices",
+            "{{DisplayName}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a tracking service",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "trackingServices",
+            "{{DisplayName}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all tracking services",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "trackingServices"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a tracking service",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "trackingServices",
+            "{{DisplayName}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authorization Artifacts",
+      "item": [
+        {
+          "name": "Delete an authorization artifact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts/{{authArtifactsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "child",
+                "authArtifacts",
+                "{{authArtifactsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts/{authArtifactsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-authartifactsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all authorization artifacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "child",
+                "authArtifacts"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an authorization artifact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts/{{authArtifactsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "child",
+                "authArtifacts",
+                "{{authArtifactsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts/{authArtifactsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-authartifactsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Artifacts",
+          "item": [
+            {
+              "name": "Delete an Artifacts",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts/{{authArtifactsUniqID}}/enclosure/Artifacts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "trackingServices",
+                    "{{DisplayName}}",
+                    "child",
+                    "authArtifacts",
+                    "{{authArtifactsUniqID}}",
+                    "enclosure",
+                    "Artifacts"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts/{authArtifactsUniqID}/enclosure/Artifacts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-authartifactsuniqid-enclosure-artifacts-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an Artifacts",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts/{{authArtifactsUniqID}}/enclosure/Artifacts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "trackingServices",
+                    "{{DisplayName}}",
+                    "child",
+                    "authArtifacts",
+                    "{{authArtifactsUniqID}}",
+                    "enclosure",
+                    "Artifacts"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts/{authArtifactsUniqID}/enclosure/Artifacts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-authartifactsuniqid-enclosure-artifacts-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace an Artifacts",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/child/authArtifacts/{{authArtifactsUniqID}}/enclosure/Artifacts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "trackingServices",
+                    "{{DisplayName}}",
+                    "child",
+                    "authArtifacts",
+                    "{{authArtifactsUniqID}}",
+                    "enclosure",
+                    "Artifacts"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/child/authArtifacts/{authArtifactsUniqID}/enclosure/Artifacts`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-child-authartifacts-authartifactsuniqid-enclosure-artifacts-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The authArtifacts resource is a child of the trackingServices resource. It includes authorization information required to access a tracking service as a specific user. It's reserved for use with internal connectors."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - ProtocolParams",
+      "item": [
+        {
+          "name": "Delete a ProtocolParams",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/enclosure/ProtocolParams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "enclosure",
+                "ProtocolParams"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/enclosure/ProtocolParams`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-enclosure-protocolparams-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a ProtocolParams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/enclosure/ProtocolParams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "enclosure",
+                "ProtocolParams"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/enclosure/ProtocolParams`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-enclosure-protocolparams-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a ProtocolParams",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/trackingServices/{{DisplayName}}/enclosure/ProtocolParams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "trackingServices",
+                "{{DisplayName}}",
+                "enclosure",
+                "ProtocolParams"
+              ]
+            },
+            "description": "`PUT /hcmRestApi/resources/11.13.18.05/trackingServices/{DisplayName}/enclosure/ProtocolParams`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-trackingservices-displayname-enclosure-protocolparams-put.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

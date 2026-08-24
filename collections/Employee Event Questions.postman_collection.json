@@ -1,0 +1,857 @@
+{
+  "info": {
+    "name": "Oracle HCM — Employee Event Questions",
+    "description": "The EmployeeEventQuestionnairesUI resource provides access to employee event questionnaires.\n\nOracle Fusion Cloud HCM REST API — Employee Event Questions (19 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "QuestionResponseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "QuestionnaireResponseId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Find employee event questionnaires by advanced search query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getEmployeeEventResponseForRegistrants",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions",
+            "action",
+            "getEmployeeEventResponseForRegistrants"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getEmployeeEventResponseForRegistrants`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-action-getemployeeeventresponseforregistrants-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all employee event questionnaires",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an employee event questionnaire",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions",
+            "{{Id}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get employee event questions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getEmployeeEventQuestions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions",
+            "action",
+            "getEmployeeEventQuestions"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getEmployeeEventQuestions`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-action-getemployeeeventquestions-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get employee event response summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/downloadResponseSummary",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions",
+            "action",
+            "downloadResponseSummary"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/downloadResponseSummary`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-action-downloadresponsesummary-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get text responses for event question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getTextResponsesForEventQuestion",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUIEmployeeEventQuestions",
+            "action",
+            "getTextResponsesForEventQuestion"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/action/getTextResponsesForEventQuestion`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-action-gettextresponsesforeventquestion-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Questionnaire Responses",
+      "item": [
+        {
+          "name": "Create a questionnaire response",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUIEmployeeEventQuestions",
+                "{{Id}}",
+                "child",
+                "questionnaireResponses"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a questionnaire response",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUIEmployeeEventQuestions",
+                "{{Id}}",
+                "child",
+                "questionnaireResponses",
+                "{{QuestionnaireResponseId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a questionnaire response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUIEmployeeEventQuestions",
+                "{{Id}}",
+                "child",
+                "questionnaireResponses",
+                "{{QuestionnaireResponseId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all questionnaire responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUIEmployeeEventQuestions",
+                "{{Id}}",
+                "child",
+                "questionnaireResponses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a questionnaire response",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUIEmployeeEventQuestions",
+                "{{Id}}",
+                "child",
+                "questionnaireResponses",
+                "{{QuestionnaireResponseId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Question Responses",
+          "item": [
+            {
+              "name": "Create a question response",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "communicateUIEmployeeEventQuestions",
+                    "{{Id}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a question response",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "communicateUIEmployeeEventQuestions",
+                    "{{Id}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{QuestionResponseId}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a question response",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "communicateUIEmployeeEventQuestions",
+                    "{{Id}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{QuestionResponseId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all question responses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "communicateUIEmployeeEventQuestions",
+                    "{{Id}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a question response",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "communicateUIEmployeeEventQuestions",
+                    "{{Id}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{QuestionResponseId}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuiemployeeeventquestions-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - AnswerLargeObject",
+              "item": [
+                {
+                  "name": "Delete an AnswerLargeObject",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "communicateUIEmployeeEventQuestions",
+                        "{{Id}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get an AnswerLargeObject",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "communicateUIEmployeeEventQuestions",
+                        "{{Id}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace an AnswerLargeObject",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{{Id}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{QuestionResponseId}}/enclosure/AnswerLargeObject",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "communicateUIEmployeeEventQuestions",
+                        "{{Id}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{QuestionResponseId}}",
+                        "enclosure",
+                        "AnswerLargeObject"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/communicateUIEmployeeEventQuestions/{Id}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{QuestionResponseId}/enclosure/AnswerLargeObject`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-2-id-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponseid-enclosure-answerlargeobject-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The questionResponses resource is a child of the questionnaireResponses resource. It includes responses to specific questions within a questionnaire."
+        }
+      ],
+      "description": "The questionnaireResponses resource includes the details of the attempts made by a participant when responding to a questionnaire."
+    }
+  ]
+}

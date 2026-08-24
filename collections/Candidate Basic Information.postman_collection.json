@@ -1,0 +1,759 @@
+{
+  "info": {
+    "name": "Oracle HCM — Candidate Basic Information",
+    "description": "The CandidateBasicInfoVO resource provides details about a candidate's basic information.\n\nOracle Fusion Cloud HCM REST API — Candidate Basic Information (18 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CandidateNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "educationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "languagesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "licensesAndCertificationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "skillsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workExperiencesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a basic information item for a candidate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCECandidateDetails",
+            "{{CandidateNumber}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all basic information details for a candidate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCECandidateDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Candidate Certification Details",
+      "item": [
+        {
+          "name": "Get a certification detail for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/licensesAndCertifications/{{licensesAndCertificationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "licensesAndCertifications",
+                "{{licensesAndCertificationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/licensesAndCertifications/{licensesAndCertificationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-licensesandcertifications-licensesandcertificationsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all certifications for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/licensesAndCertifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "licensesAndCertifications"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/licensesAndCertifications`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-licensesandcertifications-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CandidateSummaryCertificationItemVO resource provides details about a candidate's certifications."
+    },
+    {
+      "name": "Candidate Educational Backgrounds",
+      "item": [
+        {
+          "name": "Get all education details for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/educations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "educations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/educations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-educations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an education detail for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/educations/{{educationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "educations",
+                "{{educationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/educations/{educationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-educations-educationsuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CandidateSummaryEducationItemVO resource provides details about a candidate's education."
+    },
+    {
+      "name": "Candidate Language Proficiencies",
+      "item": [
+        {
+          "name": "Get a language item for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/languages/{{languagesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "languages",
+                "{{languagesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/languages/{languagesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-languages-languagesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all languages for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/languages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "languages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/languages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-languages-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The languages resource provides details about a candidate's language proficiencies."
+    },
+    {
+      "name": "Candidate Previous Experiences",
+      "item": [
+        {
+          "name": "Get a candidate's previous work experience",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "workExperiences",
+                "{{workExperiencesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all work experiences of a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "workExperiences"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Achievements",
+          "item": [
+            {
+              "name": "Delete an Achievements",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Achievements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Achievements"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Achievements`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-achievements-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an Achievements",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Achievements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Achievements"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Achievements`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-achievements-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace an Achievements",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Achievements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Achievements"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Achievements`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-achievements-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Responsibilities",
+          "item": [
+            {
+              "name": "Delete a Responsibilities",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Responsibilities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Responsibilities"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Responsibilities`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-responsibilities-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a Responsibilities",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Responsibilities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Responsibilities"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Responsibilities`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-responsibilities-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a Responsibilities",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/workExperiences/{{workExperiencesUniqID}}/enclosure/Responsibilities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCECandidateDetails",
+                    "{{CandidateNumber}}",
+                    "child",
+                    "workExperiences",
+                    "{{workExperiencesUniqID}}",
+                    "enclosure",
+                    "Responsibilities"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/workExperiences/{workExperiencesUniqID}/enclosure/Responsibilities`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-workexperiences-workexperiencesuniqid-enclosure-responsibilities-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The CandidateSummaryPreviousExpItemVO resource provides details about a candidate's previous work experiences."
+    },
+    {
+      "name": "Candidate Skills",
+      "item": [
+        {
+          "name": "Get a candidate skill item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/skills/{{skillsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "skills",
+                "{{skillsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/skills/{skillsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-skills-skillsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all skill items for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{{CandidateNumber}}/child/skills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCECandidateDetails",
+                "{{CandidateNumber}}",
+                "child",
+                "skills"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCECandidateDetails/{CandidateNumber}/child/skills`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcecandidatedetails-candidatenumber-child-skills-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CandidateSummarySkillItemVO resource provides details about a candidate's skills."
+    }
+  ]
+}

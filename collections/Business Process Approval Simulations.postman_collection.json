@@ -1,0 +1,198 @@
+{
+  "info": {
+    "name": "Oracle HCM — Business Process Approval Simulations",
+    "description": "The businessProcessApprovalSimulations provides approval simulation content.\n\nOracle Fusion Cloud HCM REST API — Business Process Approval Simulations (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "TransactionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create an approval simulation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "businessProcessApprovalSimulations"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-businessprocessapprovalsimulations-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get content of an approval simulation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations/{{TransactionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "businessProcessApprovalSimulations",
+            "{{TransactionId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations/{TransactionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-businessprocessapprovalsimulations-transactionid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get the content of all approval simulations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "businessProcessApprovalSimulations"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-businessprocessapprovalsimulations-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Large Object (LOB) Attributes - content",
+      "item": [
+        {
+          "name": "Get a content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations/{{TransactionId}}/enclosure/content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "businessProcessApprovalSimulations",
+                "{{TransactionId}}",
+                "enclosure",
+                "content"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/businessProcessApprovalSimulations/{TransactionId}/enclosure/content`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-businessprocessapprovalsimulations-transactionid-enclosure-content-get.html)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

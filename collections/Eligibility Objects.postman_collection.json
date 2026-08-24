@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Oracle HCM — Eligibility Objects",
+    "description": "The eligibilityObjects resource provides the list of eligibility objects for a worker.\n\nOracle Fusion Cloud HCM REST API — Eligibility Objects (10 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "eligibilityObjectProfilesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eligibilityObjectsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create an eligibility object",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "eligibilityObjects"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/eligibilityObjects`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an eligibility object",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "eligibilityObjects",
+            "{{eligibilityObjectsUniqID}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all eligibility objects",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "eligibilityObjects"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/eligibilityObjects`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an eligibility object",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "eligibilityObjects",
+            "{{eligibilityObjectsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an eligibility object",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "eligibilityObjects",
+            "{{eligibilityObjectsUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eligibility Object Profiles",
+      "item": [
+        {
+          "name": "Create an eligibility object profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}/child/eligibilityObjectProfiles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "eligibilityObjects",
+                "{{eligibilityObjectsUniqID}}",
+                "child",
+                "eligibilityObjectProfiles"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}/child/eligibilityObjectProfiles`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-child-eligibilityobjectprofiles-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an eligibility object profile",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}/child/eligibilityObjectProfiles/{{eligibilityObjectProfilesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "eligibilityObjects",
+                "{{eligibilityObjectsUniqID}}",
+                "child",
+                "eligibilityObjectProfiles",
+                "{{eligibilityObjectProfilesUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}/child/eligibilityObjectProfiles/{eligibilityObjectProfilesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-child-eligibilityobjectprofiles-eligibilityobjectprofilesuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all eligibility object profiles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}/child/eligibilityObjectProfiles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "eligibilityObjects",
+                "{{eligibilityObjectsUniqID}}",
+                "child",
+                "eligibilityObjectProfiles"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}/child/eligibilityObjectProfiles`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-child-eligibilityobjectprofiles-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an eligibility object profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}/child/eligibilityObjectProfiles/{{eligibilityObjectProfilesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "eligibilityObjects",
+                "{{eligibilityObjectsUniqID}}",
+                "child",
+                "eligibilityObjectProfiles",
+                "{{eligibilityObjectProfilesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}/child/eligibilityObjectProfiles/{eligibilityObjectProfilesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-child-eligibilityobjectprofiles-eligibilityobjectprofilesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an eligibility object profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/eligibilityObjects/{{eligibilityObjectsUniqID}}/child/eligibilityObjectProfiles/{{eligibilityObjectProfilesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "eligibilityObjects",
+                "{{eligibilityObjectsUniqID}}",
+                "child",
+                "eligibilityObjectProfiles",
+                "{{eligibilityObjectProfilesUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/eligibilityObjects/{eligibilityObjectsUniqID}/child/eligibilityObjectProfiles/{eligibilityObjectProfilesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-eligibilityobjects-eligibilityobjectsuniqid-child-eligibilityobjectprofiles-eligibilityobjectprofilesuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The eligibilityObjectProfiles resource provides the list of eligibility profiles for a worker."
+    }
+  ]
+}

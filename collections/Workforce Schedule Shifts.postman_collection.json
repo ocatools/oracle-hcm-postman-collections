@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Workforce Schedule Shifts",
+    "description": "The workforceScheduleShifts resource provides information about workforce schedule shifts.\n\nOracle Fusion Cloud HCM REST API — Workforce Schedule Shifts (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "ScheduleShiftDetailId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ScheduleShiftId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a workforce schedule shift",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{{ScheduleShiftId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceScheduleShifts",
+            "{{ScheduleShiftId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{ScheduleShiftId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcescheduleshifts-scheduleshiftid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all workforce schedule shifts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceScheduleShifts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "workforceScheduleShifts"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceScheduleShifts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcescheduleshifts-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Schedule Shift Details",
+      "item": [
+        {
+          "name": "Get a single schedule shift details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{{ScheduleShiftId}}/child/workforceScheduleShiftDetails/{{ScheduleShiftDetailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "workforceScheduleShifts",
+                "{{ScheduleShiftId}}",
+                "child",
+                "workforceScheduleShiftDetails",
+                "{{ScheduleShiftDetailId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{ScheduleShiftId}/child/workforceScheduleShiftDetails/{ScheduleShiftDetailId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcescheduleshifts-scheduleshiftid-child-workforcescheduleshiftdetails-scheduleshiftdetailid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all single schedule shift details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{{ScheduleShiftId}}/child/workforceScheduleShiftDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "workforceScheduleShifts",
+                "{{ScheduleShiftId}}",
+                "child",
+                "workforceScheduleShiftDetails"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/workforceScheduleShifts/{ScheduleShiftId}/child/workforceScheduleShiftDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-workforcescheduleshifts-scheduleshiftid-child-workforcescheduleshiftdetails-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The WorkforceScheduleShiftDetails resource provides information specific to each schedule shift detail."
+    }
+  ]
+}

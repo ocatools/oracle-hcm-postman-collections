@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Oracle HCM — Time Attributes",
+    "description": "The timeAttributes resource retrieves the list of time attributes that the time events, time records, or schedule REST services can handle.\n\nOracle Fusion Cloud HCM REST API — Time Attributes (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "dataSourceCriteriaBindsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dataSourceUsageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "timeAttributesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a time attribute",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes/{{timeAttributesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeAttributes",
+            "{{timeAttributesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes/{timeAttributesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-timeattributesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all time attributes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "timeAttributes"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Data Source Usages",
+      "item": [
+        {
+          "name": "Get all data sources associated with the time attribute",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes/{{timeAttributesUniqID}}/child/dataSourceUsages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeAttributes",
+                "{{timeAttributesUniqID}}",
+                "child",
+                "dataSourceUsages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes/{timeAttributesUniqID}/child/dataSourceUsages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-timeattributesuniqid-child-datasourceusages-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the data source associated with the time attribute",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes/{{timeAttributesUniqID}}/child/dataSourceUsages/{{dataSourceUsageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "timeAttributes",
+                "{{timeAttributesUniqID}}",
+                "child",
+                "dataSourceUsages",
+                "{{dataSourceUsageId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes/{timeAttributesUniqID}/child/dataSourceUsages/{dataSourceUsageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-timeattributesuniqid-child-datasourceusages-datasourceusageid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Data Source Criteria Binds",
+          "item": [
+            {
+              "name": "Get all data source criteria binds",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes/{{timeAttributesUniqID}}/child/dataSourceUsages/{{dataSourceUsageId}}/child/dataSourceCriteriaBinds",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeAttributes",
+                    "{{timeAttributesUniqID}}",
+                    "child",
+                    "dataSourceUsages",
+                    "{{dataSourceUsageId}}",
+                    "child",
+                    "dataSourceCriteriaBinds"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes/{timeAttributesUniqID}/child/dataSourceUsages/{dataSourceUsageId}/child/dataSourceCriteriaBinds`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-timeattributesuniqid-child-datasourceusages-datasourceusageid-child-datasourcecriteriabinds-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get the data source criterion bind",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/timeAttributes/{{timeAttributesUniqID}}/child/dataSourceUsages/{{dataSourceUsageId}}/child/dataSourceCriteriaBinds/{{dataSourceCriteriaBindsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "timeAttributes",
+                    "{{timeAttributesUniqID}}",
+                    "child",
+                    "dataSourceUsages",
+                    "{{dataSourceUsageId}}",
+                    "child",
+                    "dataSourceCriteriaBinds",
+                    "{{dataSourceCriteriaBindsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/timeAttributes/{timeAttributesUniqID}/child/dataSourceUsages/{dataSourceUsageId}/child/dataSourceCriteriaBinds/{dataSourceCriteriaBindsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-timeattributes-timeattributesuniqid-child-datasourceusages-datasourceusageid-child-datasourcecriteriabinds-datasourcecriteriabindsuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The dataSourceCriteriaBinds resource is the child of the data source usages resource, and the grandchild of the time attributes resource. It exposes the bind variables and finders required to get some time attribute values."
+        }
+      ],
+      "description": "The dataSourceUsages resource is a child of the time attributes resource. It retrieves the data source usage details using the time attribute field identifier. The identifier is also used to get the time attribute values."
+    }
+  ]
+}

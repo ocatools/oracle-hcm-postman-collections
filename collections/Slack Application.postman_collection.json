@@ -1,0 +1,485 @@
+{
+  "info": {
+    "name": "Oracle HCM — Slack Application",
+    "description": "The CampaignSlackapplicationsUIVO resource provides access to Slack application configurations for campaigns.\n\nOracle Fusion Cloud HCM REST API — Slack Application (11 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CampSlackAPPId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CampSlackAPPInstId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a Slack application",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUISlackApps`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Slack application",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps",
+            "{{CampSlackAPPId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Exchange code for the token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/action/exchangeCodeForToken",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps",
+            "action",
+            "exchangeCodeForToken"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/action/exchangeCodeForToken`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-action-exchangecodefortoken-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Slack application",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps",
+            "{{CampSlackAPPId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all Slack applications",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUISlackApps`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Slack application",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "communicateUISlackApps",
+            "{{CampSlackAPPId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Installed Slack Application",
+      "item": [
+        {
+          "name": "Create a Slack application installation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}/child/installedSlackApps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUISlackApps",
+                "{{CampSlackAPPId}}",
+                "child",
+                "installedSlackApps"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}/child/installedSlackApps`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-child-installedslackapps-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a Slack application installation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}/child/installedSlackApps/{{CampSlackAPPInstId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUISlackApps",
+                "{{CampSlackAPPId}}",
+                "child",
+                "installedSlackApps",
+                "{{CampSlackAPPInstId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}/child/installedSlackApps/{CampSlackAPPInstId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-child-installedslackapps-campslackappinstid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a Slack application installation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}/child/installedSlackApps/{{CampSlackAPPInstId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUISlackApps",
+                "{{CampSlackAPPId}}",
+                "child",
+                "installedSlackApps",
+                "{{CampSlackAPPInstId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}/child/installedSlackApps/{CampSlackAPPInstId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-child-installedslackapps-campslackappinstid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all installed Slack applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}/child/installedSlackApps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUISlackApps",
+                "{{CampSlackAPPId}}",
+                "child",
+                "installedSlackApps"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}/child/installedSlackApps`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-child-installedslackapps-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a Slack application installation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{{CampSlackAPPId}}/child/installedSlackApps/{{CampSlackAPPInstId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "communicateUISlackApps",
+                "{{CampSlackAPPId}}",
+                "child",
+                "installedSlackApps",
+                "{{CampSlackAPPInstId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/communicateUISlackApps/{CampSlackAPPId}/child/installedSlackApps/{CampSlackAPPInstId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-communicateuislackapps-campslackappid-child-installedslackapps-campslackappinstid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The installedSlackApps resource provides access to Slack application installations."
+    }
+  ]
+}

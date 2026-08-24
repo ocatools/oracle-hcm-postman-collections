@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Oracle HCM — Jobs",
+    "description": "The jobs resource provides the details of all jobs as on a specified date. You can retrieve, create, and update the jobs.\n\nOracle Fusion Cloud HCM REST API — Jobs (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "JobCustomerFlexUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jobsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "validGradesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a job",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs/{{jobsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobs",
+            "{{jobsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs/{jobsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-jobsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all jobs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobs"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Jobs V2 Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Get a descriptive flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs/{{jobsUniqID}}/child/JobCustomerFlex/{{JobCustomerFlexUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobs",
+                "{{jobsUniqID}}",
+                "child",
+                "JobCustomerFlex",
+                "{{JobCustomerFlexUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs/{jobsUniqID}/child/JobCustomerFlex/{JobCustomerFlexUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-jobsuniqid-child-jobcustomerflex-jobcustomerflexuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs/{{jobsUniqID}}/child/JobCustomerFlex",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobs",
+                "{{jobsUniqID}}",
+                "child",
+                "JobCustomerFlex"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs/{jobsUniqID}/child/JobCustomerFlex`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-jobsuniqid-child-jobcustomerflex-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Jobs/Jobs V2 Descriptive Flexfields category."
+    },
+    {
+      "name": "Jobs Valid Grades",
+      "item": [
+        {
+          "name": "Get a job valid grade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs/{{jobsUniqID}}/child/validGrades/{{validGradesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobs",
+                "{{jobsUniqID}}",
+                "child",
+                "validGrades",
+                "{{validGradesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs/{jobsUniqID}/child/validGrades/{validGradesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-jobsuniqid-child-validgrades-validgradesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all job valid grades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobs/{{jobsUniqID}}/child/validGrades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobs",
+                "{{jobsUniqID}}",
+                "child",
+                "validGrades"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobs/{jobsUniqID}/child/validGrades`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobs-jobsuniqid-child-validgrades-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Finds all the jobs valid grades that match the specified job identifier."
+    }
+  ]
+}

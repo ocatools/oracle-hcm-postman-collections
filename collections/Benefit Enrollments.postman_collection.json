@@ -1,0 +1,435 @@
+{
+  "info": {
+    "name": "Oracle HCM — Benefit Enrollments",
+    "description": "The benefitEnrollments resource includes a list of all active enrollments. It identifies the plans or options-in-plans in which a participant is enrolled, either through explicit elections or due to default or automatic enrollments. The resource always identifies a plan and the life event reason. In this context, the enrollment might be due to open enrollment. Where applicable, the elected program and option are identified.\n\nOracle Fusion Cloud HCM REST API — Benefit Enrollments (10 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "CoveredDependentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "EnrollmentResultId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProviderOrganizationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProviderOrganizationRoleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RateValueId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all enrollments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "benefitEnrollments"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an enrollment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "benefitEnrollments",
+            "{{EnrollmentResultId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Costs",
+      "item": [
+        {
+          "name": "Get a cost",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/costs/{{RateValueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "costs",
+                "{{RateValueId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/costs/{RateValueId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-costs-ratevalueid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all costs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/costs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "costs"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/costs`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-costs-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The costs resource is a child of the benefitEnrollments resource. It includes amounts, tax consequences and other information about standard rates, total flex credits, and imputed income calculated for a participant enrolled in a plan or option-in-plan."
+    },
+    {
+      "name": "Dependents",
+      "item": [
+        {
+          "name": "Get a covered dependent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/dependents/{{CoveredDependentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "dependents",
+                "{{CoveredDependentId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/dependents/{CoveredDependentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-dependents-covereddependentid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all covered dependents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/dependents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "dependents"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/dependents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-dependents-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The dependents resource is a child of the benefitEnrollments resource. It includes person records that a participant designated as dependents in the context of a program, plan type in program, or plan. The level at which dependent designations occur is defined at the program level for plans-in-program or at the plan level for plans-not-in-program."
+    },
+    {
+      "name": "Providers",
+      "item": [
+        {
+          "name": "Get a plan provider",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/providers/{{ProviderOrganizationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "providers",
+                "{{ProviderOrganizationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/providers/{ProviderOrganizationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-providers-providerorganizationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all plan providers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/providers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitEnrollments",
+                "{{EnrollmentResultId}}",
+                "child",
+                "providers"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/providers`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-providers-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Provider Roles",
+          "item": [
+            {
+              "name": "Get a role",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/providers/{{ProviderOrganizationId}}/child/providerRoles/{{ProviderOrganizationRoleId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "benefitEnrollments",
+                    "{{EnrollmentResultId}}",
+                    "child",
+                    "providers",
+                    "{{ProviderOrganizationId}}",
+                    "child",
+                    "providerRoles",
+                    "{{ProviderOrganizationRoleId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/providers/{ProviderOrganizationId}/child/providerRoles/{ProviderOrganizationRoleId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-providers-providerorganizationid-child-providerroles-providerorganizationroleid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all roles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitEnrollments/{{EnrollmentResultId}}/child/providers/{{ProviderOrganizationId}}/child/providerRoles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "benefitEnrollments",
+                    "{{EnrollmentResultId}}",
+                    "child",
+                    "providers",
+                    "{{ProviderOrganizationId}}",
+                    "child",
+                    "providerRoles"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitEnrollments/{EnrollmentResultId}/child/providers/{ProviderOrganizationId}/child/providerRoles`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitenrollments-enrollmentresultid-child-providers-providerorganizationid-child-providerroles-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The providerRoles resource is a child of the providers resource. It includes the services or functions performed by an organization to the participants of the enrolled plan."
+        }
+      ],
+      "description": "The providers resource is a child of the benefitEnrollments resource. It includes the external or internal organizations responsible for providing goods or services to the participants of the enrolled plan, such as third party agents and self-insured companies."
+    }
+  ]
+}

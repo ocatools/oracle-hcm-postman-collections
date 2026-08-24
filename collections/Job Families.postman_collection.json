@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Job Families",
+    "description": "The jobFamilies resource provides the details of all the job families as on a specified date. You can retrieve the job families.\n\nOracle Fusion Cloud HCM REST API — Job Families (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "JobFamilyDFFUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jobFamiliesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a job family",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobFamilies/{{jobFamiliesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobFamilies",
+            "{{jobFamiliesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobFamilies/{jobFamiliesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobfamilies-jobfamiliesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all job families",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobFamilies",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobFamilies"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobFamilies`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobfamilies-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Job Families V2 Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Get a descriptive flexfield of job family",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobFamilies/{{jobFamiliesUniqID}}/child/JobFamilyDFF/{{JobFamilyDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobFamilies",
+                "{{jobFamiliesUniqID}}",
+                "child",
+                "JobFamilyDFF",
+                "{{JobFamilyDFFUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobFamilies/{jobFamiliesUniqID}/child/JobFamilyDFF/{JobFamilyDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobfamilies-jobfamiliesuniqid-child-jobfamilydff-jobfamilydffuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields of job family",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobFamilies/{{jobFamiliesUniqID}}/child/JobFamilyDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobFamilies",
+                "{{jobFamiliesUniqID}}",
+                "child",
+                "JobFamilyDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobFamilies/{jobFamiliesUniqID}/child/JobFamilyDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobfamilies-jobfamiliesuniqid-child-jobfamilydff-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Job Families/Job Families V2 Descriptive Flexfields category."
+    }
+  ]
+}

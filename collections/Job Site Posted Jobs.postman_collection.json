@@ -1,0 +1,682 @@
+{
+  "info": {
+    "name": "Oracle HCM — Job Site Posted Jobs",
+    "description": "The recruitingJobSitePostedJobs resource provides details about the publicly posted job requisitions. Note that the service endpoints in this resource category can only be used by approved Oracle Cloud Marketplace partners.\n\nOracle Fusion Cloud HCM REST API — Job Site Posted Jobs (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionMediaLinkId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otherWorkLocationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "recruitingJobSitePostedJobsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "requisitionAdditionalAttributesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "requisitionLanguagesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "secondaryLocationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "skillsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get details about a posted job requisition",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingJobSitePostedJobs",
+            "{{recruitingJobSitePostedJobsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get details about all posted requisitions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingJobSitePostedJobs"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Recruiting Requisition Additional Attributes",
+      "item": [
+        {
+          "name": "Get details about all additional attributes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionAdditionalAttributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "requisitionAdditionalAttributes"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionAdditionalAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionadditionalattributes-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get details about an additional attribute",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionAdditionalAttributes/{{requisitionAdditionalAttributesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "requisitionAdditionalAttributes",
+                "{{requisitionAdditionalAttributesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionAdditionalAttributes/{requisitionAdditionalAttributesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionadditionalattributes-requisitionadditionalattributesuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The requisitionAdditionalAttributes resource provides the additional attributes of the posted job requisition. Note that the service endpoints in this resource category can only be used by approved Oracle Cloud Marketplace partners."
+    },
+    {
+      "name": "Requisition Languages",
+      "item": [
+        {
+          "name": "Get the details of all the required languages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "requisitionLanguages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the details of the required language",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "requisitionLanguages",
+                "{{requisitionLanguagesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Other Work Locations",
+          "item": [
+            {
+              "name": "Get the details of all the other work locations",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/otherWorkLocations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "otherWorkLocations"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/otherWorkLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-otherworklocations-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get the details of the other work location",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/otherWorkLocations/{{otherWorkLocationsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "otherWorkLocations",
+                    "{{otherWorkLocationsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/otherWorkLocations/{otherWorkLocationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-otherworklocations-otherworklocationsuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The otherWorkLocations resource is a child of the requisitionLanguages resource. It provides the details of the other work locations used in the job distribution. Note that the service endpoints in this resource category can only be used by approved Oracle Cloud Marketplace partners."
+        },
+        {
+          "name": "Requisition Media",
+          "item": [
+            {
+              "name": "Get the details of all the media",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/media",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "media"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/media`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-media-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get the details of the media",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/media/{{RequisitionMediaLinkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "media",
+                    "{{RequisitionMediaLinkId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/media/{RequisitionMediaLinkId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-media-requisitionmedialinkid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The media resource is a child of requisitionLanguages. It includes the details of the type of media used in the job distribution."
+        },
+        {
+          "name": "Requisition Skills",
+          "item": [
+            {
+              "name": "Get details about a skill",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/skills/{{skillsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "skills",
+                    "{{skillsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/skills/{skillsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-skills-skillsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get details about all the skills",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/skills",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "skills"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/skills`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-skills-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The skills resource provides details about the skills included in the job requisition."
+        },
+        {
+          "name": "Secondary Locations",
+          "item": [
+            {
+              "name": "Get the details of a secondary location",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/secondaryLocations/{{secondaryLocationsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "secondaryLocations",
+                    "{{secondaryLocationsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/secondaryLocations/{secondaryLocationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-secondarylocations-secondarylocationsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get the details of all the secondary locations",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/requisitionLanguages/{{requisitionLanguagesUniqID}}/child/secondaryLocations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingJobSitePostedJobs",
+                    "{{recruitingJobSitePostedJobsUniqID}}",
+                    "child",
+                    "requisitionLanguages",
+                    "{{requisitionLanguagesUniqID}}",
+                    "child",
+                    "secondaryLocations"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/requisitionLanguages/{requisitionLanguagesUniqID}/child/secondaryLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-requisitionlanguages-requisitionlanguagesuniqid-child-secondarylocations-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The secondaryLocations resource includes all the details of the secondary preferred location for the job distribution."
+        }
+      ],
+      "description": "The requisitionLanguages resource is a child of jobDistributionDetails. It includes the details of the languages mentioned in the job description."
+    },
+    {
+      "name": "Requisition Skills",
+      "item": [
+        {
+          "name": "Get details about a skill",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/skills/{{skillsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "skills",
+                "{{skillsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/skills/{skillsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-skills-skillsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get details about all the skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{{recruitingJobSitePostedJobsUniqID}}/child/skills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingJobSitePostedJobs",
+                "{{recruitingJobSitePostedJobsUniqID}}",
+                "child",
+                "skills"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingJobSitePostedJobs/{recruitingJobSitePostedJobsUniqID}/child/skills`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingjobsitepostedjobs-recruitingjobsitepostedjobsuniqid-child-skills-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The skills resource provides details about the skills included in the job requisition."
+    }
+  ]
+}

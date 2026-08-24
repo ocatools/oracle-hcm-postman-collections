@@ -1,0 +1,683 @@
+{
+  "info": {
+    "name": "Oracle HCM — Incident ID",
+    "description": "Health survey events submitted by employees to record health and related details.\n\nOracle Fusion Cloud HCM REST API — Incident ID (15 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "AttachmentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "IncidentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "QuestionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a health survey",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "healthSurveys"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/healthSurveys`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a health survey",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "healthSurveys",
+            "{{IncidentId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all health surveys",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "healthSurveys"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Incident ID",
+      "item": [
+        {
+          "name": "Create a questionnaire response",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "healthSurveys",
+                "{{IncidentId}}",
+                "child",
+                "QuestionnaireResponses"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a questionnaire response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "healthSurveys",
+                "{{IncidentId}}",
+                "child",
+                "QuestionnaireResponses",
+                "{{QuestionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all questionnaire responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "healthSurveys",
+                "{{IncidentId}}",
+                "child",
+                "QuestionnaireResponses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Attachments",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "healthSurveys",
+                    "{{IncidentId}}",
+                    "child",
+                    "QuestionnaireResponses",
+                    "{{QuestionId}}",
+                    "child",
+                    "Attachments"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "healthSurveys",
+                    "{{IncidentId}}",
+                    "child",
+                    "QuestionnaireResponses",
+                    "{{QuestionId}}",
+                    "child",
+                    "Attachments",
+                    "{{AttachmentsUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "healthSurveys",
+                    "{{IncidentId}}",
+                    "child",
+                    "QuestionnaireResponses",
+                    "{{QuestionId}}",
+                    "child",
+                    "Attachments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "healthSurveys",
+                    "{{IncidentId}}",
+                    "child",
+                    "QuestionnaireResponses",
+                    "{{QuestionId}}",
+                    "child",
+                    "Attachments",
+                    "{{AttachmentsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "healthSurveys",
+                    "{{IncidentId}}",
+                    "child",
+                    "QuestionnaireResponses",
+                    "{{QuestionId}}",
+                    "child",
+                    "Attachments",
+                    "{{AttachmentsUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "healthSurveys",
+                        "{{IncidentId}}",
+                        "child",
+                        "QuestionnaireResponses",
+                        "{{QuestionId}}",
+                        "child",
+                        "Attachments",
+                        "{{AttachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "healthSurveys",
+                        "{{IncidentId}}",
+                        "child",
+                        "QuestionnaireResponses",
+                        "{{QuestionId}}",
+                        "child",
+                        "Attachments",
+                        "{{AttachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "healthSurveys",
+                        "{{IncidentId}}",
+                        "child",
+                        "QuestionnaireResponses",
+                        "{{QuestionId}}",
+                        "child",
+                        "Attachments",
+                        "{{AttachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/healthSurveys/{{IncidentId}}/child/QuestionnaireResponses/{{QuestionId}}/child/Attachments/{{AttachmentsUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "healthSurveys",
+                        "{{IncidentId}}",
+                        "child",
+                        "QuestionnaireResponses",
+                        "{{QuestionId}}",
+                        "child",
+                        "Attachments",
+                        "{{AttachmentsUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/healthSurveys/{IncidentId}/child/QuestionnaireResponses/{QuestionId}/child/Attachments/{AttachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-healthsurveys-incidentid-child-questionnaireresponses-questionid-child-attachments-attachmentsuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The attachments resource is used to view, create, and update attachments."
+        }
+      ],
+      "description": "Questions and responses to use in a questionnaire in a health survey incident."
+    }
+  ]
+}

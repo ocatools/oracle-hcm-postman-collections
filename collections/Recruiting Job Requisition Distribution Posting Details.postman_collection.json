@@ -1,0 +1,284 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Job Requisition Distribution Posting Details",
+    "description": "The jobPostingDetails resource includes all the details of the job posting. Note that the service endpoints in this resource category can only be used by approved Oracle Cloud Marketplace partners.\n\nOracle Fusion Cloud HCM REST API — Recruiting Job Requisition Distribution Posting Details (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ResultId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get details of a job posting",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails/{{RequisitionNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobPostingDetails",
+            "{{RequisitionNumber}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobPostingDetails/{RequisitionNumber}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-requisitionnumber-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get details of all job postings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobPostingDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/jobPostingDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Post details of all job postings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "jobPostingDetails"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/jobPostingDetails`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Job Posting on the Job Boards",
+      "item": [
+        {
+          "name": "Get details of a job posting on job boards",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails/{{RequisitionNumber}}/child/jobBoards/{{ResultId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobPostingDetails",
+                "{{RequisitionNumber}}",
+                "child",
+                "jobBoards",
+                "{{ResultId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobPostingDetails/{RequisitionNumber}/child/jobBoards/{ResultId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-requisitionnumber-child-jobboards-resultid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get details of all job postings on job boards",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails/{{RequisitionNumber}}/child/jobBoards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobPostingDetails",
+                "{{RequisitionNumber}}",
+                "child",
+                "jobBoards"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/jobPostingDetails/{RequisitionNumber}/child/jobBoards`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-requisitionnumber-child-jobboards-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Post details of all job postings on job boards",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/jobPostingDetails/{{RequisitionNumber}}/child/jobBoards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "jobPostingDetails",
+                "{{RequisitionNumber}}",
+                "child",
+                "jobBoards"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/jobPostingDetails/{RequisitionNumber}/child/jobBoards`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-jobpostingdetails-requisitionnumber-child-jobboards-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The jobBoards resource is a child of jobPostingDetails. It includes the details of job postings on job boards."
+    }
+  ]
+}

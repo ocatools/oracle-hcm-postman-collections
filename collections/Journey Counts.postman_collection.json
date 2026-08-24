@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Oracle HCM — Journey Counts",
+    "description": "The journeyCounts resource provides counts of a worker journey.\n\nOracle Fusion Cloud HCM REST API — Journey Counts (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "SearchId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "facetsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "valuesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a journey count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts/{{SearchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyCounts",
+            "{{SearchId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts/{SearchId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-searchid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all journey counts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "journeyCounts"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Facets",
+      "item": [
+        {
+          "name": "Get a facet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts/{{SearchId}}/child/facets/{{facetsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyCounts",
+                "{{SearchId}}",
+                "child",
+                "facets",
+                "{{facetsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts/{SearchId}/child/facets/{facetsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-searchid-child-facets-facetsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all facets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts/{{SearchId}}/child/facets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "journeyCounts",
+                "{{SearchId}}",
+                "child",
+                "facets"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts/{SearchId}/child/facets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-searchid-child-facets-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Values",
+          "item": [
+            {
+              "name": "Get a value",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts/{{SearchId}}/child/facets/{{facetsUniqID}}/child/values/{{valuesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "journeyCounts",
+                    "{{SearchId}}",
+                    "child",
+                    "facets",
+                    "{{facetsUniqID}}",
+                    "child",
+                    "values",
+                    "{{valuesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts/{SearchId}/child/facets/{facetsUniqID}/child/values/{valuesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-searchid-child-facets-facetsuniqid-child-values-valuesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all values",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/journeyCounts/{{SearchId}}/child/facets/{{facetsUniqID}}/child/values",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "journeyCounts",
+                    "{{SearchId}}",
+                    "child",
+                    "facets",
+                    "{{facetsUniqID}}",
+                    "child",
+                    "values"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/journeyCounts/{SearchId}/child/facets/{facetsUniqID}/child/values`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-journeycounts-searchid-child-facets-facetsuniqid-child-values-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The values resource is a child of the journeyCounts resource and includes all the values for the search filters in the worker journey."
+        }
+      ],
+      "description": "The facets resource is a child of the journeyCounts resource and includes all the search filters in the worker journey."
+    }
+  ]
+}

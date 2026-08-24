@@ -1,0 +1,241 @@
+{
+  "info": {
+    "name": "Oracle HCM — Flow Patterns",
+    "description": "The flowPatterns resource provides the ability for submission of payroll flows.\n\nOracle Fusion Cloud HCM REST API — Flow Patterns (5 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "FlowId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "FlowParameterId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a flow pattern",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowPatterns/{{FlowId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowPatterns",
+            "{{FlowId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/flowPatterns/{FlowId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowpatterns-flowid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all flow patterns",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowPatterns",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowPatterns"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/flowPatterns`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowpatterns-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit a flow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowPatterns/{{FlowId}}/action/submitFlow",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowPatterns",
+            "{{FlowId}}",
+            "action",
+            "submitFlow"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/flowPatterns/{FlowId}/action/submitFlow`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowpatterns-flowid-action-submitflow-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Flow Parameters",
+      "item": [
+        {
+          "name": "Get a flow parameter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowPatterns/{{FlowId}}/child/flowParameters/{{FlowParameterId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowPatterns",
+                "{{FlowId}}",
+                "child",
+                "flowParameters",
+                "{{FlowParameterId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/flowPatterns/{FlowId}/child/flowParameters/{FlowParameterId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowpatterns-flowid-child-flowparameters-flowparameterid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all flow parameters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowPatterns/{{FlowId}}/child/flowParameters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowPatterns",
+                "{{FlowId}}",
+                "child",
+                "flowParameters"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/flowPatterns/{FlowId}/child/flowParameters`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowpatterns-flowid-child-flowparameters-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The flowParameters resource is the child of the flowPatterns resource and provides the ability to define and maintain user-defined payroll flows."
+    }
+  ]
+}

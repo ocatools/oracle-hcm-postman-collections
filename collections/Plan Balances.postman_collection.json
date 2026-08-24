@@ -1,0 +1,507 @@
+{
+  "info": {
+    "name": "Oracle HCM — Plan Balances",
+    "description": "The planBalances resource provides the remaining balance on a worker's absence plan enrollments, along with summary-level or detailed information on all transactions that have impacted the balance on the plan.\n\nOracle Fusion Cloud HCM REST API — Plan Balances (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "personAccrualEntryDtlId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "planBalanceDetailsId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "planBalanceYearEndId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "planBalancesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transactionTypeCode",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "unvestedDetailsId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a plan balance",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "planBalances",
+            "{{planBalancesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all plan balances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "planBalances"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Details",
+      "item": [
+        {
+          "name": "Get a plan balance transaction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/details/{{planBalanceDetailsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "details",
+                "{{planBalanceDetailsId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/details/{planBalanceDetailsId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-details-planbalancedetailsid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all plan balance transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/details",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "details"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/details`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-details-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The details resource is a child of the planBalances resource and provides details of each transaction type available for the absence plan."
+    },
+    {
+      "name": "Plan Balance Details",
+      "item": [
+        {
+          "name": "Get a plan balance detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/planBalanceDetails/{{personAccrualEntryDtlId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "planBalanceDetails",
+                "{{personAccrualEntryDtlId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/planBalanceDetails/{personAccrualEntryDtlId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-planbalancedetails-personaccrualentrydtlid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all plan balance details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/planBalanceDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "planBalanceDetails"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/planBalanceDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-planbalancedetails-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The planBalanceDetails resource is a child of the planBalances resource and provides detailed information on all transactions that impact the balance on the plan."
+    },
+    {
+      "name": "Plan Balance Summaries",
+      "item": [
+        {
+          "name": "Get a plan balance summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/planBalanceSummary/{{transactionTypeCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "planBalanceSummary",
+                "{{transactionTypeCode}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/planBalanceSummary/{transactionTypeCode}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-planbalancesummary-transactiontypecode-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all plan balance summaries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/planBalanceSummary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "planBalanceSummary"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/planBalanceSummary`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-planbalancesummary-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The planBalanceSummary resource is a child of the planBalances resource and provides summary-level information on all transactions that impact the balance on the plan."
+    },
+    {
+      "name": "Unvested Balance Details",
+      "item": [
+        {
+          "name": "Get all unvested balance transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/unvestedDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "unvestedDetails"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/unvestedDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-unvesteddetails-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an unvested balance transaction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/unvestedDetails/{{unvestedDetailsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "unvestedDetails",
+                "{{unvestedDetailsId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/unvestedDetails/{unvestedDetailsId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-unvesteddetails-unvesteddetailsid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The unvestedBalanceDetails resource is a child of the planBalances resource and provides the details of balance transactions that are unvested."
+    },
+    {
+      "name": "Year End Details",
+      "item": [
+        {
+          "name": "Get a year-end detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/yearEndDetails/{{planBalanceYearEndId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "yearEndDetails",
+                "{{planBalanceYearEndId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/yearEndDetails/{planBalanceYearEndId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-yearenddetails-planbalanceyearendid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all year-end details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/planBalances/{{planBalancesUniqID}}/child/yearEndDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "planBalances",
+                "{{planBalancesUniqID}}",
+                "child",
+                "yearEndDetails"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/planBalances/{planBalancesUniqID}/child/yearEndDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-planbalances-planbalancesuniqid-child-yearenddetails-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The yearEndDetails resource is a child of the planBalances resource and provides the details for the plan year end transactions."
+    }
+  ]
+}

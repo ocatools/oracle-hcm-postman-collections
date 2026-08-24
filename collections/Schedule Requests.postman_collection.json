@@ -1,0 +1,559 @@
+{
+  "info": {
+    "name": "Oracle HCM — Schedule Requests",
+    "description": "The schedule import request sent from a specified source.\n\nOracle Fusion Cloud HCM REST API — Schedule Requests (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "schedEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "schedRequestId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "schedShiftAtrbId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "schedShiftEventId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a schedule request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "scheduleRequests"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a schedule request",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "scheduleRequests",
+            "{{schedRequestId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all schedule requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "scheduleRequests"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Schedule Events",
+      "item": [
+        {
+          "name": "Create a schedule event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "scheduleRequests",
+                "{{schedRequestId}}",
+                "child",
+                "scheduleEvents"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a schedule event",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "scheduleRequests",
+                "{{schedRequestId}}",
+                "child",
+                "scheduleEvents",
+                "{{schedEventId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all schedule events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "scheduleRequests",
+                "{{schedRequestId}}",
+                "child",
+                "scheduleEvents"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Schedule Shift Events",
+          "item": [
+            {
+              "name": "Create a schedule shift event",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "scheduleRequests",
+                    "{{schedRequestId}}",
+                    "child",
+                    "scheduleEvents",
+                    "{{schedEventId}}",
+                    "child",
+                    "scheduleShiftEvents"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a schedule shift event",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents/{{schedShiftEventId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "scheduleRequests",
+                    "{{schedRequestId}}",
+                    "child",
+                    "scheduleEvents",
+                    "{{schedEventId}}",
+                    "child",
+                    "scheduleShiftEvents",
+                    "{{schedShiftEventId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all schedule shift events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "scheduleRequests",
+                    "{{schedRequestId}}",
+                    "child",
+                    "scheduleEvents",
+                    "{{schedEventId}}",
+                    "child",
+                    "scheduleShiftEvents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Schedule Shift Attributes",
+              "item": [
+                {
+                  "name": "Create a schedule shift attribute",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents/{{schedShiftEventId}}/child/scheduleShiftAttributes",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "scheduleRequests",
+                        "{{schedRequestId}}",
+                        "child",
+                        "scheduleEvents",
+                        "{{schedEventId}}",
+                        "child",
+                        "scheduleShiftEvents",
+                        "{{schedShiftEventId}}",
+                        "child",
+                        "scheduleShiftAttributes"
+                      ]
+                    },
+                    "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-post.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a schedule shift attribute",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents/{{schedShiftEventId}}/child/scheduleShiftAttributes/{{schedShiftAtrbId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "scheduleRequests",
+                        "{{schedRequestId}}",
+                        "child",
+                        "scheduleEvents",
+                        "{{schedEventId}}",
+                        "child",
+                        "scheduleShiftEvents",
+                        "{{schedShiftEventId}}",
+                        "child",
+                        "scheduleShiftAttributes",
+                        "{{schedShiftAtrbId}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes/{schedShiftAtrbId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-schedshiftatrbid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all schedule shift attributes",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/scheduleRequests/{{schedRequestId}}/child/scheduleEvents/{{schedEventId}}/child/scheduleShiftEvents/{{schedShiftEventId}}/child/scheduleShiftAttributes",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "scheduleRequests",
+                        "{{schedRequestId}}",
+                        "child",
+                        "scheduleEvents",
+                        "{{schedEventId}}",
+                        "child",
+                        "scheduleShiftEvents",
+                        "{{schedShiftEventId}}",
+                        "child",
+                        "scheduleShiftAttributes"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "A list of imported values of time attributes associated with a shift."
+            }
+          ],
+          "description": "A list of imported values to create, update, or delete a shift."
+        }
+      ],
+      "description": "The scope of schedule updates, for example, resource and time period."
+    }
+  ]
+}

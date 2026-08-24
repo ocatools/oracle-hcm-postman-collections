@@ -1,0 +1,2217 @@
+{
+  "info": {
+    "name": "Oracle HCM — Learning Assignment Profiles",
+    "description": "The metadata used when a manager creates a learning assignment or noncatalog request for their team, or records external learning that they completed.\n\nOracle Fusion Cloud HCM REST API — Learning Assignment Profiles (51 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "RequestDetailId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assignmentRecordId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningAssignmentProfileCriteriaUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningAssignmentProfilesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningItemDFFUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningItemUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "personAttachmentUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "relatedMaterialsBinariesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "relatedMaterialsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a learning assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find learning assignment profiles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/action/findByAdvancedSearchQuery",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles",
+            "action",
+            "findByAdvancedSearchQuery"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/action/findByAdvancedSearchQuery`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-action-findbyadvancedsearchquery-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a learning assignment for the specified learner",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles",
+            "{{learningAssignmentProfilesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all learning assignments for the specified learner",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Process the learning assignment profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/action/process",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles",
+            "{{learningAssignmentProfilesUniqID}}",
+            "action",
+            "process"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/action/process`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-action-process-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a learning assignment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningAssignmentProfiles",
+            "{{learningAssignmentProfilesUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Assignment Profiles",
+      "item": [
+        {
+          "name": "Add a assignment profile record to the specified learning assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentProfileRecords",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentProfileRecords"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a assignment profile record associated to the specified learning assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentProfileRecords/{{assignmentRecordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentProfileRecords",
+                "{{assignmentRecordId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords/{assignmentRecordId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-assignmentrecordid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all the assignment profile record associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentProfileRecords",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentProfileRecords"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the assignment profile record associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentProfileRecords/{{assignmentRecordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentProfileRecords",
+                "{{assignmentRecordId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords/{assignmentRecordId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-assignmentrecordid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a assignment profile record associated to the specified learning assignment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentProfileRecords/{{assignmentRecordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentProfileRecords",
+                "{{assignmentRecordId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords/{assignmentRecordId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-assignmentrecordid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The assignment profile records associated with the learning assignment."
+    },
+    {
+      "name": "Leaning Assignment Profile Criteria",
+      "item": [
+        {
+          "name": "Add a learner to a learning assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningAssignmentProfileCriteria"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a learner from a learning assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningAssignmentProfileCriteria",
+                "{{learningAssignmentProfileCriteriaUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a learner associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningAssignmentProfileCriteria",
+                "{{learningAssignmentProfileCriteriaUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all learners associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningAssignmentProfileCriteria"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a learner for a learning assignment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningAssignmentProfileCriteria",
+                "{{learningAssignmentProfileCriteriaUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Learning Contributor Person List Attachment",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningAssignmentProfileCriteria",
+                    "{{learningAssignmentProfileCriteriaUniqID}}",
+                    "child",
+                    "personAttachment"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningAssignmentProfileCriteria",
+                    "{{learningAssignmentProfileCriteriaUniqID}}",
+                    "child",
+                    "personAttachment",
+                    "{{personAttachmentUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningAssignmentProfileCriteria",
+                    "{{learningAssignmentProfileCriteriaUniqID}}",
+                    "child",
+                    "personAttachment"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningAssignmentProfileCriteria",
+                    "{{learningAssignmentProfileCriteriaUniqID}}",
+                    "child",
+                    "personAttachment",
+                    "{{personAttachmentUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningAssignmentProfileCriteria",
+                    "{{learningAssignmentProfileCriteriaUniqID}}",
+                    "child",
+                    "personAttachment",
+                    "{{personAttachmentUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "learningAssignmentProfileCriteria",
+                        "{{learningAssignmentProfileCriteriaUniqID}}",
+                        "child",
+                        "personAttachment",
+                        "{{personAttachmentUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "learningAssignmentProfileCriteria",
+                        "{{learningAssignmentProfileCriteriaUniqID}}",
+                        "child",
+                        "personAttachment",
+                        "{{personAttachmentUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "learningAssignmentProfileCriteria",
+                        "{{learningAssignmentProfileCriteriaUniqID}}",
+                        "child",
+                        "personAttachment",
+                        "{{personAttachmentUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningAssignmentProfileCriteria/{{learningAssignmentProfileCriteriaUniqID}}/child/personAttachment/{{personAttachmentUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "learningAssignmentProfileCriteria",
+                        "{{learningAssignmentProfileCriteriaUniqID}}",
+                        "child",
+                        "personAttachment",
+                        "{{personAttachmentUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The personAttachment resource is used to attach the list of person IDs or person emails for the recipients getting assignments generated by the specified assignment profile."
+        }
+      ],
+      "description": "The learningAssignmentProfileCriteria resource associates 1 or more learners with a learning item."
+    },
+    {
+      "name": "Learning Request Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Create descriptive flexfields for a learning assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentDFF"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a descriptive flexfield for a learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentDFF/{{RequestDetailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentDFF",
+                "{{RequestDetailId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF/{RequestDetailId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-requestdetailid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields for a learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a learning assignment descriptive flexfield",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/assignmentDFF/{{RequestDetailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "assignmentDFF",
+                "{{RequestDetailId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF/{RequestDetailId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-requestdetailid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Learning Assignment Profiles/Learning Request Descriptive Flexfields category."
+    },
+    {
+      "name": "Noncatalog Learning Item",
+      "item": [
+        {
+          "name": "Add a learning item to the specified learning assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningItem"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a learning item associated to the specified learning assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningItem",
+                "{{learningItemUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all the learning items associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningItem"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the learning item associated with the specified learning assignment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningItem",
+                "{{learningItemUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a learning item associated to the specified learning assignment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "learningItem",
+                "{{learningItemUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Learning Item Descriptive Flexfields",
+          "item": [
+            {
+              "name": "Create descriptive flexfields for a learning item",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}/child/learningItemDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningItem",
+                    "{{learningItemUniqID}}",
+                    "child",
+                    "learningItemDFF"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a descriptive flexfield for a learning item",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}/child/learningItemDFF/{{learningItemDFFUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningItem",
+                    "{{learningItemUniqID}}",
+                    "child",
+                    "learningItemDFF",
+                    "{{learningItemDFFUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF/{learningItemDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-learningitemdffuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all descriptive flexfields for a learning item",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/learningItem/{{learningItemUniqID}}/child/learningItemDFF",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "learningItem",
+                    "{{learningItemUniqID}}",
+                    "child",
+                    "learningItemDFF"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The operations from the Learning Assignment Profiles/Noncatalog Learning Item/Learning Item Descriptive Flexfields category."
+        }
+      ],
+      "description": "The learning item details required to create noncatalog requests or record external learning under the assignment profile."
+    },
+    {
+      "name": "Related Materials",
+      "item": [
+        {
+          "name": "Create a related materials item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "relatedMaterials"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a related materials item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a related materials item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all related materials items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "relatedMaterials"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a related materials item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningAssignmentProfiles",
+                "{{learningAssignmentProfilesUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Attachments",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningAssignmentProfiles",
+                    "{{learningAssignmentProfilesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-3-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-3-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-3-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{{learningAssignmentProfilesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningAssignmentProfiles",
+                        "{{learningAssignmentProfilesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-3-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The attachments resource is used to view, create, and update attachments."
+        }
+      ],
+      "description": "The relatedMaterials resource provides a list of related learning material for its parent resource. It's also used to add and remove related material."
+    }
+  ]
+}

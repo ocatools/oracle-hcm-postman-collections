@@ -1,0 +1,712 @@
+{
+  "info": {
+    "name": "Oracle HCM — Calculation Entries",
+    "description": "The calculationEntries resource returns a list of calculation cards associated with an employee.\n\nOracle Fusion Cloud HCM REST API — Calculation Entries (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "DirCardCompId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "DirCardId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "calculationEntries_CalculationCardComponent_Attachments_Id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a calculation card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "calculationEntries"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/calculationEntries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a calculation card",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "calculationEntries",
+            "{{DirCardId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a calculation card",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "calculationEntries",
+            "{{DirCardId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all calculation cards",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "calculationEntries"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a calculation card",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "calculationEntries",
+            "{{DirCardId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Calculation Card Components",
+      "item": [
+        {
+          "name": "Get a calculation card component",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "calculationEntries",
+                "{{DirCardId}}",
+                "child",
+                "CalculationCardComponent",
+                "{{DirCardCompId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-child-calculationcardcomponent-dircardcompid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all calculation card components",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "calculationEntries",
+                "{{DirCardId}}",
+                "child",
+                "CalculationCardComponent"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-child-calculationcardcomponent-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Attachments",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "calculationEntries",
+                    "{{DirCardId}}",
+                    "child",
+                    "CalculationCardComponent",
+                    "{{DirCardCompId}}",
+                    "child",
+                    "Attachments"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-child-calculationcardcomponent-dircardcompid-child-attachments-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "calculationEntries",
+                    "{{DirCardId}}",
+                    "child",
+                    "CalculationCardComponent",
+                    "{{DirCardCompId}}",
+                    "child",
+                    "Attachments",
+                    "{{calculationEntries_CalculationCardComponent_Attachments_Id}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dircardid-child-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "calculationEntries",
+                    "{{DirCardId}}",
+                    "child",
+                    "CalculationCardComponent",
+                    "{{DirCardCompId}}",
+                    "child",
+                    "Attachments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationentries-dircardid-child-calculationcardcomponent-dircardcompid-child-attachments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "calculationEntries",
+                    "{{DirCardId}}",
+                    "child",
+                    "CalculationCardComponent",
+                    "{{DirCardCompId}}",
+                    "child",
+                    "Attachments",
+                    "{{calculationEntries_CalculationCardComponent_Attachments_Id}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dircardid-child-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "calculationEntries",
+                    "{{DirCardId}}",
+                    "child",
+                    "CalculationCardComponent",
+                    "{{DirCardCompId}}",
+                    "child",
+                    "Attachments",
+                    "{{calculationEntries_CalculationCardComponent_Attachments_Id}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dircardid-child-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "calculationEntries",
+                        "{{DirCardId}}",
+                        "child",
+                        "CalculationCardComponent",
+                        "{{DirCardCompId}}",
+                        "child",
+                        "Attachments",
+                        "{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "calculationEntries",
+                        "{{DirCardId}}",
+                        "child",
+                        "CalculationCardComponent",
+                        "{{DirCardCompId}}",
+                        "child",
+                        "Attachments",
+                        "{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "calculationEntries",
+                        "{{DirCardId}}",
+                        "child",
+                        "CalculationCardComponent",
+                        "{{DirCardCompId}}",
+                        "child",
+                        "Attachments",
+                        "{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/calculationEntries/{{DirCardId}}/child/CalculationCardComponent/{{DirCardCompId}}/child/Attachments/{{calculationEntries_CalculationCardComponent_Attachments_Id}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "calculationEntries",
+                        "{{DirCardId}}",
+                        "child",
+                        "CalculationCardComponent",
+                        "{{DirCardCompId}}",
+                        "child",
+                        "Attachments",
+                        "{{calculationEntries_CalculationCardComponent_Attachments_Id}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/calculationEntries/{DirCardId}/child/CalculationCardComponent/{DirCardCompId}/child/Attachments/{calculationEntries_CalculationCardComponent_Attachments_Id}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-calculationcardcomponent-dircardcompid-child-attachments-calculationentries_calculationcardcomponent_attachments_id-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The attachments resource is used to view, create, and update attachments."
+        }
+      ],
+      "description": "Unique identifier for the payroll"
+    }
+  ]
+}

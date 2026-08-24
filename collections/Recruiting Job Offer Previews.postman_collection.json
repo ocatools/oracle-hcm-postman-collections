@@ -1,0 +1,1280 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Job Offer Previews",
+    "description": "The recruitingUIJobOfferPreviews resource provides details on the preview screen about a job offer. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting Job Offer Previews (31 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "MediaLinkId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "OfferId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attachmentsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a job offer preview",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobOfferPreviews"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a job offer preview",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobOfferPreviews",
+            "{{OfferId}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a job offer preview",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobOfferPreviews",
+            "{{OfferId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all job offer previews",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobOfferPreviews"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a job offer preview",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobOfferPreviews",
+            "{{OfferId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Attachments",
+      "item": [
+        {
+          "name": "Create an attachment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "attachments"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an attachment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "candidateOfferLetter"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "candidateOfferLetter",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all attachments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "attachments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all attachments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "candidateOfferLetter"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an attachment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an attachment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "candidateOfferLetter",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an attachment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "attachments",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an attachment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "candidateOfferLetter",
+                "{{attachmentsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileContents",
+          "item": [
+            {
+              "name": "Delete a FileContents",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-enclosure-filecontents-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a FileContents",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "candidateOfferLetter",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-enclosure-filecontents-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a FileContents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-enclosure-filecontents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a FileContents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "candidateOfferLetter",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-enclosure-filecontents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a FileContents",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-enclosure-filecontents-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a FileContents",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "candidateOfferLetter",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-enclosure-filecontents-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileWebImage",
+          "item": [
+            {
+              "name": "Get a FileWebImage",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileWebImage"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-attachments-attachmentsuniqid-enclosure-filewebimage-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a FileWebImage",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/candidateOfferLetter/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobOfferPreviews",
+                    "{{OfferId}}",
+                    "child",
+                    "candidateOfferLetter",
+                    "{{attachmentsUniqID}}",
+                    "enclosure",
+                    "FileWebImage"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/candidateOfferLetter/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-candidateofferletter-attachmentsuniqid-enclosure-filewebimage-get.html)"
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The attachments resource is used to view, create, and update attachments."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - FileContents",
+      "item": [
+        {
+          "name": "Delete a FileContents",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/enclosure/FileContents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "enclosure",
+                "FileContents"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-enclosure-filecontents-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a FileContents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/enclosure/FileContents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "enclosure",
+                "FileContents"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-enclosure-filecontents-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace a FileContents",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/enclosure/FileContents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "enclosure",
+                "FileContents"
+              ]
+            },
+            "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-enclosure-filecontents-put.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recruiting Job Offer Media Links",
+      "item": [
+        {
+          "name": "Create a media link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/mediaLinks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "mediaLinks"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/mediaLinks`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-medialinks-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a media link",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/mediaLinks/{{MediaLinkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "mediaLinks",
+                "{{MediaLinkId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/mediaLinks/{MediaLinkId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-medialinks-medialinkid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all media links",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/mediaLinks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "mediaLinks"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/mediaLinks`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-medialinks-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Gets a media link",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/mediaLinks/{{MediaLinkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "mediaLinks",
+                "{{MediaLinkId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/mediaLinks/{MediaLinkId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-medialinks-medialinkid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a media link",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{{OfferId}}/child/mediaLinks/{{MediaLinkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobOfferPreviews",
+                "{{OfferId}}",
+                "child",
+                "mediaLinks",
+                "{{MediaLinkId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIJobOfferPreviews/{OfferId}/child/mediaLinks/{MediaLinkId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobofferpreviews-offerid-child-medialinks-medialinkid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The mediaLinks resource provides the media links that are available for the requisition on which the job offer is created."
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Campaign Details",
+    "description": "The recruitingCampaignDetails resource includes all the details of the campaign.\n\nOracle Fusion Cloud HCM REST API — Recruiting Campaign Details (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "AssetId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CampaignId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ChannelId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignAssetSegmentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignBOAssociatedItemsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignBOAssociationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignGoalResponsesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a campaign detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCampaignDetails",
+            "{{CampaignId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all recruiting campaign details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCampaignDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Campaign Assets",
+      "item": [
+        {
+          "name": "Get a campaign asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignAssets",
+                "{{AssetId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all campaign assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignAssets"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a campaign asset",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignAssets",
+                "{{AssetId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Campaign Asset Channels",
+          "item": [
+            {
+              "name": "Get a campaign asset channel",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}/child/CampaignAssetChannels/{{ChannelId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignAssets",
+                    "{{AssetId}}",
+                    "child",
+                    "CampaignAssetChannels",
+                    "{{ChannelId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}/child/CampaignAssetChannels/{ChannelId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-child-campaignassetchannels-channelid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all CampaignAssetChannels",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}/child/CampaignAssetChannels",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignAssets",
+                    "{{AssetId}}",
+                    "child",
+                    "CampaignAssetChannels"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}/child/CampaignAssetChannels`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-child-campaignassetchannels-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The CampaignAssetChannels resource is a child of campaignAssets. It includes all the asset channels of the campaign."
+        },
+        {
+          "name": "Campaign Asset Segments",
+          "item": [
+            {
+              "name": "Get a campaign asset segment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}/child/campaignAssetSegments/{{campaignAssetSegmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignAssets",
+                    "{{AssetId}}",
+                    "child",
+                    "campaignAssetSegments",
+                    "{{campaignAssetSegmentsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}/child/campaignAssetSegments/{campaignAssetSegmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-child-campaignassetsegments-campaignassetsegmentsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all campaign asset segments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignAssets/{{AssetId}}/child/campaignAssetSegments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignAssets",
+                    "{{AssetId}}",
+                    "child",
+                    "campaignAssetSegments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignAssets/{AssetId}/child/campaignAssetSegments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignassets-assetid-child-campaignassetsegments-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The campaignAssetSegments resource is a child of campaignAssets. It includes all the asset segments of the campaign."
+        }
+      ],
+      "description": "The campaignAssets resource is a child of recruitingCampaignDetails. It includes all the assets of the campaign."
+    },
+    {
+      "name": "Campaign Business Object Association",
+      "item": [
+        {
+          "name": "Get a business object association",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignBOAssociations/{{campaignBOAssociationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignBOAssociations",
+                "{{campaignBOAssociationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignBOAssociations/{campaignBOAssociationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignboassociations-campaignboassociationsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all business object associations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignBOAssociations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignBOAssociations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignBOAssociations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignboassociations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Campaign Business Object Associated Items",
+          "item": [
+            {
+              "name": "Get all associated business object items",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignBOAssociations/{{campaignBOAssociationsUniqID}}/child/campaignBOAssociatedItems",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignBOAssociations",
+                    "{{campaignBOAssociationsUniqID}}",
+                    "child",
+                    "campaignBOAssociatedItems"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignBOAssociations/{campaignBOAssociationsUniqID}/child/campaignBOAssociatedItems`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaignboassociations-campaignboassociationsuniqid-child-campaignboassociateditems-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an associated business object item",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignBOAssociations/{{campaignBOAssociationsUniqID}}/child/campaignBOAssociatedItems/{{campaignBOAssociatedItemsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCampaignDetails",
+                    "{{CampaignId}}",
+                    "child",
+                    "campaignBOAssociations",
+                    "{{campaignBOAssociationsUniqID}}",
+                    "child",
+                    "campaignBOAssociatedItems",
+                    "{{campaignBOAssociatedItemsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignBOAssociations/{campaignBOAssociationsUniqID}/child/campaignBOAssociatedItems/{campaignBOAssociatedItemsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-campaignid-child-campaignboassociations-campaignboassociationsuniqid-child-campaignboassociateditems-campaignboassociateditemsuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The campaignBOAssociatedItems resource is a child of campaignBOAssociations. It includes all the associated business object items."
+        }
+      ],
+      "description": "The campaignBOAssociations resource is a child of recruitingCampaignDetails. It includes all the business object associations of the campaign."
+    },
+    {
+      "name": "Campaign Goal Responses",
+      "item": [
+        {
+          "name": "Get a campaign goal response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignGoalResponses/{{campaignGoalResponsesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignGoalResponses",
+                "{{campaignGoalResponsesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignGoalResponses/{campaignGoalResponsesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaigngoalresponses-campaigngoalresponsesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all campaign goal response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/child/campaignGoalResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "child",
+                "campaignGoalResponses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/child/campaignGoalResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-child-campaigngoalresponses-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The campaignGoalResponses resource is a child of recruitingCampaignDetails. It includes all the goal responses of the campaign."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - CampaignDescription",
+      "item": [
+        {
+          "name": "Get a CampaignDescription",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{{CampaignId}}/enclosure/CampaignDescription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCampaignDetails",
+                "{{CampaignId}}",
+                "enclosure",
+                "CampaignDescription"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCampaignDetails/{CampaignId}/enclosure/CampaignDescription`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcampaigndetails-campaignid-enclosure-campaigndescription-get.html)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

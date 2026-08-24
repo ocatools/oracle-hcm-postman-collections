@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Tasks",
+    "description": "The tasks resource includes information about Oracle HCM Cloud tasks. It provides contextual and transactional information for the task and links to applicable additional information.\n\nOracle Fusion Cloud HCM REST API — Tasks (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "IdentificationKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "changedAttributesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a task",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/tasks/{{IdentificationKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "tasks",
+            "{{IdentificationKey}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/tasks/{IdentificationKey}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-tasks-identificationkey-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "tasks"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/tasks`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-tasks-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Changed Attributes",
+      "item": [
+        {
+          "name": "Get a changed attribute",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/tasks/{{IdentificationKey}}/child/changedAttributes/{{changedAttributesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "tasks",
+                "{{IdentificationKey}}",
+                "child",
+                "changedAttributes",
+                "{{changedAttributesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/tasks/{IdentificationKey}/child/changedAttributes/{changedAttributesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-tasks-identificationkey-child-changedattributes-changedattributesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all changed attributes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/tasks/{{IdentificationKey}}/child/changedAttributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "tasks",
+                "{{IdentificationKey}}",
+                "child",
+                "changedAttributes"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/tasks/{IdentificationKey}/child/changedAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-tasks-identificationkey-child-changedattributes-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The changedAttributes resource is a child of the tasks resource. It includes attribute values that changed as a result of the transaction."
+    }
+  ]
+}

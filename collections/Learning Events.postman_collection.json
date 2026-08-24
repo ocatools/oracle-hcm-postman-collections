@@ -1,0 +1,4036 @@
+{
+  "info": {
+    "name": "Oracle HCM — Learning Events",
+    "description": "The learningEvents resource represents a single unit of time-based learning. It can be associated with multiple formats, such as in-person or webinar. A learning event is typically configured with a title, a description, and assets, such as cover art and a trailer. It can optionally be configured with learning outcomes, prerequisites, and related materials.\n\nOracle Fusion Cloud HCM REST API — Learning Events (94 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "activitiesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assetBinariesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assetsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "classroomDetailsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "instructorDetailsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learnerFeedbackUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningEventsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningItemDFFUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "learningItemLanguageDetailsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messagesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "metricsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "relatedMaterialsBinariesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "relatedMaterialsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "relatedMaterialsUniqID2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resourceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "translationsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userActionHintsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "whereUsedUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Copy learning",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/action/copy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningEvents",
+            "action",
+            "copy"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/action/copy`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-action-copy-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create an event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningEvents"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningEvents"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an event",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningEvents",
+            "{{learningEventsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "learningEvents",
+            "{{learningEventsUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "Create an activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "activities"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an activity",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "activities",
+                "{{activitiesUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all activities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "activities"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "activities",
+                "{{activitiesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an activity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "activities",
+                "{{activitiesUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ad Hoc Resources",
+          "item": [
+            {
+              "name": "Create an ad hoc resource",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/adhocResources",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "adhocResources"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/adhocResources`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-adhocresources-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an ad hoc resource",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/adhocResources/{{resourceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "adhocResources",
+                    "{{resourceId}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/adhocResources/{resourceId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-adhocresources-resourceid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Edit and ad hoc resource",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/adhocResources/{{resourceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "adhocResources",
+                    "{{resourceId}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/adhocResources/{resourceId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-adhocresources-resourceid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get all ad hoc resources",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/adhocResources",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "adhocResources"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/adhocResources`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-adhocresources-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an ad hoc resource",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/adhocResources/{{resourceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "adhocResources",
+                    "{{resourceId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/adhocResources/{resourceId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-adhocresources-resourceid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The adhocResources resources captures the details of additional resources required for an instructor-led training, such as printers or whiteboards."
+        },
+        {
+          "name": "Classrooms",
+          "item": [
+            {
+              "name": "Get a classroom",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/classroomDetails/{{classroomDetailsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "classroomDetails",
+                    "{{classroomDetailsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/classroomDetails/{classroomDetailsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-classroomdetails-classroomdetailsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all classrooms",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/classroomDetails",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "classroomDetails"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/classroomDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-classroomdetails-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The classrooms resource is a child of the completionDetails resource. It provides the classroom details for the instructor-led activities associated with instructor-led and blended offerings."
+        },
+        {
+          "name": "Instructors",
+          "item": [
+            {
+              "name": "Get all instructors",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/instructorDetails",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "instructorDetails"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/instructorDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-instructordetails-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an instructor",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/instructorDetails/{{instructorDetailsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "instructorDetails",
+                    "{{instructorDetailsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/instructorDetails/{instructorDetailsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-instructordetails-instructordetailsuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The instructors resource is a child of the completionDetails resource. It provides the instructors associated with instructor-led and blended offerings."
+        },
+        {
+          "name": "Learning Translations",
+          "item": [
+            {
+              "name": "Create a translation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/translations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "translations"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/translations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-translations-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a translation",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/translations/{{translationsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "translations",
+                    "{{translationsUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-translations-translationsuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a translation",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/translations/{{translationsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "translations",
+                    "{{translationsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-translations-translationsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all translations",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/translations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "translations"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/translations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-translations-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a translation",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/translations/{{translationsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "translations",
+                    "{{translationsUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/translations/{translationsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-translations-translationsuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The translations resource is used to get and update the learning summary and description, in various languages."
+        },
+        {
+          "name": "Messages",
+          "item": [
+            {
+              "name": "Get a message",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/messages/{{messagesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "messages",
+                    "{{messagesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/messages/{messagesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-messages-messagesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all messages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/messages",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "messages"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/messages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-messages-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The messages resource provides a list of all the messages that pertain to it's parent resource. Details include message code, message severity, and message description."
+        },
+        {
+          "name": "Related Materials",
+          "item": [
+            {
+              "name": "Create a related materials item",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "relatedMaterials"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a related materials item",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a related materials item",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all related materials items",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "relatedMaterials"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a related materials item",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "activities",
+                    "{{activitiesUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Related Materials Binaries",
+              "item": [
+                {
+                  "name": "Create a related material",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "activities",
+                        "{{activitiesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries"
+                      ]
+                    },
+                    "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-post.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Delete a related material",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "activities",
+                        "{{activitiesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a related material",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "activities",
+                        "{{activitiesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all related materials",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "activities",
+                        "{{activitiesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningeventsuniqid-child-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update a related material",
+                  "request": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/vnd.oracle.adf.resourceitem+json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "activities",
+                        "{{activitiesUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}"
+                      ]
+                    },
+                    "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-activities-activitiesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-patch.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileContents",
+                  "item": [
+                    {
+                      "name": "Delete a FileContents",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "learningEvents",
+                            "{{learningEventsUniqID}}",
+                            "child",
+                            "activities",
+                            "{{activitiesUniqID}}",
+                            "child",
+                            "relatedMaterials",
+                            "{{relatedMaterialsUniqID}}",
+                            "child",
+                            "relatedMaterialsBinaries",
+                            "{{relatedMaterialsBinariesUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-delete.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Get a FileContents",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "learningEvents",
+                            "{{learningEventsUniqID}}",
+                            "child",
+                            "activities",
+                            "{{activitiesUniqID}}",
+                            "child",
+                            "relatedMaterials",
+                            "{{relatedMaterialsUniqID}}",
+                            "child",
+                            "relatedMaterialsBinaries",
+                            "{{relatedMaterialsBinariesUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-get.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Replace a FileContents",
+                      "request": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "learningEvents",
+                            "{{learningEventsUniqID}}",
+                            "child",
+                            "activities",
+                            "{{activitiesUniqID}}",
+                            "child",
+                            "relatedMaterials",
+                            "{{relatedMaterialsUniqID}}",
+                            "child",
+                            "relatedMaterialsBinaries",
+                            "{{relatedMaterialsBinariesUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`PUT /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-put.html)",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileWebImage",
+                  "item": [
+                    {
+                      "name": "Get a FileWebImage",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/activities/{{activitiesUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileWebImage",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "learningEvents",
+                            "{{learningEventsUniqID}}",
+                            "child",
+                            "activities",
+                            "{{activitiesUniqID}}",
+                            "child",
+                            "relatedMaterials",
+                            "{{relatedMaterialsUniqID}}",
+                            "child",
+                            "relatedMaterialsBinaries",
+                            "{{relatedMaterialsBinariesUniqID}}",
+                            "enclosure",
+                            "FileWebImage"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/activities/{activitiesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filewebimage-get.html)"
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ],
+              "description": "The assetAttachments resource adds, edits, views, and deletes attachments for the parent resource. Details include attached document identifier, file name, file URL, file title, and description."
+            }
+          ],
+          "description": "The relatedMaterials resource is used to add attachments to the learning parent resource, as well as to edit, view, and delete the attachments. Details include attached document ID, file name, file URL, file title, and description."
+        }
+      ],
+      "description": "The activities resources enumerate all the activities that make up the event. It can be used to add, edit, and delete multiple activities. An event needs to have at least one activity."
+    },
+    {
+      "name": "Learner Feedback",
+      "item": [
+        {
+          "name": "Create a learner feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learnerFeedback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learnerFeedback"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learnerFeedback`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learnerfeedback-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a learner feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learnerFeedback/{{learnerFeedbackUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learnerFeedback",
+                "{{learnerFeedbackUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learnerFeedback/{learnerFeedbackUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learnerfeedback-learnerfeedbackuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all learner feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learnerFeedback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learnerFeedback"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learnerFeedback`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learnerfeedback-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a learner feedback",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learnerFeedback/{{learnerFeedbackUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learnerFeedback",
+                "{{learnerFeedbackUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learnerFeedback/{learnerFeedbackUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learnerfeedback-learnerfeedbackuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The learner feedback resource provides details of the learner feedback configuration, such as feedback type, questionnaire code, and questionnaire name."
+    },
+    {
+      "name": "Learning Catalog Item Metrics",
+      "item": [
+        {
+          "name": "Get a particular metric for a learning item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/metrics/{{metricsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "metrics",
+                "{{metricsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/metrics/{metricsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-metrics-metricsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all metrics for a learning item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/metrics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "metrics"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/metrics`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-metrics-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The metrics resource returns the metrics on the learning item, such as the number of current and future-dated enrollments, completion count, passed and failed counts, and recommendations count."
+    },
+    {
+      "name": "Learning Content Assets",
+      "item": [
+        {
+          "name": "Create an asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "assets"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an asset",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "assets",
+                "{{assetsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "assets"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "assets",
+                "{{assetsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an asset",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "assets",
+                "{{assetsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Content Binaries",
+          "item": [
+            {
+              "name": "Create an attachment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "assets",
+                    "{{assetsUniqID}}",
+                    "child",
+                    "assetBinaries"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an attachment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "assets",
+                    "{{assetsUniqID}}",
+                    "child",
+                    "assetBinaries",
+                    "{{assetBinariesUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "assets",
+                    "{{assetsUniqID}}",
+                    "child",
+                    "assetBinaries"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "assets",
+                    "{{assetsUniqID}}",
+                    "child",
+                    "assetBinaries",
+                    "{{assetBinariesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update an attachment",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "assets",
+                    "{{assetsUniqID}}",
+                    "child",
+                    "assetBinaries",
+                    "{{assetBinariesUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "assets",
+                        "{{assetsUniqID}}",
+                        "child",
+                        "assetBinaries",
+                        "{{assetBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "assets",
+                        "{{assetsUniqID}}",
+                        "child",
+                        "assetBinaries",
+                        "{{assetBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "assets",
+                        "{{assetsUniqID}}",
+                        "child",
+                        "assetBinaries",
+                        "{{assetBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/assets/{{assetsUniqID}}/child/assetBinaries/{{assetBinariesUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "assets",
+                        "{{assetsUniqID}}",
+                        "child",
+                        "assetBinaries",
+                        "{{assetBinariesUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/assets/{assetsUniqID}/child/assetBinaries/{assetBinariesUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-assets-assetsuniqid-child-assetbinaries-assetbinariesuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The assetAttachments resource adds, edits, views, and deletes attachments for the parent resource. Details include attached document identifier, file name, file URL, file title, and description."
+        }
+      ],
+      "description": "The assets resource enumerates media items used to visually enhance the learning parent resource. Assets can be cover art images or trailers. Asset details include asset identifier, asset number, date the asset was added, asset type, and asset status."
+    },
+    {
+      "name": "Learning Item Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Create descriptive flexfields for a learning item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemDFF"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemdff-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete descriptive flexfields for a learning item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemDFF/{{learningItemDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemDFF",
+                "{{learningItemDFFUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemDFF/{learningItemDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemdff-learningitemdffuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a descriptive flexfield for a learning item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemDFF/{{learningItemDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemDFF",
+                "{{learningItemDFFUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemDFF/{learningItemDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemdff-learningitemdffuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields for a learning item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemdff-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update descriptive flexfields for a learning item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemDFF/{{learningItemDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemDFF",
+                "{{learningItemDFFUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemDFF/{learningItemDFFUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemdff-learningitemdffuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Learning Events/Learning Item Descriptive Flexfields category."
+    },
+    {
+      "name": "Learning Translations",
+      "item": [
+        {
+          "name": "Create a translation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/translations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "translations"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/translations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-translations-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a translation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-translations-translationsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a translation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-translations-translationsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all translations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/translations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "translations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/translations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-translations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a translation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/translations/{translationsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-translations-translationsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The translations resource is used to get and update the learning summary and description, in various languages."
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get a message",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/messages/{{messagesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "messages",
+                "{{messagesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/messages/{messagesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-messages-messagesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "messages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/messages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-messages-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The messages resource provides a list of all the messages that pertain to it's parent resource. Details include message code, message severity, and message description."
+    },
+    {
+      "name": "Offered Languages",
+      "item": [
+        {
+          "name": "Get all offered languages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemLanguageDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemLanguageDetails"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemLanguageDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemlanguagedetails-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an offered language",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/learningItemLanguageDetails/{{learningItemLanguageDetailsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "learningItemLanguageDetails",
+                "{{learningItemLanguageDetailsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/learningItemLanguageDetails/{learningItemLanguageDetailsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-learningitemlanguagedetails-learningitemlanguagedetailsuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The offeredLanguages resource provides the offering language for a learning item."
+    },
+    {
+      "name": "Related Materials",
+      "item": [
+        {
+          "name": "Create a related materials item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "relatedMaterials"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a related materials item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a related materials item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all related materials items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "relatedMaterials"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a related materials item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "relatedMaterials",
+                "{{relatedMaterialsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Related Materials Binaries",
+          "item": [
+            {
+              "name": "Create a related material",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a related material",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID2}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a related material",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID2}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all related materials",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID}}/child/relatedMaterialsBinaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID}}",
+                    "child",
+                    "relatedMaterialsBinaries"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a related material",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "learningEvents",
+                    "{{learningEventsUniqID}}",
+                    "child",
+                    "relatedMaterials",
+                    "{{relatedMaterialsUniqID2}}",
+                    "child",
+                    "relatedMaterialsBinaries",
+                    "{{relatedMaterialsBinariesUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningeventsuniqid-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID2}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID2}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID2}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/relatedMaterials/{{relatedMaterialsUniqID2}}/child/relatedMaterialsBinaries/{{relatedMaterialsBinariesUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "learningEvents",
+                        "{{learningEventsUniqID}}",
+                        "child",
+                        "relatedMaterials",
+                        "{{relatedMaterialsUniqID2}}",
+                        "child",
+                        "relatedMaterialsBinaries",
+                        "{{relatedMaterialsBinariesUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/relatedMaterials/{relatedMaterialsUniqID2}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid2-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The assetAttachments resource adds, edits, views, and deletes attachments for the parent resource. Details include attached document identifier, file name, file URL, file title, and description."
+        }
+      ],
+      "description": "The relatedMaterials resource is used to add attachments to the learning parent resource, as well as to edit, view, and delete the attachments. Details include attached document ID, file name, file URL, file title, and description."
+    },
+    {
+      "name": "User Action Hints",
+      "item": [
+        {
+          "name": "Get a user action hint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/userActionHints/{{userActionHintsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "userActionHints",
+                "{{userActionHintsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/userActionHints/{userActionHintsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-useractionhints-useractionhintsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all user action hints",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/userActionHints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "userActionHints"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/userActionHints`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-useractionhints-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The userActionHints resource provides hints for possible actions on its parent resource."
+    },
+    {
+      "name": "Where Used",
+      "item": [
+        {
+          "name": "Create a usage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/whereUsed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "whereUsed"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/whereUsed`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-whereused-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a usage",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/whereUsed/{{whereUsedUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "whereUsed",
+                "{{whereUsedUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/whereUsed/{whereUsedUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-whereused-whereuseduniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Find a usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/whereUsed/{{whereUsedUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "whereUsed",
+                "{{whereUsedUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/whereUsed/{whereUsedUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-whereused-whereuseduniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Find all usages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/learningEvents/{{learningEventsUniqID}}/child/whereUsed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "learningEvents",
+                "{{learningEventsUniqID}}",
+                "child",
+                "whereUsed"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/learningEvents/{learningEventsUniqID}/child/whereUsed`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningevents-learningeventsuniqid-child-whereused-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The whereUsed resource provides details about the uses of a learning item in topics and learning communities."
+    }
+  ]
+}

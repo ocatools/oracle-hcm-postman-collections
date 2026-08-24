@@ -1,0 +1,617 @@
+{
+  "info": {
+    "name": "Oracle HCM — Benefits Comparison Plans",
+    "description": "The benefitPlansComparison resource includes all the benefit plans for comparison based on person eligibility. You must use finders with this resource to get results.\n\nOracle Fusion Cloud HCM REST API — Benefits Comparison Plans (15 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "ImageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "InstanceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "InstanceValueId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ItemId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a benefit plan for comparison",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "benefitPlansComparison",
+            "{{InstanceId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all benefit plans for comparison",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "benefitPlansComparison"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Estimated Costs",
+      "item": [
+        {
+          "name": "Get all estimated costs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/estimatedCosts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "estimatedCosts"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/estimatedCosts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-estimatedcosts-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an estimated cost",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/estimatedCosts/{{InstanceValueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "estimatedCosts",
+                "{{InstanceValueId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/estimatedCosts/{InstanceValueId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-estimatedcosts-instancevalueid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The estimatedCosts resource is a child of the benefitPlansComparison resource. This resource provides all estimated costs of the benefit plan."
+    },
+    {
+      "name": "Feature Values",
+      "item": [
+        {
+          "name": "Get a feature value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/featureValues/{{InstanceValueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "featureValues",
+                "{{InstanceValueId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/featureValues/{InstanceValueId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-featurevalues-instancevalueid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all feature values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/featureValues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "featureValues"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/featureValues`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-featurevalues-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Footnote References",
+          "item": [
+            {
+              "name": "Get a footnote reference",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/featureValues/{{InstanceValueId}}/child/footnoteReferences/{{ItemId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "benefitPlansComparison",
+                    "{{InstanceId}}",
+                    "child",
+                    "featureValues",
+                    "{{InstanceValueId}}",
+                    "child",
+                    "footnoteReferences",
+                    "{{ItemId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/featureValues/{InstanceValueId}/child/footnoteReferences/{ItemId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-featurevalues-instancevalueid-child-footnotereferences-itemid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all footnote references",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/featureValues/{{InstanceValueId}}/child/footnoteReferences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "benefitPlansComparison",
+                    "{{InstanceId}}",
+                    "child",
+                    "featureValues",
+                    "{{InstanceValueId}}",
+                    "child",
+                    "footnoteReferences"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/featureValues/{InstanceValueId}/child/footnoteReferences`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-featurevalues-instancevalueid-child-footnotereferences-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The footnoteReferences resource is a child of the featureValues resource. This resource provides all the footnote references that are associated with the particular feature value of the benefit plan."
+        }
+      ],
+      "description": "The featureValues resource is a child of the benefitPlansComparison resource. This resource provides all the values that are associated with the features of the benefit plan."
+    },
+    {
+      "name": "Footnotes",
+      "item": [
+        {
+          "name": "Get a footnote",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/footnotes/{{ItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "footnotes",
+                "{{ItemId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/footnotes/{ItemId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-footnotes-itemid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all footnotes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/footnotes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "footnotes"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/footnotes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-footnotes-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The footnotes resource is a child of the benefitPlansComparison resource. This resource provides all the footnotes that are associated with the plan template."
+    },
+    {
+      "name": "Highlights",
+      "item": [
+        {
+          "name": "Get a highlight",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/highlights/{{InstanceValueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "highlights",
+                "{{InstanceValueId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/highlights/{InstanceValueId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-highlights-instancevalueid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all highlights",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/highlights",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "highlights"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/highlights`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-highlights-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The highlights resource is a child of the benefitPlansComparison resource. This resource provides all the highlights of the benefit plan."
+    },
+    {
+      "name": "Images",
+      "item": [
+        {
+          "name": "Get all images",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "images"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/images`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-images-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an image",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/images/{{ImageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "benefitPlansComparison",
+                "{{InstanceId}}",
+                "child",
+                "images",
+                "{{ImageId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/images/{ImageId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-images-imageid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Large Object (LOB) Attributes - Image",
+          "item": [
+            {
+              "name": "Get an Image",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{{InstanceId}}/child/images/{{ImageId}}/enclosure/Image",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "benefitPlansComparison",
+                    "{{InstanceId}}",
+                    "child",
+                    "images",
+                    "{{ImageId}}",
+                    "enclosure",
+                    "Image"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/benefitPlansComparison/{InstanceId}/child/images/{ImageId}/enclosure/Image`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-benefitplanscomparison-instanceid-child-images-imageid-enclosure-image-get.html)"
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The images resource is a child of the benefitPlansComparison resource. This resource provides the image of the benefit plan."
+    }
+  ]
+}

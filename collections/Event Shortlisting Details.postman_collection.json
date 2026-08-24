@@ -1,0 +1,551 @@
+{
+  "info": {
+    "name": "Oracle HCM — Event Shortlisting Details",
+    "description": "The shortlisting details rest resource provides the information about the shortlisting details of the recruiting event.\n\nOracle Fusion Cloud HCM REST API — Event Shortlisting Details (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "attachmentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "participantsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "recruitingUIEventShortlistingDetailsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get the shortlisting details of all events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIEventShortlistingDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get the shortlisting details of an event",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIEventShortlistingDetails",
+            "{{recruitingUIEventShortlistingDetailsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Event Shortlisting Participants",
+      "item": [
+        {
+          "name": "Create the feedback details of a participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIEventShortlistingDetails",
+                "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                "child",
+                "participants"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-child-participants-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get the feedback details of a participant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIEventShortlistingDetails",
+                "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                "child",
+                "participants",
+                "{{participantsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get the feedback details of all the participants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIEventShortlistingDetails",
+                "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                "child",
+                "participants"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-child-participants-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update the feedback details of a participant",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIEventShortlistingDetails",
+                "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                "child",
+                "participants",
+                "{{participantsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Candidate Attachments",
+          "item": [
+            {
+              "name": "Get all internal attachments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIEventShortlistingDetails",
+                    "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                    "child",
+                    "participants",
+                    "{{participantsUniqID}}",
+                    "child",
+                    "attachments"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetails-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-child-attachments-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an internal attachment",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments/{{attachmentsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIEventShortlistingDetails",
+                    "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                    "child",
+                    "participants",
+                    "{{participantsUniqID}}",
+                    "child",
+                    "attachments",
+                    "{{attachmentsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-child-attachments-attachmentsuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileContents",
+              "item": [
+                {
+                  "name": "Delete a FileContents",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingUIEventShortlistingDetails",
+                        "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                        "child",
+                        "participants",
+                        "{{participantsUniqID}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-participants-participantsuniqid-child-attachments-attachmentsuniqid-enclosure-filecontents-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get a FileContents",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingUIEventShortlistingDetails",
+                        "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                        "child",
+                        "participants",
+                        "{{participantsUniqID}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-child-attachments-attachmentsuniqid-enclosure-filecontents-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace a FileContents",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileContents",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingUIEventShortlistingDetails",
+                        "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                        "child",
+                        "participants",
+                        "{{participantsUniqID}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileContents"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments/{attachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-child-attachments-attachmentsuniqid-enclosure-filecontents-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Large Object (LOB) Attributes - FileWebImage",
+              "item": [
+                {
+                  "name": "Get a FileWebImage",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{{recruitingUIEventShortlistingDetailsUniqID}}/child/participants/{{participantsUniqID}}/child/attachments/{{attachmentsUniqID}}/enclosure/FileWebImage",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "recruitingUIEventShortlistingDetails",
+                        "{{recruitingUIEventShortlistingDetailsUniqID}}",
+                        "child",
+                        "participants",
+                        "{{participantsUniqID}}",
+                        "child",
+                        "attachments",
+                        "{{attachmentsUniqID}}",
+                        "enclosure",
+                        "FileWebImage"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIEventShortlistingDetails/{recruitingUIEventShortlistingDetailsUniqID}/child/participants/{participantsUniqID}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguieventshortlistingdetailsuniqid-child-participants-participantsuniqid-child-attachments-attachmentsuniqid-enclosure-filewebimage-get.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The attachments resource provides information about files attached to the interview."
+        }
+      ],
+      "description": "The participants rest resource provides the information of the participants for which the feedback has been submitted."
+    }
+  ]
+}

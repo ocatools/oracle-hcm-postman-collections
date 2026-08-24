@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Chatbot Settings",
+    "description": "The recruitingChatbotSettings resource includes the settings identifier for the chatbot.\n\nOracle Fusion Cloud HCM REST API — Recruiting Chatbot Settings (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "BotSettingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "BotSettingValueId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a setting",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{{BotSettingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingChatbotSettings",
+            "{{BotSettingId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{BotSettingId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingchatbotsettings-botsettingid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingChatbotSettings"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingchatbotsettings-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Recruiting Chatbot Setting Values",
+      "item": [
+        {
+          "name": "Get a setting value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{{BotSettingId}}/child/recruitingChatbotSettingValues/{{BotSettingValueId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingChatbotSettings",
+                "{{BotSettingId}}",
+                "child",
+                "recruitingChatbotSettingValues",
+                "{{BotSettingValueId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{BotSettingId}/child/recruitingChatbotSettingValues/{BotSettingValueId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingchatbotsettings-botsettingid-child-recruitingchatbotsettingvalues-botsettingvalueid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all setting values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{{BotSettingId}}/child/recruitingChatbotSettingValues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingChatbotSettings",
+                "{{BotSettingId}}",
+                "child",
+                "recruitingChatbotSettingValues"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingChatbotSettings/{BotSettingId}/child/recruitingChatbotSettingValues`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingchatbotsettings-botsettingid-child-recruitingchatbotsettingvalues-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The recruitingChatbotSettingValues resource is the child of the recruitingChatbotSettings resource and provides the settings value for the chatbot."
+    }
+  ]
+}

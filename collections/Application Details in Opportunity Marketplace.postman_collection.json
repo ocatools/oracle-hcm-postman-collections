@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Oracle HCM — Application Details in Opportunity Marketplace",
+    "description": "The recruitingOppMktApplicationDetails resource provides details on an application in opportunity marketplace.\n\nOracle Fusion Cloud HCM REST API — Application Details in Opportunity Marketplace (5 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "ApplicationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "GigId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a detail on an opportunity marketplace gig application",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{{ApplicationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktApplicationDetails",
+            "{{ApplicationId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{ApplicationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktapplicationdetails-applicationid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all details on an opportunity marketplace gig application",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktApplicationDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktapplicationdetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Completed Gigs",
+      "item": [
+        {
+          "name": "Get a completed gig for an opportunity marketplace application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{{ApplicationId}}/child/completedGigs/{{GigId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktApplicationDetails",
+                "{{ApplicationId}}",
+                "child",
+                "completedGigs",
+                "{{GigId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{ApplicationId}/child/completedGigs/{GigId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktapplicationdetails-applicationid-child-completedgigs-gigid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all completed gigs for an opportunity marketplace application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{{ApplicationId}}/child/completedGigs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktApplicationDetails",
+                "{{ApplicationId}}",
+                "child",
+                "completedGigs"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{ApplicationId}/child/completedGigs`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktapplicationdetails-applicationid-child-completedgigs-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The CompletedGigs resource is the child of the recruitingOppMktApplicationDetails resource and provides details on completed gigs in opportunity marketplace."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - WriteUp",
+      "item": [
+        {
+          "name": "Get a WriteUp",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{{ApplicationId}}/enclosure/WriteUp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktApplicationDetails",
+                "{{ApplicationId}}",
+                "enclosure",
+                "WriteUp"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktApplicationDetails/{ApplicationId}/enclosure/WriteUp`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktapplicationdetails-applicationid-enclosure-writeup-get.html)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

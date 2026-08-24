@@ -1,0 +1,992 @@
+{
+  "info": {
+    "name": "Oracle HCM — HCM Data Loader Data Sets",
+    "description": "The dataLoadDataSets resource is used to review the details of HCM Data Loader and HCM Spreadsheet Data Loader data sets. Actions are supplied to initiate, stop or submit HCM Data Loader and HCM Spreadsheet Data Loader. All actions submit a process to complete the requested action, which may take some time to complete.\n\nOracle Fusion Cloud HCM REST API — HCM Data Loader Data Sets (22 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "DataSetBusObjId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "MessageLineId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProcessId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProcessId2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequestId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Delete a data set",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/action/deleteDataSet",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}",
+            "action",
+            "deleteDataSet"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/action/deleteDataSet`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-action-deletedataset-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a spreadsheet data set",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/action/deleteSpreadsheetDataSet",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}",
+            "action",
+            "deleteSpreadsheetDataSet"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/action/deleteSpreadsheetDataSet`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-action-deletespreadsheetdataset-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate failed lines files for the business objects within the data set.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/action/generateFailedLinesFile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}",
+            "action",
+            "generateFailedLinesFile"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/action/generateFailedLinesFile`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-action-generatefailedlinesfile-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a data set",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all data sets",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Perform advanced search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/findByAdvancedSearchQuery",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "action",
+            "findByAdvancedSearchQuery"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/findByAdvancedSearchQuery`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-action-findbyadvancedsearchquery-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Stop data set processing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/action/stop",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}",
+            "action",
+            "stop"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/action/stop`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-action-stop-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit HCM Data Loader",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/createFileDataSet",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "action",
+            "createFileDataSet"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/createFileDataSet`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-action-createfiledataset-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit HCM Spreadsheet Data Loader",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/createSpreadsheetDataSet",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "action",
+            "createSpreadsheetDataSet"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/createSpreadsheetDataSet`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-action-createspreadsheetdataset-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit data set processing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/action/submit",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "{{RequestId}}",
+            "action",
+            "submit"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/action/submit`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-action-submit-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload file to HDL import account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/uploadFile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "dataLoadDataSets",
+            "action",
+            "uploadFile"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/action/uploadFile`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-action-uploadfile-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Data Set Business Objects",
+      "item": [
+        {
+          "name": "Generate a failed lines file for the business object.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/businessObjects/{{DataSetBusObjId}}/action/generateFailedLinesFile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "businessObjects",
+                "{{DataSetBusObjId}}",
+                "action",
+                "generateFailedLinesFile"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/businessObjects/{DataSetBusObjId}/action/generateFailedLinesFile`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-businessobjects-datasetbusobjid-action-generatefailedlinesfile-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a business object",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/businessObjects/{{DataSetBusObjId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "businessObjects",
+                "{{DataSetBusObjId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/businessObjects/{DataSetBusObjId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-businessobjects-datasetbusobjid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all business objects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/businessObjects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "businessObjects"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/businessObjects`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-businessobjects-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Stop business object processing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/businessObjects/{{DataSetBusObjId}}/action/stop",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "businessObjects",
+                "{{DataSetBusObjId}}",
+                "action",
+                "stop"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/businessObjects/{DataSetBusObjId}/action/stop`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-businessobjects-datasetbusobjid-action-stop-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit business object processing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/businessObjects/{{DataSetBusObjId}}/action/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "businessObjects",
+                "{{DataSetBusObjId}}",
+                "action",
+                "submit"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/businessObjects/{DataSetBusObjId}/action/submit`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-businessobjects-datasetbusobjid-action-submit-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The businessObjects resource is a child of the dataLoadDataSets resource. It's used to view details of the business objects included in the data set."
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get a data set message",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/messages/{{MessageLineId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "messages",
+                "{{MessageLineId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/messages/{MessageLineId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-messages-messagelineid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all data set messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "messages"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/messages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-messages-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The messages resource is a child of the dataLoadDataSets resource. It's used to view details of the messages raised for a data set, including the details of the record the message was raised against."
+    },
+    {
+      "name": "Submitted Processes",
+      "item": [
+        {
+          "name": "Get a data set process",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/processes/{{ProcessId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "processes",
+                "{{ProcessId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/processes/{ProcessId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-processes-processid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all data set processes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/processes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "dataLoadDataSets",
+                "{{RequestId}}",
+                "child",
+                "processes"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/processes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-processes-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Submitted Subprocesses",
+          "item": [
+            {
+              "name": "Get a subprocess",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/processes/{{ProcessId}}/child/subprocesses/{{ProcessId2}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "dataLoadDataSets",
+                    "{{RequestId}}",
+                    "child",
+                    "processes",
+                    "{{ProcessId}}",
+                    "child",
+                    "subprocesses",
+                    "{{ProcessId2}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/processes/{ProcessId}/child/subprocesses/{ProcessId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-processes-processid-child-subprocesses-processid2-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all subprocesses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{{RequestId}}/child/processes/{{ProcessId}}/child/subprocesses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "dataLoadDataSets",
+                    "{{RequestId}}",
+                    "child",
+                    "processes",
+                    "{{ProcessId}}",
+                    "child",
+                    "subprocesses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/dataLoadDataSets/{RequestId}/child/processes/{ProcessId}/child/subprocesses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-dataloaddatasets-requestid-child-processes-processid-child-subprocesses-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The subprocesses resource is a child of the processes resource. It provides details of the subprocesses submitted by a specific HCM Data Loader data set process."
+        }
+      ],
+      "description": "The processes resource is a child of the dataLoadDataSets resource. It's used to view details of the processes submitted to action the data set."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Oracle HCM — Performance Goals",
+    "description": "The performanceGoals resource provides the performance goals of a worker.\n\nOracle Fusion Cloud HCM REST API — Performance Goals (4 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "GoalPlanGoalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "performanceGoalsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a performance goal",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceGoals/{{performanceGoalsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "performanceGoals",
+            "{{performanceGoalsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceGoals/{performanceGoalsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performancegoals-performancegoalsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all performance goals",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceGoals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "performanceGoals"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceGoals`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performancegoals-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Associated Goal Plans",
+      "item": [
+        {
+          "name": "Get all associated goal plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceGoals/{{performanceGoalsUniqID}}/child/associatedGoalPlans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "performanceGoals",
+                "{{performanceGoalsUniqID}}",
+                "child",
+                "associatedGoalPlans"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceGoals/{performanceGoalsUniqID}/child/associatedGoalPlans`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performancegoals-performancegoalsuniqid-child-associatedgoalplans-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an associated goal plan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceGoals/{{performanceGoalsUniqID}}/child/associatedGoalPlans/{{GoalPlanGoalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "performanceGoals",
+                "{{performanceGoalsUniqID}}",
+                "child",
+                "associatedGoalPlans",
+                "{{GoalPlanGoalId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceGoals/{performanceGoalsUniqID}/child/associatedGoalPlans/{GoalPlanGoalId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performancegoals-performancegoalsuniqid-child-associatedgoalplans-goalplangoalid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The associatedGoalPlans resource returns all goal plans associated with the performance goal."
+    }
+  ]
+}

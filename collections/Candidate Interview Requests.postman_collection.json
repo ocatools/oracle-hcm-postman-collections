@@ -1,0 +1,357 @@
+{
+  "info": {
+    "name": "Oracle HCM — Candidate Interview Requests",
+    "description": "The recruitingICECandidateInterviewRequests resource includes the candidate information and exposes all pending interview requests and scheduled and rescheduled interviews for the provided candidate. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Candidate Interview Requests (8 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "IntrvwRequestsId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PersonId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ScheduleInterviewParticipantsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ScheduleInterviewsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all interview requests sent to the candidate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICECandidateInterviewRequests"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an interview request sent to the candidate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingICECandidateInterviewRequests",
+            "{{PersonId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Scheduled Interviews",
+      "item": [
+        {
+          "name": "Get a scheduled interview request for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/ScheduleInterviews/{{ScheduleInterviewsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICECandidateInterviewRequests",
+                "{{PersonId}}",
+                "child",
+                "ScheduleInterviews",
+                "{{ScheduleInterviewsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/ScheduleInterviews/{ScheduleInterviewsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-child-scheduleinterviews-scheduleinterviewsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all scheduled interview requests for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/ScheduleInterviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICECandidateInterviewRequests",
+                "{{PersonId}}",
+                "child",
+                "ScheduleInterviews"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/ScheduleInterviews`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-child-scheduleinterviews-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Schedule Interview Participants",
+          "item": [
+            {
+              "name": "Get all interview schedules for participants",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/ScheduleInterviews/{{ScheduleInterviewsUniqID}}/child/ScheduleInterviewParticipants",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICECandidateInterviewRequests",
+                    "{{PersonId}}",
+                    "child",
+                    "ScheduleInterviews",
+                    "{{ScheduleInterviewsUniqID}}",
+                    "child",
+                    "ScheduleInterviewParticipants"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/ScheduleInterviews/{ScheduleInterviewsUniqID}/child/ScheduleInterviewParticipants`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-child-scheduleinterviews-scheduleinterviewsuniqid-child-scheduleinterviewparticipants-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get the interview schedule for a participant",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/ScheduleInterviews/{{ScheduleInterviewsUniqID}}/child/ScheduleInterviewParticipants/{{ScheduleInterviewParticipantsUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingICECandidateInterviewRequests",
+                    "{{PersonId}}",
+                    "child",
+                    "ScheduleInterviews",
+                    "{{ScheduleInterviewsUniqID}}",
+                    "child",
+                    "ScheduleInterviewParticipants",
+                    "{{ScheduleInterviewParticipantsUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/ScheduleInterviews/{ScheduleInterviewsUniqID}/child/ScheduleInterviewParticipants/{ScheduleInterviewParticipantsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-personid-child-scheduleinterviews-scheduleinterviewsuniqid-child-scheduleinterviewparticipants-scheduleinterviewparticipantsuniqid-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The ScheduleInterviewParticipants resource is a child of recruitingCEInterviewDetails. It includes all interview schedules for participants. Note that the service endpoints in this resource category are only for Oracle internal use."
+        }
+      ],
+      "description": "The ScheduleInterviews resource is a child of the recruitingICECandidateInterviewRequests which includes scheduled interview requests for the provided candidate. Note that the service endpoints in this resource category are only for Oracle internal use."
+    },
+    {
+      "name": "Unscheduled Interview Requests",
+      "item": [
+        {
+          "name": "Get all unscheduled interview requests for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/UnscheduledInterviewRequests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICECandidateInterviewRequests",
+                "{{PersonId}}",
+                "child",
+                "UnscheduledInterviewRequests"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/UnscheduledInterviewRequests`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-child-unscheduledinterviewrequests-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an unscheduled interview request for a candidate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{{PersonId}}/child/UnscheduledInterviewRequests/{{IntrvwRequestsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingICECandidateInterviewRequests",
+                "{{PersonId}}",
+                "child",
+                "UnscheduledInterviewRequests",
+                "{{IntrvwRequestsId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingICECandidateInterviewRequests/{PersonId}/child/UnscheduledInterviewRequests/{IntrvwRequestsId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingicecandidateinterviewrequests-personid-child-unscheduledinterviewrequests-intrvwrequestsid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The UnscheduleInterviewRequests is a child of the recruitingICECandidateInterviewRequests which includes pending schedule interview requests for the provided candidate. Note that the service endpoints in this resource category are only for Oracle internal use."
+    }
+  ]
+}

@@ -1,0 +1,1326 @@
+{
+  "info": {
+    "name": "Oracle HCM — Payslips",
+    "description": "The documents resource is a child of the payslips resource. It includes all the attachments for a payslip.\n\nOracle Fusion Cloud HCM REST API — Payslips (31 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "AttachmentUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "AttachmentsPreviewUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "NetPayDistributionUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PaymentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PayrollRelActionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "documentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payslipHistoryUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payslipsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payslips_documents_AttachmentsPreview_Attachment_AttachmentsPreview_Id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Download attachments for a document record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/action/downloadAttachments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payslips",
+            "action",
+            "downloadAttachments"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/payslips/action/downloadAttachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-action-downloadattachments-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payslips",
+            "{{payslipsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all attachments for a payslip",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "payslips"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Attachments",
+      "item": [
+        {
+          "name": "Get all attachments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "documents"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an attachment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "documents",
+                "{{documentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Attachment Previews",
+          "item": [
+            {
+              "name": "Get all attachment preview pages",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "child",
+                    "AttachmentsPreview"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-child-attachmentspreview-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get an attachment preview page",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "child",
+                    "AttachmentsPreview",
+                    "{{AttachmentsPreviewUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Attachments",
+              "item": [
+                {
+                  "name": "Get all attachments",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "payslips",
+                        "{{payslipsUniqID}}",
+                        "child",
+                        "documents",
+                        "{{documentsUniqID}}",
+                        "child",
+                        "AttachmentsPreview",
+                        "{{AttachmentsPreviewUniqID}}",
+                        "child",
+                        "Attachment"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get an attachment",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "payslips",
+                        "{{payslipsUniqID}}",
+                        "child",
+                        "documents",
+                        "{{documentsUniqID}}",
+                        "child",
+                        "AttachmentsPreview",
+                        "{{AttachmentsPreviewUniqID}}",
+                        "child",
+                        "Attachment",
+                        "{{AttachmentUniqID}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslipsuniqid-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Attachment Previews",
+                  "item": [
+                    {
+                      "name": "Get all attachment preview pages",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/child/AttachmentsPreview",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "child",
+                            "AttachmentsPreview"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/child/AttachmentsPreview`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-child-attachmentspreview-get.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Get an attachment preview page",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/child/AttachmentsPreview/{{payslips_documents_AttachmentsPreview_Attachment_AttachmentsPreview_Id}}",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{payslips_documents_AttachmentsPreview_Attachment_AttachmentsPreview_Id}}"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/child/AttachmentsPreview/{payslips_documents_AttachmentsPreview_Attachment_AttachmentsPreview_Id}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-attachment-attachmentuniqid-child-attachmentspreview-payslips_documents_attachmentspreview_attachment_attachmentspreview_id-get.html)"
+                      },
+                      "response": []
+                    }
+                  ],
+                  "description": "The attachments preview resource is used to preview the attachment pages."
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileContents",
+                  "item": [
+                    {
+                      "name": "Delete a FileContents",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-enclosure-filecontents-delete.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Get a FileContents",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-enclosure-filecontents-get.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Replace a FileContents",
+                      "request": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`PUT /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-enclosure-filecontents-put.html)",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileWebImage",
+                  "item": [
+                    {
+                      "name": "Get a FileWebImage",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/child/AttachmentsPreview/{{AttachmentsPreviewUniqID}}/child/Attachment/{{AttachmentUniqID}}/enclosure/FileWebImage",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "payslips",
+                            "{{payslipsUniqID}}",
+                            "child",
+                            "documents",
+                            "{{documentsUniqID}}",
+                            "child",
+                            "AttachmentsPreview",
+                            "{{AttachmentsPreviewUniqID}}",
+                            "child",
+                            "Attachment",
+                            "{{AttachmentUniqID}}",
+                            "enclosure",
+                            "FileWebImage"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/child/AttachmentsPreview/{AttachmentsPreviewUniqID}/child/Attachment/{AttachmentUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-documents-documentsuniqid-child-attachmentspreview-attachmentspreviewuniqid-child-attachment-attachmentuniqid-enclosure-filewebimage-get.html)"
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ],
+              "description": "The attachments resource is used to view, create, and update attachments."
+            }
+          ],
+          "description": "The attachments preview resource is used to preview the attachment pages."
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileContents",
+          "item": [
+            {
+              "name": "Delete a FileContents",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-enclosure-filecontents-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get a FileContents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-enclosure-filecontents-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Replace a FileContents",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/enclosure/FileContents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "enclosure",
+                    "FileContents"
+                  ]
+                },
+                "description": "`PUT /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-enclosure-filecontents-put.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Large Object (LOB) Attributes - FileWebImage",
+          "item": [
+            {
+              "name": "Get a FileWebImage",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/documents/{{documentsUniqID}}/enclosure/FileWebImage",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "documents",
+                    "{{documentsUniqID}}",
+                    "enclosure",
+                    "FileWebImage"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/documents/{documentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-documents-documentsuniqid-enclosure-filewebimage-get.html)"
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The attachments resource is used to view, create, and update attachments."
+    },
+    {
+      "name": "Net Pay Distribution",
+      "item": [
+        {
+          "name": "Get a payment for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/Payments/{{PaymentsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "Payments",
+                "{{PaymentsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/Payments/{PaymentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payments-paymentsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all payments for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/Payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "Payments"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/Payments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payments-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The netPayDistribution resource is a child of the payslips resource. It includes all the payment details made to the employee."
+    },
+    {
+      "name": "Payslip History",
+      "item": [
+        {
+          "name": "Get all earnings and deductions for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/payslipHistory",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "payslipHistory"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/payslipHistory`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-paysliphistory-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an earning and deduction for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/payslipHistory/{{payslipHistoryUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "payslipHistory",
+                "{{payslipHistoryUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/payslipHistory/{payslipHistoryUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-paysliphistory-paysliphistoryuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The payslipHistory resource is a child of the payslips resource. It includes all the historical payment details made to the employee."
+    },
+    {
+      "name": "Payslips",
+      "item": [
+        {
+          "name": "Get all earnings and deductions for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/BalanceHistory",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "BalanceHistory"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/BalanceHistory`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-balancehistory-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an earning and deduction for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/BalanceHistory/{{PayrollRelActionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "BalanceHistory",
+                "{{PayrollRelActionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/BalanceHistory/{PayrollRelActionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-balancehistory-payrollrelactionid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The PayslipSummary resource is a child of the payslips resource. It includes all the earnings and deductions."
+    },
+    {
+      "name": "Payslips Summary",
+      "item": [
+        {
+          "name": "Get",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipSummary/{{PayrollRelActionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "PayslipSummary",
+                "{{PayrollRelActionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipSummary/{PayrollRelActionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipsummary-payrollrelactionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipSummary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "PayslipSummary"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipSummary`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipsummary-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all earnings and deductions for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipBalances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "PayslipBalances"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipBalances`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipbalances-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an earning and deduction for a payslip.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipBalances/{{PayrollRelActionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "payslips",
+                "{{payslipsUniqID}}",
+                "child",
+                "PayslipBalances",
+                "{{PayrollRelActionId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipBalances/{PayrollRelActionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipbalances-payrollrelactionid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Net Pay Distribution",
+          "item": [
+            {
+              "name": "Get a payment for a payslip.",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipSummary/{{PayrollRelActionId}}/child/NetPayDistribution/{{NetPayDistributionUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "PayslipSummary",
+                    "{{PayrollRelActionId}}",
+                    "child",
+                    "NetPayDistribution",
+                    "{{NetPayDistributionUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipSummary/{PayrollRelActionId}/child/NetPayDistribution/{NetPayDistributionUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipsummary-payrollrelactionid-child-netpaydistribution-netpaydistributionuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all payments for a payslip.",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/payslips/{{payslipsUniqID}}/child/PayslipSummary/{{PayrollRelActionId}}/child/NetPayDistribution",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "payslips",
+                    "{{payslipsUniqID}}",
+                    "child",
+                    "PayslipSummary",
+                    "{{PayrollRelActionId}}",
+                    "child",
+                    "NetPayDistribution"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/payslips/{payslipsUniqID}/child/PayslipSummary/{PayrollRelActionId}/child/NetPayDistribution`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-payslips-payslipsuniqid-child-payslipsummary-payrollrelactionid-child-netpaydistribution-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The netPayDistribution resource is a child of the payslips resource. It includes all the payment details made to the employee."
+        }
+      ],
+      "description": "The PayslipSummary resource is a child of the payslips resource. It includes all the earnings and deductions."
+    }
+  ]
+}

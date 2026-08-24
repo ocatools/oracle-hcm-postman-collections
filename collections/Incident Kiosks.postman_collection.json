@@ -1,0 +1,814 @@
+{
+  "info": {
+    "name": "Oracle HCM — Incident Kiosks",
+    "description": "A kiosk version of incident.\n\nOracle Fusion Cloud HCM REST API — Incident Kiosks (19 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "IncidentDetailId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "IncidentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "IncidentId2",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create an incident",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "incidentKiosks"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/incidentKiosks`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all incidents",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "incidentKiosks"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an incident",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "incidentKiosks",
+            "{{IncidentId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an incident",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "incidentKiosks",
+            "{{IncidentId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Incident Detail Kiosks",
+      "item": [
+        {
+          "name": "Create an incident event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/IncidentDetailKiosk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "IncidentDetailKiosk"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/IncidentDetailKiosk`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-incidentdetailkiosk-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all incident events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/IncidentDetailKiosk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "IncidentDetailKiosk"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/IncidentDetailKiosk`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-incidentdetailkiosk-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an incident event",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/IncidentDetailKiosk/{{IncidentDetailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "IncidentDetailKiosk",
+                "{{IncidentDetailId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/IncidentDetailKiosk/{IncidentDetailId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-incidentdetailkiosk-incidentdetailid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an incident event",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/IncidentDetailKiosk/{{IncidentDetailId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "IncidentDetailKiosk",
+                "{{IncidentDetailId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/IncidentDetailKiosk/{IncidentDetailId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-incidentdetailkiosk-incidentdetailid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "A kiosk version of incident events."
+    },
+    {
+      "name": "Incident Kiosks Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Create an incident descriptive flexfield",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/HnsIncidentsDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "HnsIncidentsDFF"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/HnsIncidentsDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-hnsincidentsdff-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an incident descriptive flexfield",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/HnsIncidentsDFF/{{IncidentId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "HnsIncidentsDFF",
+                "{{IncidentId2}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/HnsIncidentsDFF/{IncidentId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-hnsincidentsdff-incidentid2-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a descriptive flexfield defined in the incident",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/HnsIncidentsDFF/{{IncidentId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "HnsIncidentsDFF",
+                "{{IncidentId2}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/HnsIncidentsDFF/{IncidentId2}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-hnsincidentsdff-incidentid2-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all descriptive flexfields defined in the incident",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/HnsIncidentsDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "HnsIncidentsDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/HnsIncidentsDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-hnsincidentsdff-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an incident descriptive flexfield",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/child/HnsIncidentsDFF/{{IncidentId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "child",
+                "HnsIncidentsDFF",
+                "{{IncidentId2}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/child/HnsIncidentsDFF/{IncidentId2}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-child-hnsincidentsdff-incidentid2-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Incident Kiosks/Incident Kiosks Descriptive Flexfields category."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - IncidentDescription",
+      "item": [
+        {
+          "name": "Delete an IncidentDescription",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentDescription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentDescription"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentDescription`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentdescription-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an IncidentDescription",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentDescription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentDescription"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentDescription`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentdescription-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace an IncidentDescription",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentDescription",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentDescription"
+              ]
+            },
+            "description": "`PUT /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentDescription`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentdescription-put.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Large Object (LOB) Attributes - IncidentImmeActDescr",
+      "item": [
+        {
+          "name": "Delete an IncidentImmeActDescr",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentImmeActDescr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentImmeActDescr"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentImmeActDescr`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentimmeactdescr-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an IncidentImmeActDescr",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentImmeActDescr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentImmeActDescr"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentImmeActDescr`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentimmeactdescr-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace an IncidentImmeActDescr",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/incidentKiosks/{{IncidentId}}/enclosure/IncidentImmeActDescr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "incidentKiosks",
+                "{{IncidentId}}",
+                "enclosure",
+                "IncidentImmeActDescr"
+              ]
+            },
+            "description": "`PUT /hcmRestApi/resources/11.13.18.05/incidentKiosks/{IncidentId}/enclosure/IncidentImmeActDescr`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-incidentkiosks-incidentid-enclosure-incidentimmeactdescr-put.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

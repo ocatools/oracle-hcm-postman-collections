@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Job Application Phases",
+    "description": "The recruitingUIJobApplicationPhasesStates resource provides the ability to get the phases for job applications. Note that the service endpoints in this resource category are only for Oracle internal use.\n\nOracle Fusion Cloud HCM REST API — Recruiting Job Application Phases (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "PhaseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ReasonId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "StateId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get details of a phase for a job application",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{{PhaseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobApplicationPhasesStates",
+            "{{PhaseId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{PhaseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-phaseid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get details of all phases for a job application",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingUIJobApplicationPhasesStates"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Recruiting Job Application Phases and States",
+      "item": [
+        {
+          "name": "Get details of a phase and state for a job application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{{PhaseId}}/child/States/{{StateId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobApplicationPhasesStates",
+                "{{PhaseId}}",
+                "child",
+                "States",
+                "{{StateId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{PhaseId}/child/States/{StateId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-phaseid-child-states-stateid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get details of all phases and states for a job application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{{PhaseId}}/child/States",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingUIJobApplicationPhasesStates",
+                "{{PhaseId}}",
+                "child",
+                "States"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{PhaseId}/child/States`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-phaseid-child-states-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Recruiting Job Application Phases, States, and Reasons",
+          "item": [
+            {
+              "name": "Get details of a phase, state, and reason for a job application",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{{PhaseId}}/child/States/{{StateId}}/child/Reasons/{{ReasonId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobApplicationPhasesStates",
+                    "{{PhaseId}}",
+                    "child",
+                    "States",
+                    "{{StateId}}",
+                    "child",
+                    "Reasons",
+                    "{{ReasonId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{PhaseId}/child/States/{StateId}/child/Reasons/{ReasonId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-phaseid-child-states-stateid-child-reasons-reasonid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get details of all phases, states, and reasons for a job application",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{{PhaseId}}/child/States/{{StateId}}/child/Reasons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingUIJobApplicationPhasesStates",
+                    "{{PhaseId}}",
+                    "child",
+                    "States",
+                    "{{StateId}}",
+                    "child",
+                    "Reasons"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingUIJobApplicationPhasesStates/{PhaseId}/child/States/{StateId}/child/Reasons`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitinguijobapplicationphasesstates-phaseid-child-states-stateid-child-reasons-get.html)"
+              },
+              "response": []
+            }
+          ],
+          "description": "The recruitingUIJobApplicationPhasesStatesStatesReasons resource provides the ability to get phases, states, and reasons for job applications."
+        }
+      ],
+      "description": "The recruitingUIJobApplicationPhasesStatesStates resource provides the ability to get the phases and states for job applications."
+    }
+  ]
+}

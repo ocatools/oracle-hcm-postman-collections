@@ -1,0 +1,385 @@
+{
+  "info": {
+    "name": "Oracle HCM — Flow Instances",
+    "description": "The flowInstances resource provides a list of all submitted payroll flows.\n\nOracle Fusion Cloud HCM REST API — Flow Instances (8 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "FlowInstanceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "FlowTaskInstanceId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a payroll flow instance",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowInstances",
+            "{{FlowInstanceId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all payroll flow instances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowInstances"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/flowInstances`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get available corrective actions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/action/getAvailableActions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowInstances",
+            "{{FlowInstanceId}}",
+            "action",
+            "getAvailableActions"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/action/getAvailableActions`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-action-getavailableactions-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Perform a corrective action",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/action/performAction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "flowInstances",
+            "{{FlowInstanceId}}",
+            "action",
+            "performAction"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/action/performAction`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-action-performaction-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Checklists",
+      "item": [
+        {
+          "name": "Get a payroll flow checklist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/child/checklists/{{FlowTaskInstanceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowInstances",
+                "{{FlowInstanceId}}",
+                "child",
+                "checklists",
+                "{{FlowTaskInstanceId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/child/checklists/{FlowTaskInstanceId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-child-checklists-flowtaskinstanceid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all payroll flow checklists",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/child/checklists",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowInstances",
+                "{{FlowInstanceId}}",
+                "child",
+                "checklists"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/child/checklists`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-child-checklists-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get corrective actions for a checklist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/child/checklists/{{FlowTaskInstanceId}}/action/getAvailableActions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowInstances",
+                "{{FlowInstanceId}}",
+                "child",
+                "checklists",
+                "{{FlowTaskInstanceId}}",
+                "action",
+                "getAvailableActions"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/child/checklists/{FlowTaskInstanceId}/action/getAvailableActions`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-child-checklists-flowtaskinstanceid-action-getavailableactions-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Perform a corrective action for a checklist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/flowInstances/{{FlowInstanceId}}/child/checklists/{{FlowTaskInstanceId}}/action/performAction",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "flowInstances",
+                "{{FlowInstanceId}}",
+                "child",
+                "checklists",
+                "{{FlowTaskInstanceId}}",
+                "action",
+                "performAction"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/flowInstances/{FlowInstanceId}/child/checklists/{FlowTaskInstanceId}/action/performAction`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-flowinstances-flowinstanceid-child-checklists-flowtaskinstanceid-action-performaction-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The checklists resource is a child of the flowInstances resource and provides a list of all the tasks and actions from a submitted payroll flow."
+    }
+  ]
+}

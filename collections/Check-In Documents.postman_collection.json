@@ -1,0 +1,1026 @@
+{
+  "info": {
+    "name": "Oracle HCM — Check-In Documents",
+    "description": "The checkInDocuments resource is used to create, view, and update check-in documents that are used in Talent Management. You can filter based on a check-in document ID or list all the check-in documents for a specific worker.\n\nOracle Fusion Cloud HCM REST API — Check-In Documents (22 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "QuestionnaireResponseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "checkInDocumentsUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "questionResponsesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "responseAttachmentsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create a check-in document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "checkInDocuments"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/checkInDocuments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a check-in document",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "checkInDocuments",
+            "{{checkInDocumentsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all check-in documents",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "checkInDocuments"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a check-in document",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "checkInDocuments",
+            "{{checkInDocumentsUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Questionnaire Responses",
+      "item": [
+        {
+          "name": "Get a questionnaire response",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "checkInDocuments",
+                "{{checkInDocumentsUniqID}}",
+                "child",
+                "questionnaireResponses",
+                "{{QuestionnaireResponseId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-child-questionnaireresponses-questionnaireresponseid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all questionnaire responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "checkInDocuments",
+                "{{checkInDocumentsUniqID}}",
+                "child",
+                "questionnaireResponses"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-child-questionnaireresponses-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Question Responses",
+          "item": [
+            {
+              "name": "Create a question response",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "checkInDocuments",
+                    "{{checkInDocumentsUniqID}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get a question response",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "checkInDocuments",
+                    "{{checkInDocumentsUniqID}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{questionResponsesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all question responses",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "checkInDocuments",
+                    "{{checkInDocumentsUniqID}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocuments-checkindocumentsuniqid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Update a question response",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "checkInDocuments",
+                    "{{checkInDocumentsUniqID}}",
+                    "child",
+                    "questionnaireResponses",
+                    "{{QuestionnaireResponseId}}",
+                    "child",
+                    "questionResponses",
+                    "{{questionResponsesUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-checkindocumentsuniqid-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Attachments",
+              "item": [
+                {
+                  "name": "Create an attachment",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "child",
+                        "responseAttachments"
+                      ]
+                    },
+                    "description": "`POST /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-child-responseattachments-post.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Delete an attachment",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "child",
+                        "responseAttachments",
+                        "{{responseAttachmentsUniqID}}"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all attachments",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "child",
+                        "responseAttachments"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-child-responseattachments-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get an attachment",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "child",
+                        "responseAttachments",
+                        "{{responseAttachmentsUniqID}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update an attachment",
+                  "request": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/vnd.oracle.adf.resourceitem+json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "child",
+                        "responseAttachments",
+                        "{{responseAttachmentsUniqID}}"
+                      ]
+                    },
+                    "description": "`PATCH /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-patch.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileContents",
+                  "item": [
+                    {
+                      "name": "Delete a FileContents",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "checkInDocuments",
+                            "{{checkInDocumentsUniqID}}",
+                            "child",
+                            "questionnaireResponses",
+                            "{{QuestionnaireResponseId}}",
+                            "child",
+                            "questionResponses",
+                            "{{questionResponsesUniqID}}",
+                            "child",
+                            "responseAttachments",
+                            "{{responseAttachmentsUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-enclosure-filecontents-delete.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Get a FileContents",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "checkInDocuments",
+                            "{{checkInDocumentsUniqID}}",
+                            "child",
+                            "questionnaireResponses",
+                            "{{QuestionnaireResponseId}}",
+                            "child",
+                            "questionResponses",
+                            "{{questionResponsesUniqID}}",
+                            "child",
+                            "responseAttachments",
+                            "{{responseAttachmentsUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}/enclosure/FileContents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-enclosure-filecontents-get.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Replace a FileContents",
+                      "request": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}/enclosure/FileContents",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "checkInDocuments",
+                            "{{checkInDocumentsUniqID}}",
+                            "child",
+                            "questionnaireResponses",
+                            "{{QuestionnaireResponseId}}",
+                            "child",
+                            "questionResponses",
+                            "{{questionResponsesUniqID}}",
+                            "child",
+                            "responseAttachments",
+                            "{{responseAttachmentsUniqID}}",
+                            "enclosure",
+                            "FileContents"
+                          ]
+                        },
+                        "description": "`PUT /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}/enclosure/FileContents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-enclosure-filecontents-put.html)",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Large Object (LOB) Attributes - FileWebImage",
+                  "item": [
+                    {
+                      "name": "Get a FileWebImage",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "REST-Framework-Version",
+                            "value": "4"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/child/responseAttachments/{{responseAttachmentsUniqID}}/enclosure/FileWebImage",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "hcmRestApi",
+                            "resources",
+                            "11.13.18.05",
+                            "checkInDocuments",
+                            "{{checkInDocumentsUniqID}}",
+                            "child",
+                            "questionnaireResponses",
+                            "{{QuestionnaireResponseId}}",
+                            "child",
+                            "questionResponses",
+                            "{{questionResponsesUniqID}}",
+                            "child",
+                            "responseAttachments",
+                            "{{responseAttachmentsUniqID}}",
+                            "enclosure",
+                            "FileWebImage"
+                          ]
+                        },
+                        "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/child/responseAttachments/{responseAttachmentsUniqID}/enclosure/FileWebImage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionresponses-questionresponsesuniqid-child-responseattachments-responseattachmentsuniqid-enclosure-filewebimage-get.html)"
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ],
+              "description": "The attachments resource is used to view, create, and update attachments."
+            },
+            {
+              "name": "Large Object (LOB) Attributes - AnswerCLOB",
+              "item": [
+                {
+                  "name": "Delete an AnswerCLOB",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/enclosure/AnswerCLOB",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "enclosure",
+                        "AnswerCLOB"
+                      ]
+                    },
+                    "description": "`DELETE /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/enclosure/AnswerCLOB`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-enclosure-answerclob-delete.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get an AnswerCLOB",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/enclosure/AnswerCLOB",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "enclosure",
+                        "AnswerCLOB"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/enclosure/AnswerCLOB`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-enclosure-answerclob-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Replace an AnswerCLOB",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/checkInDocuments/{{checkInDocumentsUniqID}}/child/questionnaireResponses/{{QuestionnaireResponseId}}/child/questionResponses/{{questionResponsesUniqID}}/enclosure/AnswerCLOB",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "checkInDocuments",
+                        "{{checkInDocumentsUniqID}}",
+                        "child",
+                        "questionnaireResponses",
+                        "{{QuestionnaireResponseId}}",
+                        "child",
+                        "questionResponses",
+                        "{{questionResponsesUniqID}}",
+                        "enclosure",
+                        "AnswerCLOB"
+                      ]
+                    },
+                    "description": "`PUT /hcmRestApi/resources/11.13.18.05/checkInDocuments/{checkInDocumentsUniqID}/child/questionnaireResponses/{QuestionnaireResponseId}/child/questionResponses/{questionResponsesUniqID}/enclosure/AnswerCLOB`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-questionnaireresponses-questionnaireresponseid-child-questionresponses-questionresponsesuniqid-enclosure-answerclob-put.html)",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "description": "The questionResponses resource provides the responses provided by the participant to a specific question in a questionnaire."
+        }
+      ],
+      "description": "The questionnaireResponses resource provides the responses by a participant for the questions in a specific version of a questionnaire."
+    }
+  ]
+}

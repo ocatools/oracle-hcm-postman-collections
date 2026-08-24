@@ -1,0 +1,734 @@
+{
+  "info": {
+    "name": "Oracle HCM — Job Details in Opportunity Marketplace",
+    "description": "The recruitingOppMktJobDetails resource provides details on a job in opportunity marketplace.\n\nOracle Fusion Cloud HCM REST API — Job Details in Opportunity Marketplace (18 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "MediaLinkId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PersonId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionLocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "RequisitionWorkLocationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "requisitionDFFUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a job detail in opportunity marketplace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktJobDetails",
+            "{{RequisitionId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all job details in opportunity marketplace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktJobDetails"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "URL of the job details page in opportunity marketplace.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/action/shareJob",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingOppMktJobDetails",
+            "{{RequisitionId}}",
+            "action",
+            "shareJob"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/action/shareJob`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-action-sharejob-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Descriptive Flexfields in Job Requisition",
+      "item": [
+        {
+          "name": "Get",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/requisitionDFF/{{requisitionDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "requisitionDFF",
+                "{{requisitionDFFUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/requisitionDFF/{requisitionDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-requisitiondff-requisitiondffuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/requisitionDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "requisitionDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/requisitionDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-requisitiondff-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Job Details in Opportunity Marketplace/Descriptive Flexfields in Job Requisition category."
+    },
+    {
+      "name": "Job Contacts in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get a contact for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/contacts/{{PersonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "contacts",
+                "{{PersonId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/contacts/{PersonId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-contacts-personid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a skill for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/jobProfileNonPublicSkillSections/{{PersonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "jobProfileNonPublicSkillSections",
+                "{{PersonId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/jobProfileNonPublicSkillSections/{PersonId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-jobprofilenonpublicskillsections-personid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all contacts for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "contacts"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/contacts`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-contacts-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all skills for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/jobProfileNonPublicSkillSections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "jobProfileNonPublicSkillSections"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/jobProfileNonPublicSkillSections`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-jobprofilenonpublicskillsections-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The contacts resource is the child of the recruitingOppMktJobDetails and provides contacts for a job in opportunity marketplace."
+    },
+    {
+      "name": "Job Secondary Locations in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get a secondary location for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/secondaryLocations/{{RequisitionLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "secondaryLocations",
+                "{{RequisitionLocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/secondaryLocations/{RequisitionLocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-secondarylocations-requisitionlocationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all secondary locations for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/secondaryLocations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "secondaryLocations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/secondaryLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-secondarylocations-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The secondaryLocations resource is the child of the recruitingOppMktJobDetails and provides secondary locations of a job in opportunity marketplace."
+    },
+    {
+      "name": "Job Secondary Work Locations in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get a secondary work location for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/secondaryWorkLocations/{{RequisitionWorkLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "secondaryWorkLocations",
+                "{{RequisitionWorkLocationId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/secondaryWorkLocations/{RequisitionWorkLocationId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-secondaryworklocations-requisitionworklocationid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all secondary work locations for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/secondaryWorkLocations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "secondaryWorkLocations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/secondaryWorkLocations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-secondaryworklocations-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The secondaryWorkLocations resource is the child of the recruitingOppMktJobDetails and provides secondary work locations of a job in opportunity marketplace."
+    },
+    {
+      "name": "Large Object (LOB) Attributes - Description",
+      "item": [
+        {
+          "name": "Get a Description",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/enclosure/Description",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "enclosure",
+                "Description"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/enclosure/Description`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-enclosure-description-get.html)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Large Object (LOB) Attributes - Qualifications",
+      "item": [
+        {
+          "name": "Get a Qualifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/enclosure/Qualifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "enclosure",
+                "Qualifications"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/enclosure/Qualifications`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-enclosure-qualifications-get.html)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Large Object (LOB) Attributes - Responsibilities",
+      "item": [
+        {
+          "name": "Get a Responsibilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/enclosure/Responsibilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "enclosure",
+                "Responsibilities"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/enclosure/Responsibilities`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-enclosure-responsibilities-get.html)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Media in Job in Opportunity Marketplace",
+      "item": [
+        {
+          "name": "Get a media for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/medias/{{MediaLinkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "medias",
+                "{{MediaLinkId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/medias/{MediaLinkId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-medias-medialinkid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all media for a job in opportunity marketplace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{{RequisitionId}}/child/medias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingOppMktJobDetails",
+                "{{RequisitionId}}",
+                "child",
+                "medias"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingOppMktJobDetails/{RequisitionId}/child/medias`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingoppmktjobdetails-requisitionid-child-medias-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The medias resource is the child of the recruitingOppMktJobDetails and provides media for a job in opportunity marketplace."
+    }
+  ]
+}

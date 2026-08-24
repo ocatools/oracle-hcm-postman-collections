@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Oracle HCM — Departments",
+    "description": "The departments resource provides details of all departments as on a specified date. You can retrieve, create, and update the departments.\n\nOracle Fusion Cloud HCM REST API — Departments (6 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "OrganizationDFFUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "extraInformationUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "organizationsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a department",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations/{{organizationsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "organizations",
+            "{{organizationsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations/{organizationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-organizationsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all departments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "organizations"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Organizations Descriptive Flexfields",
+      "item": [
+        {
+          "name": "Get all organizations descriptive flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations/{{organizationsUniqID}}/child/OrganizationDFF",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "organizations",
+                "{{organizationsUniqID}}",
+                "child",
+                "OrganizationDFF"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations/{organizationsUniqID}/child/OrganizationDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-organizationsuniqid-child-organizationdff-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an organization descriptive flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations/{{organizationsUniqID}}/child/OrganizationDFF/{{OrganizationDFFUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "organizations",
+                "{{organizationsUniqID}}",
+                "child",
+                "OrganizationDFF",
+                "{{OrganizationDFFUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations/{organizationsUniqID}/child/OrganizationDFF/{OrganizationDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-organizationsuniqid-child-organizationdff-organizationdffuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Departments/Organizations Descriptive Flexfields category."
+    },
+    {
+      "name": "Organizations Extra Information",
+      "item": [
+        {
+          "name": "Get all organization extensible flexfields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations/{{organizationsUniqID}}/child/extraInformation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "organizations",
+                "{{organizationsUniqID}}",
+                "child",
+                "extraInformation"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations/{organizationsUniqID}/child/extraInformation`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-organizationsuniqid-child-extrainformation-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an organization extensible flexfield",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/organizations/{{organizationsUniqID}}/child/extraInformation/{{extraInformationUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "organizations",
+                "{{organizationsUniqID}}",
+                "child",
+                "extraInformation",
+                "{{extraInformationUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/organizations/{organizationsUniqID}/child/extraInformation/{extraInformationUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-organizations-organizationsuniqid-child-extrainformation-extrainformationuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The operations from the Departments/Organizations Extra Information category."
+    }
+  ]
+}

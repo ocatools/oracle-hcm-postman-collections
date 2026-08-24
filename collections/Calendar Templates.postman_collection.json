@@ -1,0 +1,366 @@
+{
+  "info": {
+    "name": "Oracle HCM — Calendar Templates",
+    "description": "The wlfCalendarEventTemplates resource provides calendar templates for notifications sent to learners and instructors.\n\nOracle Fusion Cloud HCM REST API — Calendar Templates (8 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "EventTemplateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "translationsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a calendar template",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "wlfCalendarEventTemplates",
+            "{{EventTemplateId}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all calendar templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "wlfCalendarEventTemplates"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update a calendar template",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "wlfCalendarEventTemplates",
+            "{{EventTemplateId}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Calendar Template Translations",
+      "item": [
+        {
+          "name": "Create a translation for the calendar template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}/child/translations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "wlfCalendarEventTemplates",
+                "{{EventTemplateId}}",
+                "child",
+                "translations"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}/child/translations`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-child-translations-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a translation for the calendar template",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "wlfCalendarEventTemplates",
+                "{{EventTemplateId}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-child-translations-translationsuniqid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get a translated calendar template",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "wlfCalendarEventTemplates",
+                "{{EventTemplateId}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}/child/translations/{translationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-child-translations-translationsuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all translated calendar template",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}/child/translations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "wlfCalendarEventTemplates",
+                "{{EventTemplateId}}",
+                "child",
+                "translations"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}/child/translations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-child-translations-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a translation for the calendar template",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{{EventTemplateId}}/child/translations/{{translationsUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "wlfCalendarEventTemplates",
+                "{{EventTemplateId}}",
+                "child",
+                "translations",
+                "{{translationsUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/wlfCalendarEventTemplates/{EventTemplateId}/child/translations/{translationsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-wlfcalendareventtemplates-eventtemplateid-child-translations-translationsuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The translations resource includes the translated values for calendar notifications sent to learners and instructors."
+    }
+  ]
+}

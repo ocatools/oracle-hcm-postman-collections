@@ -1,0 +1,675 @@
+{
+  "info": {
+    "name": "Oracle HCM — Element Entries",
+    "description": "The elementEntries resource includes salary, benefits, or any other recurring or nonrecurring entries, such as bonus for a worker.\n\nOracle Fusion Cloud HCM REST API — Element Entries (16 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "ElementEntryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ProcessingHistoryUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "elementEntriesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "elementEntryValuesUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create an element entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/elementEntries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an element entry",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries",
+            "{{elementEntriesUniqID}}"
+          ]
+        },
+        "description": "`DELETE /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-delete.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all element entries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get an element entry",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries",
+            "{{elementEntriesUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update an element entry",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.oracle.adf.resourceitem+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries",
+            "{{elementEntriesUniqID}}"
+          ]
+        },
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-patch.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update an element entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/action/clearEndDate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "elementEntries",
+            "{{elementEntriesUniqID}}",
+            "action",
+            "clearEndDate"
+          ]
+        },
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/action/clearEndDate`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-action-clearenddate-post.html)",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Element Entries",
+      "item": [
+        {
+          "name": "Get all element entries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/ProcessingHistory",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "ProcessingHistory"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/ProcessingHistory`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-processinghistory-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all element entries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/StandardEntryUsage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "StandardEntryUsage"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/StandardEntryUsage`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-standardentryusage-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an element entry",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/ProcessingHistory/{{ProcessingHistoryUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "ProcessingHistory",
+                "{{ProcessingHistoryUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/ProcessingHistory/{ProcessingHistoryUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-processinghistory-processinghistoryuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an element entry",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/StandardEntryUsage/{{ProcessingHistoryUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "StandardEntryUsage",
+                "{{ProcessingHistoryUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/StandardEntryUsage/{ProcessingHistoryUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-standardentryusage-processinghistoryuniqid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The elementEntries resource includes salary, benefits, or any other recurring or nonrecurring entries, such as bonus for a worker."
+    },
+    {
+      "name": "Element Entry History",
+      "item": [
+        {
+          "name": "Get all element entry values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/ElementEntryHistory",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "ElementEntryHistory"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/ElementEntryHistory`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryhistory-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an element entry value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/ElementEntryHistory/{{ElementEntryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "ElementEntryHistory",
+                "{{ElementEntryId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/ElementEntryHistory/{ElementEntryId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryhistory-elemententryid-get.html)"
+          },
+          "response": []
+        }
+      ],
+      "description": "The elementEntryValues is a child of the elementEntries resource which includes values entered for an element, such as amount, periodicity, or rate."
+    },
+    {
+      "name": "Element Entry Values",
+      "item": [
+        {
+          "name": "Create an element entry value",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/elementEntryValues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "elementEntryValues"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/elementEntryValues`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryvalues-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all element entry values",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/elementEntryValues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "elementEntryValues"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/elementEntryValues`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryvalues-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get an element entry value",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/elementEntryValues/{{elementEntryValuesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "elementEntryValues",
+                "{{elementEntryValuesUniqID}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/elementEntryValues/{elementEntryValuesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryvalues-elemententryvaluesuniqid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update an element entry value",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/elementEntries/{{elementEntriesUniqID}}/child/elementEntryValues/{{elementEntryValuesUniqID}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "elementEntries",
+                "{{elementEntriesUniqID}}",
+                "child",
+                "elementEntryValues",
+                "{{elementEntryValuesUniqID}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/elementEntries/{elementEntriesUniqID}/child/elementEntryValues/{elementEntryValuesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-elemententries-elemententriesuniqid-child-elemententryvalues-elemententryvaluesuniqid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "The elementEntryValues is a child of the elementEntries resource which includes values entered for an element, such as amount, periodicity, or rate."
+    }
+  ]
+}

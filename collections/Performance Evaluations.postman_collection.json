@@ -1,0 +1,369 @@
+{
+  "info": {
+    "name": "Oracle HCM — Performance Evaluations",
+    "description": "The performanceEvaluations resource retrieves information about performance documents.\n\nOracle Fusion Cloud HCM REST API — Performance Evaluations (8 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "EvalParticipantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "EvalRoleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "TasksUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "performanceEvaluationsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a performance document",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "performanceEvaluations",
+            "{{performanceEvaluationsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all performance documents",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "performanceEvaluations"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Performance Roles",
+      "item": [
+        {
+          "name": "Get a performance role",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles/{{EvalRoleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "performanceEvaluations",
+                "{{performanceEvaluationsUniqID}}",
+                "child",
+                "Roles",
+                "{{EvalRoleId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles/{EvalRoleId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-evalroleid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get all performance roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "performanceEvaluations",
+                "{{performanceEvaluationsUniqID}}",
+                "child",
+                "Roles"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Performance Document Participants",
+          "item": [
+            {
+              "name": "Get a performance document participant",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles/{{EvalRoleId}}/child/Participants/{{EvalParticipantId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "performanceEvaluations",
+                    "{{performanceEvaluationsUniqID}}",
+                    "child",
+                    "Roles",
+                    "{{EvalRoleId}}",
+                    "child",
+                    "Participants",
+                    "{{EvalParticipantId}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles/{EvalRoleId}/child/Participants/{EvalParticipantId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-evalroleid-child-participants-evalparticipantid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get all performance document participants",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles/{{EvalRoleId}}/child/Participants",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "performanceEvaluations",
+                    "{{performanceEvaluationsUniqID}}",
+                    "child",
+                    "Roles",
+                    "{{EvalRoleId}}",
+                    "child",
+                    "Participants"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles/{EvalRoleId}/child/Participants`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-evalroleid-child-participants-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Performance Document Tasks",
+              "item": [
+                {
+                  "name": "Get a performance document task",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles/{{EvalRoleId}}/child/Participants/{{EvalParticipantId}}/child/Tasks/{{TasksUniqID}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "performanceEvaluations",
+                        "{{performanceEvaluationsUniqID}}",
+                        "child",
+                        "Roles",
+                        "{{EvalRoleId}}",
+                        "child",
+                        "Participants",
+                        "{{EvalParticipantId}}",
+                        "child",
+                        "Tasks",
+                        "{{TasksUniqID}}"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles/{EvalRoleId}/child/Participants/{EvalParticipantId}/child/Tasks/{TasksUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-evalroleid-child-participants-evalparticipantid-child-tasks-tasksuniqid-get.html)"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get all performance document tasks",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "REST-Framework-Version",
+                        "value": "4"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/performanceEvaluations/{{performanceEvaluationsUniqID}}/child/Roles/{{EvalRoleId}}/child/Participants/{{EvalParticipantId}}/child/Tasks",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "hcmRestApi",
+                        "resources",
+                        "11.13.18.05",
+                        "performanceEvaluations",
+                        "{{performanceEvaluationsUniqID}}",
+                        "child",
+                        "Roles",
+                        "{{EvalRoleId}}",
+                        "child",
+                        "Participants",
+                        "{{EvalParticipantId}}",
+                        "child",
+                        "Tasks"
+                      ]
+                    },
+                    "description": "`GET /hcmRestApi/resources/11.13.18.05/performanceEvaluations/{performanceEvaluationsUniqID}/child/Roles/{EvalRoleId}/child/Participants/{EvalParticipantId}/child/Tasks`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-performanceevaluations-performanceevaluationsuniqid-child-roles-evalroleid-child-participants-evalparticipantid-child-tasks-get.html)"
+                  },
+                  "response": []
+                }
+              ],
+              "description": "The Tasks resource is a child of the participants resource. It retrieves information about the tasks available for a performance document."
+            }
+          ],
+          "description": "The Participants resource is a child of the roles resource. It retrieves information about participants in a performance document."
+        }
+      ],
+      "description": "The Roles resource is a child of the performanceEvaluations resource. It retrieves information about the evaluation roles in a performance document."
+    }
+  ]
+}

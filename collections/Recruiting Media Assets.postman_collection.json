@@ -1,0 +1,542 @@
+{
+  "info": {
+    "name": "Oracle HCM — Recruiting Media Assets",
+    "description": "The recruiting media assets resource retrieves a list of media assets.\n\nOracle Fusion Cloud HCM REST API — Recruiting Media Assets (12 requests).\n\nGenerated from https://docs.oracle.com/en/cloud/saas/human-resources/farws/rest-endpoints.html\n\nSet `baseUrl`, `username`, `password` (or `accessToken` with `authMode=oauth2`) in the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auth mode switch. Set the `authMode` variable to \"oauth2\" to send",
+          "// `Authorization: Bearer {{accessToken}}` instead of the collection's Basic auth.",
+          "// If your Postman build ignores dynamic auth, switch the collection's Authorization",
+          "// tab to Bearer Token manually.",
+          "if (String(pm.variables.get('authMode') || 'basic').toLowerCase() === 'oauth2') {",
+          "    pm.request.auth = {",
+          "        type: 'bearer',",
+          "        bearer: [{ key: 'token', value: pm.variables.replaceIn('{{accessToken}}'), type: 'string' }]",
+          "    };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "authMode",
+      "value": "basic",
+      "type": "string"
+    },
+    {
+      "key": "MediaAssetId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "mediaAssetPropertiesUniqID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "recruitingCEMediaAssetsUniqID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get a media asset",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEMediaAssets",
+            "{{recruitingCEMediaAssetsUniqID}}"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all media assets",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "REST-Framework-Version",
+            "value": "4"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "hcmRestApi",
+            "resources",
+            "11.13.18.05",
+            "recruitingCEMediaAssets"
+          ]
+        },
+        "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-get.html)"
+      },
+      "response": []
+    },
+    {
+      "name": "Media Assets",
+      "item": [
+        {
+          "name": "Create a media asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEMediaAssets",
+                "{{recruitingCEMediaAssetsUniqID}}",
+                "child",
+                "mediaAssets"
+              ]
+            },
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-post.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a media asset",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEMediaAssets",
+                "{{recruitingCEMediaAssetsUniqID}}",
+                "child",
+                "mediaAssets",
+                "{{MediaAssetId}}"
+              ]
+            },
+            "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-delete.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get metadata about a media asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEMediaAssets",
+                "{{recruitingCEMediaAssetsUniqID}}",
+                "child",
+                "mediaAssets",
+                "{{MediaAssetId}}"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get metadata about all media assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEMediaAssets",
+                "{{recruitingCEMediaAssetsUniqID}}",
+                "child",
+                "mediaAssets"
+              ]
+            },
+            "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-get.html)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update a media asset",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.oracle.adf.resourceitem+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "REST-Framework-Version",
+                "value": "4"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hcmRestApi",
+                "resources",
+                "11.13.18.05",
+                "recruitingCEMediaAssets",
+                "{{recruitingCEMediaAssetsUniqID}}",
+                "child",
+                "mediaAssets",
+                "{{MediaAssetId}}"
+              ]
+            },
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-patch.html)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Media Asset Properties",
+          "item": [
+            {
+              "name": "Delete a media asset property",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}/child/mediaAssetProperties/{{mediaAssetPropertiesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCEMediaAssets",
+                    "{{recruitingCEMediaAssetsUniqID}}",
+                    "child",
+                    "mediaAssets",
+                    "{{MediaAssetId}}",
+                    "child",
+                    "mediaAssetProperties",
+                    "{{mediaAssetPropertiesUniqID}}"
+                  ]
+                },
+                "description": "`DELETE /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}/child/mediaAssetProperties/{mediaAssetPropertiesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-child-mediaassetproperties-mediaassetpropertiesuniqid-delete.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get details for a media asset with properties",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}/child/mediaAssetProperties/{{mediaAssetPropertiesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCEMediaAssets",
+                    "{{recruitingCEMediaAssetsUniqID}}",
+                    "child",
+                    "mediaAssets",
+                    "{{MediaAssetId}}",
+                    "child",
+                    "mediaAssetProperties",
+                    "{{mediaAssetPropertiesUniqID}}"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}/child/mediaAssetProperties/{mediaAssetPropertiesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-child-mediaassetproperties-mediaassetpropertiesuniqid-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get details for all media assets with properties",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}/child/mediaAssetProperties",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCEMediaAssets",
+                    "{{recruitingCEMediaAssetsUniqID}}",
+                    "child",
+                    "mediaAssets",
+                    "{{MediaAssetId}}",
+                    "child",
+                    "mediaAssetProperties"
+                  ]
+                },
+                "description": "`GET /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}/child/mediaAssetProperties`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-child-mediaassetproperties-get.html)"
+              },
+              "response": []
+            },
+            {
+              "name": "Primary key (media asset ID) for a media asset.",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/vnd.oracle.adf.resourceitem+json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}/child/mediaAssetProperties/{{mediaAssetPropertiesUniqID}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCEMediaAssets",
+                    "{{recruitingCEMediaAssetsUniqID}}",
+                    "child",
+                    "mediaAssets",
+                    "{{MediaAssetId}}",
+                    "child",
+                    "mediaAssetProperties",
+                    "{{mediaAssetPropertiesUniqID}}"
+                  ]
+                },
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}/child/mediaAssetProperties/{mediaAssetPropertiesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-child-mediaassetproperties-mediaassetpropertiesuniqid-patch.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Unique identifier for a media asset.",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "REST-Framework-Version",
+                    "value": "4"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{{recruitingCEMediaAssetsUniqID}}/child/mediaAssets/{{MediaAssetId}}/child/mediaAssetProperties",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hcmRestApi",
+                    "resources",
+                    "11.13.18.05",
+                    "recruitingCEMediaAssets",
+                    "{{recruitingCEMediaAssetsUniqID}}",
+                    "child",
+                    "mediaAssets",
+                    "{{MediaAssetId}}",
+                    "child",
+                    "mediaAssetProperties"
+                  ]
+                },
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/recruitingCEMediaAssets/{recruitingCEMediaAssetsUniqID}/child/mediaAssets/{MediaAssetId}/child/mediaAssetProperties`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-recruitingcemediaassets-recruitingcemediaassetsuniqid-child-mediaassets-mediaassetid-child-mediaassetproperties-post.html)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "The media asset properties resource is the child of the recruiting media asset details resource and retrieves details of a given media asset with properties."
+        }
+      ],
+      "description": "The media assets resource is the child of the recruiting media assets resource and captures the metadata for a given media asset."
+    }
+  ]
+}
