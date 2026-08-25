@@ -208,10 +208,10 @@
             "locationsV2"
           ]
         },
-        "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-post.html)",
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2`\n\nChild resources available on this payload (add manually as needed): `addresses`, `attachments`, `bannerOverrideMessages`, `locationLegislativeEFF`, `locationsDFF`, `locationsEFFContainer`\n\nBody lists all 44 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-post.html)",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \n}",
+          "raw": "{\n    \"ActionId\": 0,\n    \"ActionReasonCode\": \"\",\n    \"ActionReasonId\": 0,\n    \"ActiveStatus\": \"\",\n    \"AnnualWorkingDurationUnits\": \"\",\n    \"BillToSiteFlag\": false,\n    \"DeliverToSiteFlag\": false,\n    \"Description\": \"\",\n    \"DesignatedReceiverId\": 0,\n    \"DesignatedReceiverNumber\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"EmailAddress\": \"\",\n    \"EmployeeLocationFlag\": false,\n    \"FaxAreaCode\": \"\",\n    \"FaxCountryCode\": \"\",\n    \"FaxExtension\": \"\",\n    \"FaxNumber\": \"\",\n    \"GeoHierarchyNodeCode\": \"\",\n    \"InventoryOrganizationId\": 0,\n    \"InventoryOrganizationName\": \"\",\n    \"LocationCode\": \"\",\n    \"LocationId\": 0,\n    \"LocationName\": \"\",\n    \"MainPhoneAreaCode\": \"\",\n    \"MainPhoneCountryCode\": \"\",\n    \"MainPhoneExtension\": \"\",\n    \"MainPhoneNumber\": \"\",\n    \"OfficeSiteFlag\": false,\n    \"OfficialLanguageCode\": \"\",\n    \"OtherPhoneAreaCode\": \"\",\n    \"OtherPhoneCountryCode\": \"\",\n    \"OtherPhoneExtension\": \"\",\n    \"OtherPhoneNumber\": \"\",\n    \"ReceivableMaterials\": \"\",\n    \"ReceivingSiteFlag\": false,\n    \"SetCode\": \"\",\n    \"SetId\": 0,\n    \"ShipToLocationCode\": \"\",\n    \"ShipToLocationId\": 0,\n    \"ShipToSiteFlag\": false,\n    \"StandardAnnualWorkingDuration\": 0,\n    \"StandardWorkingFrequency\": \"\",\n    \"StandardWorkingHours\": 0\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -323,6 +323,38 @@
             "11.13.18.05",
             "locationsV2",
             "{{locationsV2UniqID}}"
+          ],
+          "query": [
+            {
+              "key": "dependency",
+              "value": "",
+              "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+              "disabled": true
+            },
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-get.html)"
@@ -353,6 +385,74 @@
             "resources",
             "11.13.18.05",
             "locationsV2"
+          ],
+          "query": [
+            {
+              "key": "effectiveDate",
+              "value": "",
+              "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format",
+              "disabled": true
+            },
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "finder",
+              "value": "",
+              "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds all the locations that match the specified primary key criteria. Finder Variables EffectiveEndDate; string; Effective end date for the location. EffectiveStartDate; string; Effective start date for the location. LocationId; integer; Surrogate identifier for the location. findByLocationId Finds all the locations that match the specified location identifier",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            },
+            {
+              "key": "orderBy",
+              "value": "",
+              "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+              "disabled": true
+            },
+            {
+              "key": "q",
+              "value": "",
+              "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+              "disabled": true
+            },
+            {
+              "key": "totalResults",
+              "value": "true",
+              "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-get.html)"
@@ -481,10 +581,10 @@
             "{{locationsV2UniqID}}"
           ]
         },
-        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-patch.html)",
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}`\n\nChild resources available on this payload (add manually as needed): `addresses`, `attachments`, `bannerOverrideMessages`, `locationLegislativeEFF`, `locationsDFF`, `locationsEFFContainer`\n\nBody lists all 41 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-patch.html)",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \n}",
+          "raw": "{\n    \"ActionId\": 0,\n    \"ActionReasonCode\": \"\",\n    \"ActionReasonId\": 0,\n    \"ActiveStatus\": \"\",\n    \"AnnualWorkingDurationUnits\": \"\",\n    \"BillToSiteFlag\": false,\n    \"DeliverToSiteFlag\": false,\n    \"Description\": \"\",\n    \"DesignatedReceiverId\": 0,\n    \"DesignatedReceiverNumber\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"EmailAddress\": \"\",\n    \"EmployeeLocationFlag\": false,\n    \"FaxAreaCode\": \"\",\n    \"FaxCountryCode\": \"\",\n    \"FaxExtension\": \"\",\n    \"FaxNumber\": \"\",\n    \"GeoHierarchyNodeCode\": \"\",\n    \"InventoryOrganizationId\": 0,\n    \"InventoryOrganizationName\": \"\",\n    \"LocationCode\": \"\",\n    \"LocationName\": \"\",\n    \"MainPhoneAreaCode\": \"\",\n    \"MainPhoneCountryCode\": \"\",\n    \"MainPhoneExtension\": \"\",\n    \"MainPhoneNumber\": \"\",\n    \"OfficeSiteFlag\": false,\n    \"OfficialLanguageCode\": \"\",\n    \"OtherPhoneAreaCode\": \"\",\n    \"OtherPhoneCountryCode\": \"\",\n    \"OtherPhoneExtension\": \"\",\n    \"OtherPhoneNumber\": \"\",\n    \"ReceivableMaterials\": \"\",\n    \"ReceivingSiteFlag\": false,\n    \"ShipToLocationCode\": \"\",\n    \"ShipToLocationId\": 0,\n    \"ShipToSiteFlag\": false,\n    \"StandardAnnualWorkingDuration\": 0,\n    \"StandardWorkingFrequency\": \"\",\n    \"StandardWorkingHours\": 0\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -575,10 +675,10 @@
                 "addresses"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses`\n\nBody lists all 28 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"AddlAddressAttribute1\": \"\",\n    \"AddlAddressAttribute2\": \"\",\n    \"AddlAddressAttribute3\": \"\",\n    \"AddlAddressAttribute4\": \"\",\n    \"AddlAddressAttribute5\": \"\",\n    \"AddressLine1\": \"\",\n    \"AddressLine2\": \"\",\n    \"AddressLine3\": \"\",\n    \"AddressLine4\": \"\",\n    \"AddressUsageType\": \"\",\n    \"Building\": \"\",\n    \"Country\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"FloorNumber\": \"\",\n    \"Latitude\": 0,\n    \"LocAddressUsageId\": 0,\n    \"Longitude\": 0,\n    \"LongPostalCode\": \"\",\n    \"PostalCode\": \"\",\n    \"Provider\": \"\",\n    \"Region1\": \"\",\n    \"Region2\": \"\",\n    \"Region3\": \"\",\n    \"TimezoneCode\": \"\",\n    \"TownOrCity\": \"\",\n    \"ValidateAddressFlag\": false,\n    \"ValidationStatusCode\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -650,6 +750,38 @@
                 "child",
                 "addresses",
                 "{{addressesUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses/{addressesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-addressesuniqid-get.html)"
@@ -683,6 +815,80 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "addresses"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "effectiveDate",
+                  "value": "",
+                  "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds all the location addresses that match the specified primary key criteria. Finder Variables EffectiveEndDate; string; Effective end date for the location. EffectiveStartDate; string; Effective start date for the location. LocAddressUsageId; integer; Unique identifier for the address usage type. findByLocAddressUsageId Finds all the location addresses that ",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-get.html)"
@@ -723,10 +929,10 @@
                 "{{addressesUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses/{addressesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-addressesuniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/addresses/{addressesUniqID}`\n\nBody lists all 25 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-addresses-addressesuniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"AddlAddressAttribute1\": \"\",\n    \"AddlAddressAttribute2\": \"\",\n    \"AddlAddressAttribute3\": \"\",\n    \"AddlAddressAttribute4\": \"\",\n    \"AddlAddressAttribute5\": \"\",\n    \"AddressLine1\": \"\",\n    \"AddressLine2\": \"\",\n    \"AddressLine3\": \"\",\n    \"AddressLine4\": \"\",\n    \"Building\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"FloorNumber\": \"\",\n    \"Latitude\": 0,\n    \"Longitude\": 0,\n    \"LongPostalCode\": \"\",\n    \"PostalCode\": \"\",\n    \"Provider\": \"\",\n    \"Region1\": \"\",\n    \"Region2\": \"\",\n    \"Region3\": \"\",\n    \"TimezoneCode\": \"\",\n    \"TownOrCity\": \"\",\n    \"ValidateAddressFlag\": false,\n    \"ValidationStatusCode\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -775,10 +981,10 @@
                 "attachments"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments`\n\nBody lists all 24 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"AsyncTrackerId\": \"\",\n    \"AttachedDocumentId\": 0,\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -849,6 +1055,74 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "attachments"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the attached document with the specified primary key. Finder Variables AttachedDocumentId; integer; The unique identifier of the attached document.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: AttachedDocumentId; integer; The unique identifier of the attached document.CategoryName; string; The category of the attachment.CreatedBy; string; The user who created the record.CreatedByUserName; string; The user name who created the rec",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-get.html)"
@@ -883,6 +1157,38 @@
                 "child",
                 "attachments",
                 "{{attachmentsUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments/{attachmentsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-attachmentsuniqid-get.html)"
@@ -923,10 +1229,10 @@
                 "{{attachmentsUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments/{attachmentsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-attachmentsuniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/attachments/{attachmentsUniqID}`\n\nBody lists all 22 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-attachments-attachmentsuniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1137,6 +1443,38 @@
                 "child",
                 "bannerOverrideMessages",
                 "{{ObjectId}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/bannerOverrideMessages/{ObjectId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-banneroverridemessages-objectid-get.html)"
@@ -1170,6 +1508,74 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "bannerOverrideMessages"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds all the message details for that match the specified primary key. Finder Variables ObjectId; integer; Identifier of the object like phone or address.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: BusinessProcessName; string; Name of the business process like Change Salary or Change Personal Information.IdentificationKey; string; Identifier of the task related to the object.LoggedInUserType; string; User type such as initiator, appro",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/bannerOverrideMessages`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-banneroverridemessages-get.html)"
@@ -1215,10 +1621,10 @@
                 "locationsDFF"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF`\n\nBody lists all 5 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"__FLEX_Context\": \"\",\n    \"__FLEX_Context_DisplayValue\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"LocationDetailsId\": 0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1290,6 +1696,38 @@
                 "child",
                 "locationsDFF",
                 "{{locationsDFFUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF/{locationsDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-locationsdffuniqid-get.html)"
@@ -1323,6 +1761,74 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "locationsDFF"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finder Variables EffectiveEndDate; string; EffectiveStartDate; string; LocationDetailsId; integer;",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-get.html)"
@@ -1363,10 +1869,10 @@
                 "{{locationsDFFUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF/{locationsDFFUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-locationsdffuniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsDFF/{locationsDFFUniqID}`\n\nBody lists all 4 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationsdff-locationsdffuniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"__FLEX_Context\": \"\",\n    \"__FLEX_Context_DisplayValue\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1415,7 +1921,7 @@
                 "locationsEFFContainer"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer`\n\nChild resources available on this payload (add manually as needed): `locationsEFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-post.html)",
             "body": {
               "mode": "raw",
               "raw": "{\n    \n}",
@@ -1455,6 +1961,74 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "locationsEFFContainer"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format: ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables: PrimaryKey :Finds all the location extensible flexfield containers that match the specified primary key criteria. Finder Variables:",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-get.html)"
@@ -1489,6 +2063,38 @@
                 "child",
                 "locationsEFFContainer",
                 "{{locationsEFFContainerUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer/{locationsEFFContainerUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-locationseffcontaineruniqid-get.html)"
@@ -1614,6 +2220,74 @@
                     "{{locationsEFFContainerUniqID}}",
                     "child",
                     "locationsEFF"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "finder",
+                      "value": "",
+                      "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finder Variables LocationId; integer;",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "",
+                      "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+                      "disabled": true
+                    },
+                    {
+                      "key": "totalResults",
+                      "value": "true",
+                      "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer/{locationsEFFContainerUniqID}/child/locationsEFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-locationseffcontaineruniqid-child-locationseff-get.html)"
@@ -1651,6 +2325,38 @@
                     "child",
                     "locationsEFF",
                     "{{locationsEFFUniqID}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationsEFFContainer/{locationsEFFContainerUniqID}/child/locationsEFF/{locationsEFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationseffcontainer-locationseffcontaineruniqid-child-locationseff-locationseffuniqid-get.html)"
@@ -1824,6 +2530,38 @@
                 "child",
                 "locationLegislativeEFF",
                 "{{locationLegislativeEFFUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationLegislativeEFF/{locationLegislativeEFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationlegislativeeff-locationlegislativeeffuniqid-get.html)"
@@ -1857,6 +2595,74 @@
                 "{{locationsV2UniqID}}",
                 "child",
                 "locationLegislativeEFF"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finder Variables LocationId; integer;",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLocationDetailsId; integer__FLEX_Context; string; Context Value__FLEX_Context_DisplayValue; string; Context Value You can use these queryable attributes to filter this collection resource us",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/locationsV2/{locationsV2UniqID}/child/locationLegislativeEFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-locationsv2-locationsv2uniqid-child-locationlegislativeeff-get.html)"

@@ -122,10 +122,10 @@
             "learningAssignmentProfiles"
           ]
         },
-        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-post.html)",
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles`\n\nChild resources available on this payload (add manually as needed): `assignmentDFF`, `assignmentProfileRecords`, `learningAssignmentProfileCriteria`, `learningItem`, `relatedMaterials`\n\nBody lists all 74 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-post.html)",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \n}",
+          "raw": "{\n    \"assignAs\": \"\",\n    \"assignmentActualEffort\": 0,\n    \"assignmentActualScore\": 0,\n    \"assignmentCompletionDate\": \"\",\n    \"assignmentDueDate\": \"\",\n    \"assignmentDueDateType\": \"\",\n    \"assignmentDueIn\": 0,\n    \"assignmentDueInUnits\": \"\",\n    \"assignmentJustification\": \"\",\n    \"assignmentNotes\": \"\",\n    \"assignmentProfileDescription\": \"\",\n    \"assignmentProfileEndDate\": \"\",\n    \"assignmentProfileId\": 0,\n    \"assignmentProfileNumber\": \"\",\n    \"assignmentProfileStartDate\": \"\",\n    \"assignmentProfileStatus\": \"\",\n    \"assignmentProfileTitle\": \"\",\n    \"assignmentRecordStatus\": \"\",\n    \"assignmentSubType\": \"\",\n    \"assignmentType\": \"\",\n    \"completionComments\": \"\",\n    \"completionReasonCode\": \"\",\n    \"dataSecurityPrivilege\": \"\",\n    \"dueInNumber\": 0,\n    \"dueInUOM\": \"\",\n    \"dueMonth\": \"\",\n    \"dueOnDay\": 0,\n    \"enableRenewals\": \"\",\n    \"excludeEnrollmentFromHistory\": \"\",\n    \"existingCompletionValidityRule\": \"\",\n    \"increaseMaximumCapacity\": \"\",\n    \"learningItemId\": 0,\n    \"learningItemNumber\": \"\",\n    \"learningItemType\": \"\",\n    \"minimumDaysToComplete\": 0,\n    \"ongoingAssignmentDueDate\": \"\",\n    \"ongoingDueDateType\": \"\",\n    \"ongoingDueIn\": 0,\n    \"ongoingDueInUnits\": \"\",\n    \"processId\": 0,\n    \"processingFrequency\": \"\",\n    \"processingRule\": \"\",\n    \"purchaseOrderNumber\": \"\",\n    \"reassignNumber\": 0,\n    \"reassignOnDay\": 0,\n    \"reassignOnMonth\": \"\",\n    \"reassignUOM\": \"\",\n    \"recommendationCategory\": \"\",\n    \"renewalOption\": \"\",\n    \"renewalPeriod\": \"\",\n    \"requestedCompletionDate\": \"\",\n    \"requestedStartDate\": \"\",\n    \"retakeInNumber\": 0,\n    \"retakeInUnitOfMeasure\": \"\",\n    \"retakeRule\": \"\",\n    \"retakeWhenCompletedBeforeDate\": \"\",\n    \"runAsPersonId\": 0,\n    \"runAsPersonNumber\": \"\",\n    \"sourceId\": 0,\n    \"sourceType\": \"\",\n    \"statusChangeComments\": \"\",\n    \"statusChangeReasonCode\": \"\",\n    \"targetAssignmentStatus\": \"\",\n    \"validityPeriodBeginRule\": \"\",\n    \"validityPeriodExpiryDay\": 0,\n    \"validityPeriodExpiryFrom\": \"\",\n    \"validityPeriodExpiryMonth\": \"\",\n    \"validityPeriodExpiryNumber\": 0,\n    \"validityPeriodExpiryRule\": \"\",\n    \"validityPeriodExpiryUOM\": \"\",\n    \"waiveComments\": \"\",\n    \"waivePrerequisites\": \"\",\n    \"waiveReasonCode\": \"\",\n    \"withdrawOnProcessing\": \"\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -205,6 +205,38 @@
             "11.13.18.05",
             "learningAssignmentProfiles",
             "{{learningAssignmentProfilesUniqID}}"
+          ],
+          "query": [
+            {
+              "key": "dependency",
+              "value": "",
+              "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+              "disabled": true
+            },
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-get.html)"
@@ -235,6 +267,74 @@
             "resources",
             "11.13.18.05",
             "learningAssignmentProfiles"
+          ],
+          "query": [
+            {
+              "key": "effectiveDate",
+              "value": "",
+              "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format",
+              "disabled": true
+            },
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "finder",
+              "value": "",
+              "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the learning assignment details for the offerings that match the specified criteria. Finder Variables assignmentProfileId; integer; Application-generated primary key, surrogate key for assignmentProfileId; integer; . findByAssignmentProfileId Finds the learning assignment details for the offerings that match the assignment profile Id. Finder Variables Sys",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            },
+            {
+              "key": "orderBy",
+              "value": "",
+              "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+              "disabled": true
+            },
+            {
+              "key": "q",
+              "value": "",
+              "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: assignAs; string; Display name of the person who created the learning assignment for the learner. For example, in case of voluntary assignment, it's the name of the learner. For a specialist created assignment, it's the name of the speciali",
+              "disabled": true
+            },
+            {
+              "key": "totalResults",
+              "value": "true",
+              "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-get.html)"
@@ -318,10 +418,10 @@
             "{{learningAssignmentProfilesUniqID}}"
           ]
         },
-        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-patch.html)",
+        "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}`\n\nChild resources available on this payload (add manually as needed): `assignmentDFF`, `assignmentProfileRecords`, `learningAssignmentProfileCriteria`, `learningItem`, `relatedMaterials`\n\nBody lists all 71 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-patch.html)",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \n}",
+          "raw": "{\n    \"assignAs\": \"\",\n    \"assignmentActualEffort\": 0,\n    \"assignmentActualScore\": 0,\n    \"assignmentCompletionDate\": \"\",\n    \"assignmentDueDate\": \"\",\n    \"assignmentDueDateType\": \"\",\n    \"assignmentDueIn\": 0,\n    \"assignmentDueInUnits\": \"\",\n    \"assignmentJustification\": \"\",\n    \"assignmentNotes\": \"\",\n    \"assignmentProfileDescription\": \"\",\n    \"assignmentProfileEndDate\": \"\",\n    \"assignmentProfileStartDate\": \"\",\n    \"assignmentProfileStatus\": \"\",\n    \"assignmentProfileTitle\": \"\",\n    \"assignmentRecordStatus\": \"\",\n    \"assignmentSubType\": \"\",\n    \"assignmentType\": \"\",\n    \"completionComments\": \"\",\n    \"completionReasonCode\": \"\",\n    \"dataSecurityPrivilege\": \"\",\n    \"dueInNumber\": 0,\n    \"dueInUOM\": \"\",\n    \"dueMonth\": \"\",\n    \"dueOnDay\": 0,\n    \"enableRenewals\": \"\",\n    \"excludeEnrollmentFromHistory\": \"\",\n    \"existingCompletionValidityRule\": \"\",\n    \"increaseMaximumCapacity\": \"\",\n    \"learningItemNumber\": \"\",\n    \"learningItemType\": \"\",\n    \"minimumDaysToComplete\": 0,\n    \"ongoingAssignmentDueDate\": \"\",\n    \"ongoingDueDateType\": \"\",\n    \"ongoingDueIn\": 0,\n    \"ongoingDueInUnits\": \"\",\n    \"processId\": 0,\n    \"processingFrequency\": \"\",\n    \"processingRule\": \"\",\n    \"purchaseOrderNumber\": \"\",\n    \"reassignNumber\": 0,\n    \"reassignOnDay\": 0,\n    \"reassignOnMonth\": \"\",\n    \"reassignUOM\": \"\",\n    \"recommendationCategory\": \"\",\n    \"renewalOption\": \"\",\n    \"renewalPeriod\": \"\",\n    \"requestedCompletionDate\": \"\",\n    \"requestedStartDate\": \"\",\n    \"retakeInNumber\": 0,\n    \"retakeInUnitOfMeasure\": \"\",\n    \"retakeRule\": \"\",\n    \"retakeWhenCompletedBeforeDate\": \"\",\n    \"runAsPersonId\": 0,\n    \"runAsPersonNumber\": \"\",\n    \"sourceId\": 0,\n    \"sourceType\": \"\",\n    \"statusChangeComments\": \"\",\n    \"statusChangeReasonCode\": \"\",\n    \"targetAssignmentStatus\": \"\",\n    \"validityPeriodBeginRule\": \"\",\n    \"validityPeriodExpiryDay\": 0,\n    \"validityPeriodExpiryFrom\": \"\",\n    \"validityPeriodExpiryMonth\": \"\",\n    \"validityPeriodExpiryNumber\": 0,\n    \"validityPeriodExpiryRule\": \"\",\n    \"validityPeriodExpiryUOM\": \"\",\n    \"waiveComments\": \"\",\n    \"waivePrerequisites\": \"\",\n    \"waiveReasonCode\": \"\",\n    \"withdrawOnProcessing\": \"\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -441,6 +541,74 @@
                 "{{learningAssignmentProfilesUniqID}}",
                 "child",
                 "assignmentProfileRecords"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the assignment profile record details for the offerings that match the specified criteria. Finder Variables assignmentRecordId; integer; Application-generated primary key, surrogate key for assignmentRecordId; integer; .",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: assignedToDisplayName; string; Display name of the learner.assignedToId; integer; Unique identifier for the person the learning item was assigned to.assignedToPersonEmailAddress; string; Person's primary email address.assignmentProcessingSt",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-get.html)"
@@ -475,6 +643,38 @@
                 "child",
                 "assignmentProfileRecords",
                 "{{assignmentRecordId}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentProfileRecords/{assignmentRecordId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentprofilerecords-assignmentrecordid-get.html)"
@@ -567,10 +767,10 @@
                 "learningAssignmentProfileCriteria"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria`\n\nChild resources available on this payload (add manually as needed): `personAttachment`\n\nBody lists all 7 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"assignmentProfileCriteriaId\": 0,\n    \"assignmentProfileCriteriaSourceName\": \"\",\n    \"assignmentProfileCriteriaType\": \"\",\n    \"assignmentProfileCriteriaTypeId\": 0,\n    \"assignmentProfileCriteriaTypeNumber\": \"\",\n    \"assignmentProfileId\": 0,\n    \"reportName\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -642,6 +842,38 @@
                 "child",
                 "learningAssignmentProfileCriteria",
                 "{{learningAssignmentProfileCriteriaUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-get.html)"
@@ -675,6 +907,80 @@
                 "{{learningAssignmentProfilesUniqID}}",
                 "child",
                 "learningAssignmentProfileCriteria"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "effectiveDate",
+                  "value": "",
+                  "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the assignment profile criteria details for the offerings that match the specified criteria. Finder Variables assignmentProfileCriteriaId; integer; Application-generated primary key, surrogate key for assignmentProfileCriteriaId; integer; .",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: assignmentProfileCriteriaCount; integer; Count of learners who are part of the learning assignment profile audience criteria.assignmentProfileCriteriaId; integer; Unique identifier for the assignment profile criteria details.assignmentProfi",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-get.html)"
@@ -715,10 +1021,10 @@
                 "{{learningAssignmentProfileCriteriaUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}`\n\nChild resources available on this payload (add manually as needed): `personAttachment`\n\nBody lists all 6 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"assignmentProfileCriteriaSourceName\": \"\",\n    \"assignmentProfileCriteriaType\": \"\",\n    \"assignmentProfileCriteriaTypeId\": 0,\n    \"assignmentProfileCriteriaTypeNumber\": \"\",\n    \"assignmentProfileId\": 0,\n    \"reportName\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -767,10 +1073,10 @@
                     "personAttachment"
                   ]
                 },
-                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-post.html)",
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment`\n\nBody lists all 24 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-post.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"AsyncTrackerId\": \"\",\n    \"AttachedDocumentId\": 0,\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -847,6 +1153,74 @@
                     "{{learningAssignmentProfileCriteriaUniqID}}",
                     "child",
                     "personAttachment"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "finder",
+                      "value": "",
+                      "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the learning attachment information that match the specified primary key criteria. Finder Variables AttachedDocumentId; integer; Application-generated primary key. It's the unique identifier of the attached document.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "",
+                      "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: AttachedDocumentId; integer; Unique identifier of the attached document.CategoryName; string; Category name of the attachment. This is a read-only attribute.CreatedBy; string; Attachment creator.CreatedByUserName; string; User name of the a",
+                      "disabled": true
+                    },
+                    {
+                      "key": "totalResults",
+                      "value": "true",
+                      "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-get.html)"
@@ -884,6 +1258,38 @@
                     "child",
                     "personAttachment",
                     "{{personAttachmentUniqID}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-get.html)"
@@ -927,10 +1333,10 @@
                     "{{personAttachmentUniqID}}"
                   ]
                 },
-                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-patch.html)",
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningAssignmentProfileCriteria/{learningAssignmentProfileCriteriaUniqID}/child/personAttachment/{personAttachmentUniqID}`\n\nBody lists all 22 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-learningassignmentprofilecriteria-learningassignmentprofilecriteriauniqid-child-personattachment-personattachmentuniqid-patch.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1161,10 +1567,10 @@
                 "assignmentDFF"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF`\n\nBody lists all 3 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"__FLEX_Context\": \"\",\n    \"__FLEX_Context_DisplayValue\": \"\",\n    \"RequestDetailId\": 0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1202,6 +1608,38 @@
                 "child",
                 "assignmentDFF",
                 "{{RequestDetailId}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF/{RequestDetailId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-requestdetailid-get.html)"
@@ -1235,6 +1673,74 @@
                 "{{learningAssignmentProfilesUniqID}}",
                 "child",
                 "assignmentDFF"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finder Variables RequestDetailId; integer;",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: RequestDetailId; integer__FLEX_Context; string; Context Segment__FLEX_Context_DisplayValue; string; Context Segment",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-get.html)"
@@ -1275,10 +1781,10 @@
                 "{{RequestDetailId}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF/{RequestDetailId}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-requestdetailid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/assignmentDFF/{RequestDetailId}`\n\nBody lists all 2 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-assignmentdff-requestdetailid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"__FLEX_Context\": \"\",\n    \"__FLEX_Context_DisplayValue\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1327,10 +1833,10 @@
                 "learningItem"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem`\n\nChild resources available on this payload (add manually as needed): `learningItemDFF`\n\nBody lists all 14 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"actualCpeUnits\": 0,\n    \"learningItemCpeType\": \"\",\n    \"learningItemDescription\": \"\",\n    \"learningItemExpectedEffort\": 0,\n    \"learningItemExpectedEffortInSeconds\": 0,\n    \"learningItemExpectedEffortUnits\": \"\",\n    \"learningItemId\": 0,\n    \"learningItemNumber\": \"\",\n    \"learningItemPrice\": 0,\n    \"learningItemPriceCurrency\": \"\",\n    \"learningItemSubType\": \"\",\n    \"learningItemTitle\": \"\",\n    \"learningItemType\": \"\",\n    \"learningItemURL\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1401,6 +1907,80 @@
                 "{{learningAssignmentProfilesUniqID}}",
                 "child",
                 "learningItem"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "effectiveDate",
+                  "value": "",
+                  "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the learning item details that match the specified criteria. Finder Variables learningItemId; integer; Application-generated primary key, surrogate key for learningItemId; integer; .",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: actualCpeUnits; number; Continuing professional education units that the learner achieved for this assignment.learningItemCpeType; string; Continuing professional education type for the learning item. Valid values are defined in the CpeType",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-get.html)"
@@ -1435,6 +2015,38 @@
                 "child",
                 "learningItem",
                 "{{learningItemUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-get.html)"
@@ -1475,10 +2087,10 @@
                 "{{learningItemUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}`\n\nChild resources available on this payload (add manually as needed): `learningItemDFF`\n\nBody lists all 10 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"actualCpeUnits\": 0,\n    \"learningItemCpeType\": \"\",\n    \"learningItemDescription\": \"\",\n    \"learningItemExpectedEffort\": 0,\n    \"learningItemExpectedEffortInSeconds\": 0,\n    \"learningItemExpectedEffortUnits\": \"\",\n    \"learningItemPrice\": 0,\n    \"learningItemPriceCurrency\": \"\",\n    \"learningItemTitle\": \"\",\n    \"learningItemURL\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1527,10 +2139,10 @@
                     "learningItemDFF"
                   ]
                 },
-                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-post.html)",
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF`\n\nBody lists all 6 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-post.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"__FLEX_Context\": \"\",\n    \"__FLEX_Context_DisplayValue\": \"\",\n    \"EffectiveEndDate\": \"\",\n    \"EffectiveStartDate\": \"\",\n    \"LearningItemId\": 0,\n    \"LearningItemType\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1571,6 +2183,38 @@
                     "child",
                     "learningItemDFF",
                     "{{learningItemDFFUniqID}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF/{learningItemDFFUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-learningitemdffuniqid-get.html)"
@@ -1607,6 +2251,74 @@
                     "{{learningItemUniqID}}",
                     "child",
                     "learningItemDFF"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "finder",
+                      "value": "",
+                      "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finder Variables EffectiveEndDate; string; EffectiveStartDate; string; LearningItemId; integer;",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "",
+                      "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: EffectiveEndDate; stringEffectiveStartDate; stringLearningItemId; integerLearningItemType; string__FLEX_Context; string; Context Segment__FLEX_Context_DisplayValue; string; Context Segment",
+                      "disabled": true
+                    },
+                    {
+                      "key": "totalResults",
+                      "value": "true",
+                      "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/learningItem/{learningItemUniqID}/child/learningItemDFF`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-learningitem-learningitemuniqid-child-learningitemdff-get.html)"
@@ -1655,10 +2367,10 @@
                 "relatedMaterials"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials`\n\nChild resources available on this payload (add manually as needed): `relatedMaterialsBinaries`\n\nBody lists all 1 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"visibility\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1730,6 +2442,38 @@
                 "child",
                 "relatedMaterials",
                 "{{relatedMaterialsUniqID}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-get.html)"
@@ -1763,6 +2507,74 @@
                 "{{learningAssignmentProfilesUniqID}}",
                 "child",
                 "relatedMaterials"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format: ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables: PrimaryKey :Finds all related materials for learning items that match the specific primary key criteria. Finder Variables:",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: visibility; string; Determines who can view or edit the attachments, such as Administrators, Administrators and Enrollees, or Administrators and Self Service.",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-get.html)"
@@ -1803,10 +2615,10 @@
                 "{{relatedMaterialsUniqID}}"
               ]
             },
-            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-patch.html)",
+            "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}`\n\nChild resources available on this payload (add manually as needed): `relatedMaterialsBinaries`\n\nBody lists all 1 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-patch.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"visibility\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1855,10 +2667,10 @@
                     "relatedMaterialsBinaries"
                   ]
                 },
-                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-post.html)",
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\nBody lists all 24 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-post.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"AsyncTrackerId\": \"\",\n    \"AttachedDocumentId\": 0,\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1935,6 +2747,74 @@
                     "{{relatedMaterialsUniqID}}",
                     "child",
                     "relatedMaterialsBinaries"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "finder",
+                      "value": "",
+                      "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds the attached document with the specified primary key. Finder Variables AttachedDocumentId; integer; The unique identifier of the attached document.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "",
+                      "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: AttachedDocumentId; integer; The unique identifier of the attached document.CategoryName; string; The category of the attachment.CreatedBy; string; The user who created the record.CreatedByUserName; string; The user name who created the rec",
+                      "disabled": true
+                    },
+                    {
+                      "key": "totalResults",
+                      "value": "true",
+                      "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-learningassignmentprofiles-learningassignmentprofilesuniqid-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-get.html)"
@@ -1972,6 +2852,38 @@
                     "child",
                     "relatedMaterialsBinaries",
                     "{{relatedMaterialsBinariesUniqID}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-get.html)"
@@ -2015,10 +2927,10 @@
                     "{{relatedMaterialsBinariesUniqID}}"
                   ]
                 },
-                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-patch.html)",
+                "description": "`PATCH /hcmRestApi/resources/11.13.18.05/learningAssignmentProfiles/{learningAssignmentProfilesUniqID}/child/relatedMaterials/{relatedMaterialsUniqID}/child/relatedMaterialsBinaries/{relatedMaterialsBinariesUniqID}`\n\nBody lists all 22 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-relatedmaterials-relatedmaterialsuniqid-child-relatedmaterialsbinaries-relatedmaterialsbinariesuniqid-patch.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"CategoryName\": \"\",\n    \"ContentRepositoryFileShared\": false,\n    \"DatatypeCode\": \"\",\n    \"Description\": \"\",\n    \"DmDocumentId\": \"\",\n    \"DmFolderPath\": \"\",\n    \"DmVersionNumber\": \"\",\n    \"DownloadInfo\": \"\",\n    \"ErrorStatusCode\": \"\",\n    \"ErrorStatusMessage\": \"\",\n    \"ExpirationDate\": \"\",\n    \"FileContents\": \"\",\n    \"FileName\": \"\",\n    \"FileUrl\": \"\",\n    \"PostProcessingAction\": \"\",\n    \"Title\": \"\",\n    \"UploadedFileContentType\": \"\",\n    \"UploadedFileLength\": 0,\n    \"UploadedFileName\": \"\",\n    \"UploadedText\": \"\",\n    \"Uri\": \"\",\n    \"Url\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"

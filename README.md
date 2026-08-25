@@ -101,6 +101,9 @@ scraped from the per-operation doc pages for these groups:
 |---|---|
 | Core HR | Workers, Employees, Public Workers, HCM Contacts, Person Process Results, Salaries |
 | Absences & Payroll | Absences, Payroll Relationships, Personal Payment Methods |
+| Recruiting & Talent | Recruiting Candidates, Recruiting Job Requisitions, Recruiting Job Applications, Recruiting Job Offers, Recruiting CE Sites, Talent Person Profiles, Talent Ratings |
+| Learning | Learner Learning Records, Learning Self-Paced Items, Learning Events, Learning Assignment Profiles, Learning Content Items, Learning Item Audiences, Skills Mappings Between Provider and Oracle Learning |
+| Org & setup foundations | Jobs, Job Families, Positions, Departments, Grades, Grade Rates, Grade Ladders, Locations, Locations V2, Assignment Statuses, Organizational Calendars |
 
 In those collections:
 
@@ -113,7 +116,7 @@ In those collections:
   collections (`absenceAttachments`, `absenceEntryDetails`, …) are *not* in the body;
   they are listed in the request description so you can add them deliberately.
 
-The other 315 groups are index-level: correct name, method, URL, path variables,
+The other 290 groups are index-level: correct name, method, URL, path variables,
 headers, and an empty `{}` body on write operations. Their descriptions link to the
 docs page with the full field list.
 
