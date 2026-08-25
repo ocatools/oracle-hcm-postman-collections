@@ -97,10 +97,10 @@
             "scheduleRequests"
           ]
         },
-        "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-post.html)",
+        "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests`\n\nChild resources available on this payload (add manually as needed): `scheduleEvents`\n\nBody lists all 13 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-post.html)",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \n}",
+          "raw": "{\n    \"departmentId\": 0,\n    \"departmentName\": \"\",\n    \"endDate\": \"\",\n    \"importMode\": \"\",\n    \"locationCode\": \"\",\n    \"locationId\": 0,\n    \"locationSetCode\": \"\",\n    \"requestSource\": \"\",\n    \"requestTime\": \"\",\n    \"schedRequestId\": 0,\n    \"scheduleRequestNumber\": \"\",\n    \"startDate\": \"\",\n    \"validationFlag\": false\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -135,6 +135,38 @@
             "11.13.18.05",
             "scheduleRequests",
             "{{schedRequestId}}"
+          ],
+          "query": [
+            {
+              "key": "dependency",
+              "value": "",
+              "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+              "disabled": true
+            },
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-get.html)"
@@ -165,6 +197,68 @@
             "resources",
             "11.13.18.05",
             "scheduleRequests"
+          ],
+          "query": [
+            {
+              "key": "expand",
+              "value": "",
+              "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+              "disabled": true
+            },
+            {
+              "key": "fields",
+              "value": "",
+              "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+              "disabled": true
+            },
+            {
+              "key": "finder",
+              "value": "",
+              "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds a schedule request using its identifier. Finder Variables schedRequestId; integer; Unique identifier for the schedule request.",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+              "disabled": true
+            },
+            {
+              "key": "links",
+              "value": "",
+              "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+              "disabled": true
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+              "disabled": true
+            },
+            {
+              "key": "onlyData",
+              "value": "true",
+              "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+              "disabled": true
+            },
+            {
+              "key": "orderBy",
+              "value": "",
+              "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+              "disabled": true
+            },
+            {
+              "key": "q",
+              "value": "",
+              "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: endDate; string; End date for the imported workforce schedules.importMode; string; Import modes for the workforce schedule, such as FULL or UPDATE.requestSource; string; Exporter code or name of the application sending the request.requestTi",
+              "disabled": true
+            },
+            {
+              "key": "totalResults",
+              "value": "true",
+              "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+              "disabled": true
+            }
           ]
         },
         "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-get.html)"
@@ -207,10 +301,10 @@
                 "scheduleEvents"
               ]
             },
-            "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-post.html)",
+            "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents`\n\nChild resources available on this payload (add manually as needed): `scheduleShiftEvents`\n\nBody lists all 11 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-post.html)",
             "body": {
               "mode": "raw",
-              "raw": "{\n    \n}",
+              "raw": "{\n    \"allowEdits\": \"\",\n    \"importMode\": \"\",\n    \"periodEndDate\": \"\",\n    \"periodStartDate\": \"\",\n    \"publish\": \"\",\n    \"resourceReference\": \"\",\n    \"resourceReferenceType\": \"\",\n    \"schedEventId\": 0,\n    \"schedRequestId\": 0,\n    \"scheduleEventNumber\": \"\",\n    \"workerNotification\": \"\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -248,6 +342,38 @@
                 "child",
                 "scheduleEvents",
                 "{{schedEventId}}"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-get.html)"
@@ -281,6 +407,74 @@
                 "{{schedRequestId}}",
                 "child",
                 "scheduleEvents"
+              ],
+              "query": [
+                {
+                  "key": "dependency",
+                  "value": "",
+                  "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                  "disabled": true
+                },
+                {
+                  "key": "expand",
+                  "value": "",
+                  "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                  "disabled": true
+                },
+                {
+                  "key": "finder",
+                  "value": "",
+                  "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds a schedule event using its identifier. Finder Variables schedEventId; integer; Unique identifier for the schedule event.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                  "disabled": true
+                },
+                {
+                  "key": "links",
+                  "value": "",
+                  "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                  "disabled": true
+                },
+                {
+                  "key": "onlyData",
+                  "value": "true",
+                  "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "",
+                  "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: allowEdits; string; Indicates whether the scheduler can edit the imported schedule using the Planned Schedule task. Valid values are Y or N and defined in the HcmLookupYesNo lookup type. The default value is the attribute value in the worke",
+                  "disabled": true
+                },
+                {
+                  "key": "totalResults",
+                  "value": "true",
+                  "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                  "disabled": true
+                }
               ]
             },
             "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-get.html)"
@@ -326,10 +520,10 @@
                     "scheduleShiftEvents"
                   ]
                 },
-                "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-post.html)",
+                "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents`\n\nChild resources available on this payload (add manually as needed): `scheduleShiftAttributes`\n\nBody lists all 30 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-post.html)",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \n}",
+                  "raw": "{\n    \"allowEdits\": \"\",\n    \"allowOvertimeFlag\": false,\n    \"businessUnitName\": \"\",\n    \"comments\": \"\",\n    \"jobProfile\": \"\",\n    \"jobProfileType\": \"\",\n    \"jobSetCode\": \"\",\n    \"otherQualification\": \"\",\n    \"otherQualificationType\": \"\",\n    \"paidBreakDuration\": 0,\n    \"premiumShiftCode\": \"\",\n    \"referenceDay\": \"\",\n    \"schedEventId\": 0,\n    \"schedShiftEventId\": 0,\n    \"scheduleShiftEventNumber\": \"\",\n    \"shiftAction\": \"\",\n    \"shiftCategory\": \"\",\n    \"shiftCode\": \"\",\n    \"shiftDate\": \"\",\n    \"shiftDuration\": 0,\n    \"shiftEndTime\": \"\",\n    \"shiftIncentive\": 0,\n    \"shiftNumber\": \"\",\n    \"shiftStartTime\": \"\",\n    \"shiftTimeNotWorked\": 0,\n    \"shiftType\": \"\",\n    \"shiftTypeExtendedCode\": \"\",\n    \"unpaidBreakDuration\": 0,\n    \"workforceShiftCategory\": \"\",\n    \"workforceShiftName\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -370,6 +564,38 @@
                     "child",
                     "scheduleShiftEvents",
                     "{{schedShiftEventId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-get.html)"
@@ -406,6 +632,74 @@
                     "{{schedEventId}}",
                     "child",
                     "scheduleShiftEvents"
+                  ],
+                  "query": [
+                    {
+                      "key": "dependency",
+                      "value": "",
+                      "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                      "disabled": true
+                    },
+                    {
+                      "key": "expand",
+                      "value": "",
+                      "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                      "disabled": true
+                    },
+                    {
+                      "key": "fields",
+                      "value": "",
+                      "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                      "disabled": true
+                    },
+                    {
+                      "key": "finder",
+                      "value": "",
+                      "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds a schedule shift event using its identifier. Finder Variables schedShiftEventId; integer; Unique identifier for the schedule shift event.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "25",
+                      "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "links",
+                      "value": "",
+                      "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "onlyData",
+                      "value": "true",
+                      "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "",
+                      "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: allowEdits; string; Indicates whether the scheduler can edit the imported shift using the Planned Schedule task. Valid values are Y or N and defined in the HcmLookupYesNo lookup type. If the value is Y or Null, shift editing is allowed when",
+                      "disabled": true
+                    },
+                    {
+                      "key": "totalResults",
+                      "value": "true",
+                      "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                      "disabled": true
+                    }
                   ]
                 },
                 "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-get.html)"
@@ -454,10 +748,10 @@
                         "scheduleShiftAttributes"
                       ]
                     },
-                    "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes`\n\nRequest body not scraped for this group. See the docs link below.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-post.html)",
+                    "description": "`POST /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes`\n\nBody lists all 4 documented top-level fields. Delete the ones you are not sending — Oracle rejects empty values.\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-post.html)",
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n    \n}",
+                      "raw": "{\n    \"attributeName\": \"\",\n    \"attributeValue\": \"\",\n    \"schedShiftAtrbId\": 0,\n    \"schedShiftEventId\": 0\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -501,6 +795,38 @@
                         "child",
                         "scheduleShiftAttributes",
                         "{{schedShiftAtrbId}}"
+                      ],
+                      "query": [
+                        {
+                          "key": "dependency",
+                          "value": "",
+                          "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                          "disabled": true
+                        },
+                        {
+                          "key": "expand",
+                          "value": "",
+                          "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                          "disabled": true
+                        },
+                        {
+                          "key": "fields",
+                          "value": "",
+                          "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                          "disabled": true
+                        },
+                        {
+                          "key": "links",
+                          "value": "",
+                          "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                          "disabled": true
+                        },
+                        {
+                          "key": "onlyData",
+                          "value": "true",
+                          "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                          "disabled": true
+                        }
                       ]
                     },
                     "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes/{schedShiftAtrbId}`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-schedshiftatrbid-get.html)"
@@ -540,6 +866,74 @@
                         "{{schedShiftEventId}}",
                         "child",
                         "scheduleShiftAttributes"
+                      ],
+                      "query": [
+                        {
+                          "key": "dependency",
+                          "value": "",
+                          "description": "This parameter specifies dependencies which are fields that are set before and rolled back after generating the response. Generally they are used to preview the effects of an attribute change. The fields specified in this parameter are always set in the resource instance in question. When a child resource collection is requested and the parameter is set, the fields will be set in the parent resource instance before generating the resource collection payload. The value of this query parameter is a set of dependency fields. Example: dependency=ProductId=2 Format: <attr1>=<val1>,<attr2>=<value2>",
+                          "disabled": true
+                        },
+                        {
+                          "key": "expand",
+                          "value": "",
+                          "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?expand=Employees.Managers\" is the same as \"?expand=Employees,Employees.Managers\"",
+                          "disabled": true
+                        },
+                        {
+                          "key": "fields",
+                          "value": "",
+                          "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this query parameter is a list of resource fields. The attribute can be a direct (Example: Employees) or i",
+                          "disabled": true
+                        },
+                        {
+                          "key": "finder",
+                          "value": "",
+                          "description": "Used as a predefined finder to search the collection. Format ?finder=<finderName>;<variableName>=<variableValue>,<variableName2>=<variableValue2> The following are the available finder names and corresponding finder variables PrimaryKey Finds a schedule shift attribute using its identifier. Finder Variables schedShiftAtrbId; integer; Unique identifier for the schedule shift attribute.",
+                          "disabled": true
+                        },
+                        {
+                          "key": "limit",
+                          "value": "25",
+                          "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+                          "disabled": true
+                        },
+                        {
+                          "key": "links",
+                          "value": "",
+                          "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : <link_relation> Example: self,canonical",
+                          "disabled": true
+                        },
+                        {
+                          "key": "offset",
+                          "value": "0",
+                          "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0.",
+                          "disabled": true
+                        },
+                        {
+                          "key": "onlyData",
+                          "value": "true",
+                          "description": "The resource item payload will be filtered in order to contain only data (no links section, for example).",
+                          "disabled": true
+                        },
+                        {
+                          "key": "orderBy",
+                          "value": "",
+                          "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\". Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\". For example, ?orderBy=field1:asc,field2:desc",
+                          "disabled": true
+                        },
+                        {
+                          "key": "q",
+                          "value": "",
+                          "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno>=10 and <= 30;Loc!=NY Format: ?q=expression1;expression2 You can use these queryable attributes to filter this collection resource using the q query parameter: attributeName; string; Name of the time attribute, such as Payroll Time Type or Absence Management Type.attributeValue; string; Value of the time attribute. For example, if the time attribute is Payroll Time Type, valid values might be Regu",
+                          "disabled": true
+                        },
+                        {
+                          "key": "totalResults",
+                          "value": "true",
+                          "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included. The default value is \"false\".",
+                          "disabled": true
+                        }
                       ]
                     },
                     "description": "`GET /hcmRestApi/resources/11.13.18.05/scheduleRequests/{schedRequestId}/child/scheduleEvents/{schedEventId}/child/scheduleShiftEvents/{schedShiftEventId}/child/scheduleShiftAttributes`\n\n[Oracle documentation](https://docs.oracle.com/en/cloud/saas/human-resources/farws/op-schedulerequests-schedrequestid-child-scheduleevents-schedeventid-child-scheduleshiftevents-schedshifteventid-child-scheduleshiftattributes-get.html)"

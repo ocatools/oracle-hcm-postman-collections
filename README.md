@@ -92,33 +92,26 @@ a collection-level pre-request script then swaps the request to Bearer auth. If 
 Postman build ignores dynamic auth, set the collection's **Authorization** tab to
 *Bearer Token* with `{{accessToken}}` instead.
 
-## Enriched groups
+## Request detail
 
-Detail beyond the index (documented query parameters and request-body fields) was
-scraped from the per-operation doc pages for these groups:
-
-| Bucket | Groups |
-|---|---|
-| Core HR | Workers, Employees, Public Workers, HCM Contacts, Person Process Results, Salaries |
-| Absences & Payroll | Absences, Payroll Relationships, Personal Payment Methods |
-| Recruiting & Talent | Recruiting Candidates, Recruiting Job Requisitions, Recruiting Job Applications, Recruiting Job Offers, Recruiting CE Sites, Talent Person Profiles, Talent Ratings |
-| Learning | Learner Learning Records, Learning Self-Paced Items, Learning Events, Learning Assignment Profiles, Learning Content Items, Learning Item Audiences, Skills Mappings Between Provider and Oracle Learning |
-| Org & setup foundations | Jobs, Job Families, Positions, Departments, Grades, Grade Rates, Grade Ladders, Locations, Locations V2, Assignment Statuses, Organizational Calendars |
-
-In those collections:
+Every request is built from its own operation page in the documentation, so query
+parameters and request-body fields are filled in across all 324 groups — there are no
+index-only placeholders.
 
 - **GET** requests carry the documented query parameters (`limit`, `offset`, `q`,
   `fields`, `expand`, `finder`, `orderBy`, …) as **disabled** query entries, each with
   its documentation text as the description. Tick one on to use it; `limit`, `offset`,
-  `onlyData` and `totalResults` come with sensible starting values.
-- **POST/PATCH** requests carry a JSON body listing every documented top-level field.
-  **Delete the fields you are not sending** — Oracle rejects empty values. Child
-  collections (`absenceAttachments`, `absenceEntryDetails`, …) are *not* in the body;
-  they are listed in the request description so you can add them deliberately.
+  `onlyData` and `totalResults` come with sensible starting values. 3,788 requests have
+  documented parameters.
+- **POST/PATCH** requests carry a JSON body listing every documented top-level field —
+  1,546 requests in total. **Delete the fields you are not sending** — Oracle rejects
+  empty values. Child collections (`absenceAttachments`, `absenceEntryDetails`, …) are
+  *not* in the body; they are listed in the request description so you can add them
+  deliberately.
 
-The other 290 groups are index-level: correct name, method, URL, path variables,
-headers, and an empty `{}` body on write operations. Their descriptions link to the
-docs page with the full field list.
+Requests with nothing documented to show — most DELETEs, single-item GETs and action
+POSTs — simply have an empty Params tab. Every request description links to its Oracle
+documentation page.
 
 ## OCA Tools — a SQL query tool for Oracle Cloud Applications
 
