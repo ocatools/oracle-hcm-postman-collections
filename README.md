@@ -5,22 +5,10 @@ documentation: <https://docs.oracle.com/en/cloud/saas/human-resources/farws/>
 
 **324 collections — one per top-level resource group — covering 8,037 requests.**
 
-> ### 🚀 Hitting the REST API is half the job — the other half is the data underneath
->
-> **[OCA Tools](https://ocatools.com)** is a SQL query tool built specifically for Oracle
-> Cloud Applications. When a REST payload doesn't have the field you need, or you want to
-> see what's *actually* in the tables before you build the request, this is the tool.
->
-> - 🤖 **AI assistant** — describe what you want in plain English, get working Oracle SQL,
->   verified against your instance's real tables and columns. Diagnoses and fixes ORA errors.
->   Bring your own key: Claude, ChatGPT, Gemini, or local Ollama.
-> - ⚡ **Large query support** — runs ~180,000-character statements that break other tools.
-> - 🗂️ **Multiple connections** — prod, test, dev in one manager, passwords encrypted at rest.
-> - 🕘 **SQL history** — last 1,000 statements, de-duplicated, one click away.
-> - 📤 **Export to Excel & CSV** in one click, plus bind-variable/parameter handling.
->
-> **[⬇️ Download the free 30-day trial](https://github.com/ocatools/Ocatools/releases/latest)**
-> · Windows & Linux · [ocatools.com](https://ocatools.com)
+> **Need a field the REST API doesn't expose?** Query the HCM tables behind these endpoints
+> (`PER_ALL_ASSIGNMENTS_M` and friends) with **[OCA Tools](https://ocatools.com/?ref=hcm-postman)**: describe what you
+> want in plain English and get SQL checked against your pod's real tables. Read-only, through
+> BI Publisher. Free 30-day trial.
 
 ```
 collections/
@@ -81,8 +69,9 @@ with empty defaults so they show up in the collection's **Variables** tab:
 ### Headers
 
 Every request carries `Accept: application/json` and `REST-Framework-Version: 4`.
-Requests with a body add `Content-Type` — `application/json` for POST/PUT, and
-`application/vnd.oracle.adf.resourceitem+json` for PATCH, which Oracle requires.
+Requests with a body add `Content-Type` — `application/json` for POST/PUT,
+`application/vnd.oracle.adf.resourceitem+json` for PATCH, and
+`application/vnd.oracle.adf.action+json` for custom actions (`.../action/...`), as Oracle requires.
 
 ### Authentication
 
@@ -104,7 +93,7 @@ index-only placeholders.
   `onlyData` and `totalResults` come with sensible starting values. 3,788 requests have
   documented parameters.
 - **POST/PATCH** requests carry a JSON body listing every documented top-level field —
-  1,546 requests in total. **Delete the fields you are not sending** — Oracle rejects
+  1,896 requests in total. **Delete the fields you are not sending** — Oracle rejects
   empty values. Child collections (`absenceAttachments`, `absenceEntryDetails`, …) are
   *not* in the body; they are listed in the request description so you can add them
   deliberately.
@@ -113,19 +102,20 @@ Requests with nothing documented to show — most DELETEs, single-item GETs and 
 POSTs — simply have an empty Params tab. Every request description links to its Oracle
 documentation page.
 
-## OCA Tools — a SQL query tool for Oracle Cloud Applications
+## OCA Tools: SQL for Oracle Fusion Cloud
 
-These collections cover what Oracle exposes over REST. For everything else, there's
-**[OCA Tools](https://ocatools.com)** — query the Fusion database directly, with an AI
-assistant that writes and fixes Oracle SQL against your instance's real schema.
+These collections cover what Oracle exposes over REST. When you need data the REST API
+doesn't return, **[OCA Tools](https://ocatools.com/?ref=hcm-postman)** runs SQL against your Fusion pod
+through the BI Publisher web service. It is read-only. Its AI assistant writes SQL from a
+plain-English request, checks it against your pod's real tables and columns, and explains ORA
+errors. The AI sees your request, the SQL and error messages, never your query results. Bring
+your own Claude, ChatGPT or Gemini key, or run a local model with Ollama.
 
 | | |
 |---|---|
-| **Download** | [Latest release](https://github.com/ocatools/Ocatools/releases/latest) — Windows (`.exe` / `.msi`) and Linux (`.deb` / `.rpm` / `.AppImage`) |
-| **Website** | [ocatools.com](https://ocatools.com) |
+| **Download** | [ocatools.com](https://ocatools.com/?ref=hcm-postman#download): Windows (`.exe` / `.msi`) and Linux (`.deb` / `.rpm` / `.AppImage`) |
+| **How it connects** | [What OCA Tools sees and sends](https://ocatools.com/#how-it-works) |
 | **Pricing** | Free 30-day trial, then $169/year |
-
-Built by developers, for developers working with Oracle Cloud databases.
 
 ## Caveats
 
